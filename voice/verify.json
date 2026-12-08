@@ -1,0 +1,2002 @@
+{
+    "844420":  {
+                   "t":  "So today we\u0027re going over the budget.",
+                   "heard":  "So today, we\u0027re going over the budget.",
+                   "ok":  true
+               },
+    "k0fa0d":  {
+                   "t":  "Nice to meet you. I\u0027m Min from the strategy team.",
+                   "heard":  "Nice to meet you. I\u0027m Min from the strategy team.",
+                   "ok":  true
+               },
+    "ce8lo4":  {
+                   "t":  "Hi, I\u0027m Min. I\u0027m on the strategy team.",
+                   "heard":  "Hi, I\u0027m Min. I\u0027m on the strategy team.",
+                   "ok":  true
+               },
+    "x4p27r":  {
+                   "t":  "Thank you for taking the time to meet with us.",
+                   "heard":  "Thank you for taking the time to meet with us.",
+                   "ok":  true
+               },
+    "pjrxia":  {
+                   "t":  "Thanks for making the time.",
+                   "heard":  "Thanks for making the time.",
+                   "ok":  true
+               },
+    "wzvtlx":  {
+                   "t":  "I\u0027ve heard a lot about your work.",
+                   "heard":  "I\u0027ve heard a lot about your work.",
+                   "ok":  true
+               },
+    "va1lh6":  {
+                   "t":  "I\u0027ve heard great things about you.",
+                   "heard":  "I\u0027ve heard great things about Wu.",
+                   "ok":  false
+               },
+    "1p6bxox":  {
+                    "t":  "Please call me Min.",
+                    "heard":  "Please call me Min.",
+                    "ok":  true
+                },
+    "94buwt":  {
+                   "t":  "Just call me Min.",
+                   "heard":  "Just call me Min.",
+                   "ok":  true
+               },
+    "u3dhtp":  {
+                   "t":  "How should I address you?",
+                   "heard":  "How should I address you?",
+                   "ok":  true
+               },
+    "1w92x4d":  {
+                    "t":  "What do you like to go by?",
+                    "heard":  "What do you like to go by?",
+                    "ok":  true
+                },
+    "pn8okj":  {
+                   "t":  "I look forward to working with you.",
+                   "heard":  "I look forward to working with you.",
+                   "ok":  true
+               },
+    "g0lk4v":  {
+                   "t":  "Looking forward to working together.",
+                   "heard":  "Looking forward to working together.",
+                   "ok":  true
+               },
+    "1pu0c4j":  {
+                    "t":  "I work in strategic planning.",
+                    "heard":  "I work in strategic planning.",
+                    "ok":  true
+                },
+    "sy8tju":  {
+                   "t":  "I\u0027m in strategy.",
+                   "heard":  "I\u0027m in strategy.",
+                   "ok":  true
+               },
+    "6uesi":  {
+                  "t":  "Our company develops software for manufacturers.",
+                  "heard":  "Our company develops software for manufacturers.",
+                  "ok":  true
+              },
+    "1cpznab":  {
+                    "t":  "We make software for manufacturers.",
+                    "heard":  "We make software for manufacturers.",
+                    "ok":  true
+                },
+    "ucizuq":  {
+                   "t":  "I\u0027m responsible for our yearly business plan.",
+                   "heard":  "I\u0027m responsible for our yearly business plan.",
+                   "ok":  true
+               },
+    "10svgwc":  {
+                    "t":  "I handle our annual plan.",
+                    "heard":  "I handle our annual plan.",
+                    "ok":  true
+                },
+    "b4udae":  {
+                   "t":  "I\u0027ve been with the company for ten years.",
+                   "heard":  "I\u0027ve been with the company for 10 years.",
+                   "ok":  true
+               },
+    "1jhsmve":  {
+                    "t":  "I\u0027ve been here about ten years.",
+                    "heard":  "I\u0027ve been here about 10 years.",
+                    "ok":  true
+                },
+    "4wkbxg":  {
+                   "t":  "My team has eight people.",
+                   "heard":  "My team has eight people.",
+                   "ok":  true
+               },
+    "9yasut":  {
+                   "t":  "We\u0027re a team of eight.",
+                   "heard":  "We\u0027re a team of eight.",
+                   "ok":  true
+               },
+    "ds27nn":  {
+                   "t":  "I mainly work with the sales and finance teams.",
+                   "heard":  "I mainly work with the sales and finance teams.",
+                   "ok":  true
+               },
+    "1qux80i":  {
+                    "t":  "I work a lot with sales and finance.",
+                    "heard":  "I work a lot with sales and finance.",
+                    "ok":  true
+                },
+    "18j7v00":  {
+                    "t":  "Good morning. How are you doing today?",
+                    "heard":  "Good morning. How are you doing today?",
+                    "ok":  true
+                },
+    "m0hd4q":  {
+                   "t":  "Morning! How\u0027s it going?",
+                   "heard":  "Morning. How\u0027s it going?",
+                   "ok":  true
+               },
+    "gknklp":  {
+                   "t":  "I\u0027m doing well, thank you. And you?",
+                   "heard":  "I\u0027m doing well, thank you. And you?",
+                   "ok":  true
+               },
+    "1uovmr8":  {
+                    "t":  "Pretty good. You?",
+                    "heard":  "Pretty good. You?",
+                    "ok":  true
+                },
+    "x441wr":  {
+                   "t":  "How was your weekend?",
+                   "heard":  "How was your weekend?",
+                   "ok":  true
+               },
+    "litig0":  {
+                   "t":  "It has been a busy week.",
+                   "heard":  "It has been a busy week.",
+                   "ok":  true
+               },
+    "x3c0ag":  {
+                   "t":  "It\u0027s been a crazy week.",
+                   "heard":  "It\u0027s been a crazy week.",
+                   "ok":  true
+               },
+    "1tuqhv":  {
+                   "t":  "Did you have a good trip?",
+                   "heard":  "Did you have a good trip?",
+                   "ok":  true
+               },
+    "1g04flv":  {
+                    "t":  "How was the trip?",
+                    "heard":  "How was the trip?",
+                    "ok":  true
+                },
+    "17t6t77":  {
+                    "t":  "Let\u0027s grab lunch sometime.",
+                    "heard":  "Let\u0027s grab lunch sometime.",
+                    "ok":  true
+                },
+    "tba6an":  {
+                   "t":  "We should grab lunch sometime.",
+                   "heard":  "We should grab lunch sometime.",
+                   "ok":  true
+               },
+    "11ii9tt":  {
+                    "t":  "Thank you all for joining today.",
+                    "heard":  "Thank you all for joining today.",
+                    "ok":  true
+                },
+    "cbo9n1":  {
+                   "t":  "Thanks for jumping on, everyone.",
+                   "heard":  "Thanks for jumping on, everyone.",
+                   "ok":  true
+               },
+    "1oaqne1":  {
+                    "t":  "Let\u0027s get started.",
+                    "heard":  "Let\u0027s get started.",
+                    "ok":  true
+                },
+    "104qoj5":  {
+                    "t":  "Okay, let\u0027s dive in.",
+                    "heard":  "Okay, let\u0027s dive in.",
+                    "ok":  true
+                },
+    "14uqlow":  {
+                    "t":  "The purpose of this meeting is to review our budget.",
+                    "heard":  "The purpose of this meeting is to review our budget.",
+                    "ok":  true
+                },
+    "1o019b":  {
+                   "t":  "We have three items on the agenda.",
+                   "heard":  "We have three items on the agenda.",
+                   "ok":  true
+               },
+    "1al14bu":  {
+                    "t":  "We\u0027ve got three things to cover.",
+                    "heard":  "We\u0027ve got three things to cover.",
+                    "ok":  true
+                },
+    "nm7kxd":  {
+                   "t":  "We have about thirty minutes.",
+                   "heard":  "We have about 30 minutes.",
+                   "ok":  true
+               },
+    "1ep8rso":  {
+                    "t":  "We\u0027ve got about half an hour.",
+                    "heard":  "We\u0027ve got about half an hour.",
+                    "ok":  true
+                },
+    "1d4z0ez":  {
+                    "t":  "Is everyone able to see my screen?",
+                    "heard":  "Is everyone able to see my screen?",
+                    "ok":  true
+                },
+    "1snhsf4":  {
+                    "t":  "Can everyone see my screen?",
+                    "heard":  "Can everyone see my screen?",
+                    "ok":  true
+                },
+    "q5g6k3":  {
+                   "t":  "In my opinion, we should focus on quality.",
+                   "heard":  "In my opinion, we should focus on quality.",
+                   "ok":  true
+               },
+    "1uf84q0":  {
+                    "t":  "Honestly, I think quality comes first.",
+                    "heard":  "Honestly, I think quality comes first.",
+                    "ok":  true
+                },
+    "11l1qex":  {
+                    "t":  "I think this plan is realistic.",
+                    "heard":  "I think this plan is realistic.",
+                    "ok":  true
+                },
+    "3pfp":  {
+                 "t":  "This plan seems doable to me.",
+                 "heard":  "This plan seems doable to me.",
+                 "ok":  true
+             },
+    "ee4nuv":  {
+                   "t":  "From my point of view, the timing is good.",
+                   "heard":  "From my point of view, the timing is good.",
+                   "ok":  true
+               },
+    "1h2w964":  {
+                    "t":  "Timing-wise, I think we\u0027re good.",
+                    "heard":  "Timing-wise, I think we\u0027re good.",
+                    "ok":  true
+                },
+    "185ad5f":  {
+                    "t":  "I\u0027d like to suggest another option.",
+                    "heard":  "I\u0027d like to suggest another option.",
+                    "ok":  true
+                },
+    "ld5vgp":  {
+                   "t":  "Can I throw out another idea?",
+                   "heard":  "Can I throw out another idea?",
+                   "ok":  true
+               },
+    "1bo4mbf":  {
+                    "t":  "It might be better to wait until next month.",
+                    "heard":  "It might be better to wait until next month.",
+                    "ok":  true
+                },
+    "q66854":  {
+                   "t":  "Maybe we should hold off till next month.",
+                   "heard":  "Maybe we should hold off till next month.",
+                   "ok":  true
+               },
+    "xwqmff":  {
+                   "t":  "That\u0027s just my view.",
+                   "heard":  "That\u0027s just my view.",
+                   "ok":  true
+               },
+    "qokl9s":  {
+                   "t":  "Just my two cents.",
+                   "heard":  "Just my two cents.",
+                   "ok":  true
+               },
+    "1gw2fa3":  {
+                    "t":  "I completely agree with you.",
+                    "heard":  "I completely agree with you.",
+                    "ok":  true
+                },
+    "111bxxs":  {
+                    "t":  "Totally agree.",
+                    "heard":  "Totally agree.",
+                    "ok":  true
+                },
+    "xo3rii":  {
+                   "t":  "That\u0027s a good point.",
+                   "heard":  "That\u0027s a good point.",
+                   "ok":  true
+               },
+    "16hnjww":  {
+                    "t":  "Good point.",
+                    "heard":  "Good point.",
+                    "ok":  true
+                },
+    "1t6ll8e":  {
+                    "t":  "I see what you mean, but I have a concern.",
+                    "heard":  "I see what you mean, but I have a concern.",
+                    "ok":  true
+                },
+    "i796st":  {
+                   "t":  "I get it, but I\u0027m a little worried about one thing.",
+                   "heard":  "I get it, but I\u0027m a little worried about one thing.",
+                   "ok":  true
+               },
+    "13vbl7p":  {
+                    "t":  "I\u0027m not sure I agree.",
+                    "heard":  "I\u0027m not sure I agree.",
+                    "ok":  true
+                },
+    "il6gwi":  {
+                   "t":  "I\u0027m not so sure about that.",
+                   "heard":  "I\u0027m not so sure about that.",
+                   "ok":  true
+               },
+    "19yvxu9":  {
+                    "t":  "Could we look at it from a different angle?",
+                    "heard":  "Could we look at it from a different angle?",
+                    "ok":  true
+                },
+    "9njypg":  {
+                   "t":  "What if we look at it another way?",
+                   "heard":  "What if we look at it another way?",
+                   "ok":  true
+               },
+    "4nj0b3":  {
+                   "t":  "I agree up to a point.",
+                   "heard":  "I agree up to a point.",
+                   "ok":  true
+               },
+    "1gps7gv":  {
+                    "t":  "I\u0027m with you, to a point.",
+                    "heard":  "I\u0027m with you, to a point.",
+                    "ok":  true
+                },
+    "jlvppp":  {
+                   "t":  "Sorry, could you say that again?",
+                   "heard":  "Sorry, could you say that again?",
+                   "ok":  true
+               },
+    "1d4fctj":  {
+                    "t":  "Sorry, come again?",
+                    "heard":  "Sorry, come again?",
+                    "ok":  true
+                },
+    "omjfky":  {
+                   "t":  "Could you speak a little more slowly?",
+                   "heard":  "Could you speak a little more slowly?",
+                   "ok":  true
+               },
+    "x9y353":  {
+                   "t":  "Could you slow down a bit?",
+                   "heard":  "Could you slow down a bit?",
+                   "ok":  true
+               },
+    "1avt5sv":  {
+                    "t":  "What do you mean by that?",
+                    "heard":  "What do you mean by that?",
+                    "ok":  true
+                },
+    "1msagpd":  {
+                    "t":  "What do you mean?",
+                    "heard":  "What do you mean?",
+                    "ok":  true
+                },
+    "1ry4gew":  {
+                    "t":  "Let me make sure I understand.",
+                    "heard":  "Let me make sure I understand.",
+                    "ok":  true
+                },
+    "17fdwg4":  {
+                    "t":  "Just to make sure I\u0027ve got this.",
+                    "heard":  "Just to make sure I\u0027ve got this.",
+                    "ok":  true
+                },
+    "8q6bi4":  {
+                   "t":  "So you\u0027re saying we need more time?",
+                   "heard":  "So, you\u0027re saying we need more time?",
+                   "ok":  true
+               },
+    "1j5jh8i":  {
+                    "t":  "So basically we need more time?",
+                    "heard":  "So, basically we need more time?",
+                    "ok":  true
+                },
+    "837k9k":  {
+                   "t":  "Could you spell that for me?",
+                   "heard":  "Could you spell that for me?",
+                   "ok":  true
+               },
+    "1viwr9l":  {
+                    "t":  "How do you spell that?",
+                    "heard":  "How do you spell that?",
+                    "ok":  true
+                },
+    "1qxcrbx":  {
+                    "t":  "Let\u0027s wrap up here.",
+                    "heard":  "Let\u0027s wrap up here.",
+                    "ok":  true
+                },
+    "1gvtvc4":  {
+                    "t":  "Let\u0027s wrap it up.",
+                    "heard":  "Let\u0027s wrap it up.",
+                    "ok":  true
+                },
+    "z2hx28":  {
+                   "t":  "To sum up, we agreed on three things.",
+                   "heard":  "To sum up, we agreed on three things.",
+                   "ok":  true
+               },
+    "1qn44in":  {
+                    "t":  "So, quick recap: we agreed on three things.",
+                    "heard":  "So, quick recap, we agreed on three things.",
+                    "ok":  true
+                },
+    "kgbq23":  {
+                   "t":  "Who will take care of this?",
+                   "heard":  "Who will take care of this?",
+                   "ok":  true
+               },
+    "1jfjp1y":  {
+                    "t":  "Who\u0027s taking this one?",
+                    "heard":  "Who\u0027s taking this one?",
+                    "ok":  true
+                },
+    "4a1v8":  {
+                  "t":  "I\u0027ll send the meeting notes by tomorrow.",
+                  "heard":  "I\u0027ll send the meeting notes by tomorrow.",
+                  "ok":  true
+              },
+    "19zatvf":  {
+                    "t":  "I\u0027ll send out notes tomorrow.",
+                    "heard":  "I\u0027ll send out notes tomorrow.",
+                    "ok":  true
+                },
+    "1qfnmdb":  {
+                    "t":  "Let\u0027s meet again next Tuesday.",
+                    "heard":  "Let\u0027s meet again next Tuesday.",
+                    "ok":  true
+                },
+    "12m6jn0":  {
+                    "t":  "Let\u0027s touch base next Tuesday.",
+                    "heard":  "Let\u0027s touch base next Tuesday.",
+                    "ok":  true
+                },
+    "13czfe":  {
+                   "t":  "Thank you, everyone. This was very helpful.",
+                   "heard":  "Thank you, everyone. This was very helpful.",
+                   "ok":  true
+               },
+    "1mnd3uo":  {
+                    "t":  "Thanks, all. Super helpful.",
+                    "heard":  "Thanks all. Super helpful.",
+                    "ok":  true
+                },
+    "1kdspit":  {
+                    "t":  "When would be a good time for you?",
+                    "heard":  "When would be a good time for you?",
+                    "ok":  true
+                },
+    "4u88d0":  {
+                   "t":  "When works for you?",
+                   "heard":  "When works for you?",
+                   "ok":  true
+               },
+    "1az25s5":  {
+                    "t":  "Are you available on Thursday afternoon?",
+                    "heard":  "Are you available on Thursday afternoon?",
+                    "ok":  true
+                },
+    "1xa8pxn":  {
+                    "t":  "Are you free Thursday afternoon?",
+                    "heard":  "Are you free Thursday afternoon?",
+                    "ok":  true
+                },
+    "172jb8":  {
+                   "t":  "How about ten o\u0027clock?",
+                   "heard":  "How about 10:00?",
+                   "ok":  false
+               },
+    "1se88wl":  {
+                    "t":  "Does ten work?",
+                    "heard":  "Does ten work?",
+                    "ok":  true
+                },
+    "m5tjy1":  {
+                   "t":  "That works for me.",
+                   "heard":  "That works for me.",
+                   "ok":  true
+               },
+    "1n4bx4a":  {
+                    "t":  "Works for me.",
+                    "heard":  "works for me.",
+                    "ok":  true
+                },
+    "rxos4g":  {
+                   "t":  "I\u0027ll send you a calendar invite.",
+                   "heard":  "I\u0027ll send you a calendar invite.",
+                   "ok":  true
+               },
+    "jvmry9":  {
+                   "t":  "I\u0027ll shoot you an invite.",
+                   "heard":  "I\u0027ll shoot you an invite.",
+                   "ok":  true
+               },
+    "88i65q":  {
+                   "t":  "Should we meet in person or online?",
+                   "heard":  "Should we meet in person or online?",
+                   "ok":  true
+               },
+    "3i2b1c":  {
+                   "t":  "In person or Zoom?",
+                   "heard":  "in person or Zoom?",
+                   "ok":  true
+               },
+    "uddrnm":  {
+                   "t":  "I\u0027m afraid I need to reschedule our meeting.",
+                   "heard":  "I\u0027m afraid I need to reschedule our meeting.",
+                   "ok":  true
+               },
+    "d8lc7s":  {
+                   "t":  "Hey, can we move our meeting?",
+                   "heard":  "Hey, can we move our meeting?",
+                   "ok":  true
+               },
+    "m672i5":  {
+                   "t":  "Something urgent has come up.",
+                   "heard":  "Something urgent has come up.",
+                   "ok":  true
+               },
+    "m9xue2":  {
+                   "t":  "Something came up.",
+                   "heard":  "Something came up.",
+                   "ok":  true
+               },
+    "1sm5wrm":  {
+                    "t":  "Would it be possible to meet on Friday instead?",
+                    "heard":  "Would it be possible to meet on Friday instead?",
+                    "ok":  true
+                },
+    "6zi9nt":  {
+                   "t":  "Could we do Friday instead?",
+                   "heard":  "Could we do Friday instead?",
+                   "ok":  true
+               },
+    "37pfup":  {
+                   "t":  "I\u0027m sorry for the short notice.",
+                   "heard":  "I\u0027m sorry for the short notice.",
+                   "ok":  true
+               },
+    "12xiuo8":  {
+                    "t":  "Sorry for the late notice.",
+                    "heard":  "Sorry for the late notice.",
+                    "ok":  true
+                },
+    "thf3fc":  {
+                   "t":  "We need to push the meeting back an hour.",
+                   "heard":  "We need to push the meeting back an hour.",
+                   "ok":  true
+               },
+    "1p2gixz":  {
+                    "t":  "Can we push it back an hour?",
+                    "heard":  "Can we push it back an hour?",
+                    "ok":  true
+                },
+    "dqs5i":  {
+                  "t":  "Let\u0027s cancel today\u0027s meeting and catch up by email.",
+                  "heard":  "Let\u0027s cancel today\u0027s meeting and catch up by email.",
+                  "ok":  true
+              },
+    "1w2ef5h":  {
+                    "t":  "Let\u0027s skip today and just do it over email.",
+                    "heard":  "Let\u0027s skip today and just do it over email.",
+                    "ok":  true
+                },
+    "9laich":  {
+                   "t":  "Hello, this is Min speaking.",
+                   "heard":  "Hello, this is Min speaking.",
+                   "ok":  true
+               },
+    "1899yv4":  {
+                    "t":  "Hi, this is Min.",
+                    "heard":  "Hi, this is Min.",
+                    "ok":  true
+                },
+    "16l8w0a":  {
+                    "t":  "How may I help you?",
+                    "heard":  "How may I help you?",
+                    "ok":  true
+                },
+    "1wpuph4":  {
+                    "t":  "What can I do for you?",
+                    "heard":  "What can I do for you?",
+                    "ok":  true
+                },
+    "1706biv":  {
+                    "t":  "May I ask who\u0027s calling?",
+                    "heard":  "May I ask who\u0027s calling?",
+                    "ok":  true
+                },
+    "gn6iek":  {
+                   "t":  "Who\u0027s this?",
+                   "heard":  "Who\u0027s this?",
+                   "ok":  true
+               },
+    "1x3jm2m":  {
+                    "t":  "Please hold for a moment.",
+                    "heard":  "Please hold for a moment.",
+                    "ok":  true
+                },
+    "13ay686":  {
+                    "t":  "Hang on a sec.",
+                    "heard":  "Hang on a sec.",
+                    "ok":  true
+                },
+    "lzo2zr":  {
+                   "t":  "I\u0027m sorry, he\u0027s in a meeting right now.",
+                   "heard":  "I\u0027m sorry, he\u0027s in a meeting right now.",
+                   "ok":  true
+               },
+    "nvrghh":  {
+                   "t":  "He\u0027s tied up right now.",
+                   "heard":  "He\u0027s tied up right now.",
+                   "ok":  true
+               },
+    "1sdafu6":  {
+                    "t":  "Can I take a message?",
+                    "heard":  "Can I take a message?",
+                    "ok":  true
+                },
+    "rse468":  {
+                   "t":  "Want me to tell him you called?",
+                   "heard":  "Want me to tell him you called?",
+                   "ok":  true
+               },
+    "uni1j6":  {
+                   "t":  "Hi, this is Min calling from Hanbit.",
+                   "heard":  "Hi, this is Min calling from Honbit.",
+                   "ok":  false
+               },
+    "2cofdq":  {
+                   "t":  "Hey, it\u0027s Min from Hanbit.",
+                   "heard":  "Hey, it\u0027s Min from Honbit.",
+                   "ok":  false
+               },
+    "gul2dt":  {
+                   "t":  "Could I speak to Ms. Brown, please?",
+                   "heard":  "Could I speak to Miss Brown, please?",
+                   "ok":  false
+               },
+    "llso3k":  {
+                   "t":  "Is Sarah around?",
+                   "heard":  "Is Sarah around?",
+                   "ok":  true
+               },
+    "2t429u":  {
+                   "t":  "I\u0027m calling about the proposal.",
+                   "heard":  "I\u0027m calling about the proposal.",
+                   "ok":  true
+               },
+    "1ba9kby":  {
+                    "t":  "Could you ask her to call me back?",
+                    "heard":  "Could you ask her to call me back?",
+                    "ok":  true
+                },
+    "1fb4csp":  {
+                    "t":  "Can you have her call me back?",
+                    "heard":  "Can you have her call me back?",
+                    "ok":  true
+                },
+    "fnmh2p":  {
+                   "t":  "My number is 010 1234 5678.",
+                   "heard":  "My number is 010 1234 5678.",
+                   "ok":  true
+               },
+    "2brsdj":  {
+                   "t":  "You can reach me at 010 1234 5678.",
+                   "heard":  "You can reach me at 010-1234-5678.",
+                   "ok":  true
+               },
+    "17rprq3":  {
+                    "t":  "Sorry, I think I have the wrong number.",
+                    "heard":  "Sorry, I think I have the wrong number.",
+                    "ok":  true
+                },
+    "3ev5d6":  {
+                   "t":  "Oops, wrong number. Sorry!",
+                   "heard":  "Oops, wrong number. Sorry.",
+                   "ok":  true
+               },
+    "f7ldzp":  {
+                   "t":  "Can you hear me okay?",
+                   "heard":  "Can you hear me okay?",
+                   "ok":  true
+               },
+    "1920q0l":  {
+                    "t":  "Can you hear me?",
+                    "heard":  "Can you hear me?",
+                    "ok":  true
+                },
+    "1al0lav":  {
+                    "t":  "I think you\u0027re on mute.",
+                    "heard":  "I think you\u0027re on mute.",
+                    "ok":  true
+                },
+    "2azvso":  {
+                   "t":  "You\u0027re on mute.",
+                   "heard":  "You\u0027re on mute.",
+                   "ok":  true
+               },
+    "1nirfxn":  {
+                    "t":  "Sorry, you broke up for a second.",
+                    "heard":  "Sorry, you broke up for a second.",
+                    "ok":  true
+                },
+    "j8jy50":  {
+                   "t":  "You cut out there.",
+                   "heard":  "You cut out there.",
+                   "ok":  true
+               },
+    "1sxo1jr":  {
+                    "t":  "My internet is a little slow today.",
+                    "heard":  "My internet is a little slow today.",
+                    "ok":  true
+                },
+    "yvdc9o":  {
+                   "t":  "My Wi-Fi\u0027s acting up.",
+                   "heard":  "My Wi-Fi\u0027s acting up.",
+                   "ok":  true
+               },
+    "1d215u7":  {
+                    "t":  "Let me turn off my camera.",
+                    "heard":  "Let me turn off my camera.",
+                    "ok":  true
+                },
+    "1io1gci":  {
+                    "t":  "I\u0027m gonna turn my camera off.",
+                    "heard":  "I\u0027m gonna turn my camera off.",
+                    "ok":  true
+                },
+    "1u7jz4w":  {
+                    "t":  "I\u0027ll drop off and join again.",
+                    "heard":  "I\u0027ll drop off and join again.",
+                    "ok":  true
+                },
+    "1l6wveu":  {
+                    "t":  "Let me hop off and rejoin.",
+                    "heard":  "Let me hop off and rejoin.",
+                    "ok":  true
+                },
+    "1h06dwv":  {
+                    "t":  "I hope this email finds you well.",
+                    "heard":  "I hope this email finds you well.",
+                    "ok":  true
+                },
+    "134pitt":  {
+                    "t":  "Hope you\u0027re doing well.",
+                    "heard":  "Hope you\u0027re doing well.",
+                    "ok":  true
+                },
+    "kj7j5t":  {
+                   "t":  "Thank you for your quick reply.",
+                   "heard":  "Thank you for your quick reply.",
+                   "ok":  true
+               },
+    "kck07z":  {
+                   "t":  "Thanks for getting back to me so fast.",
+                   "heard":  "Thanks for getting back to me so fast.",
+                   "ok":  true
+               },
+    "hsmuc9":  {
+                   "t":  "I\u0027m writing to ask about your new service.",
+                   "heard":  "I\u0027m writing to ask about your new service.",
+                   "ok":  true
+               },
+    "1079iox":  {
+                    "t":  "Quick question about your new service.",
+                    "heard":  "Quick question about your new service.",
+                    "ok":  true
+                },
+    "lrh7r5":  {
+                   "t":  "I\u0027m following up on our call yesterday.",
+                   "heard":  "I\u0027m following up on our call yesterday.",
+                   "ok":  true
+               },
+    "1h48jvm":  {
+                    "t":  "Just following up on yesterday\u0027s call.",
+                    "heard":  "Just following up on yesterday\u0027s call.",
+                    "ok":  true
+                },
+    "1rn8p8f":  {
+                    "t":  "As we discussed in the meeting, here is the schedule.",
+                    "heard":  "As we discussed in the meeting, here is the schedule.",
+                    "ok":  true
+                },
+    "a19lcy":  {
+                   "t":  "Like we talked about, here\u0027s the schedule.",
+                   "heard":  "Like we talked about, here\u0027s the schedule.",
+                   "ok":  true
+               },
+    "188hsrd":  {
+                    "t":  "I\u0027m reaching out to introduce myself.",
+                    "heard":  "I\u0027m reaching out to introduce myself.",
+                    "ok":  true
+                },
+    "9ft1bt":  {
+                   "t":  "Just wanted to say hi and introduce myself.",
+                   "heard":  "Just wanted to say hi and introduce myself.",
+                   "ok":  true
+               },
+    "wxuqqs":  {
+                   "t":  "Could you please send me the latest numbers?",
+                   "heard":  "Could you please send me the latest numbers?",
+                   "ok":  true
+               },
+    "1kd3xdj":  {
+                    "t":  "Can you send over the latest numbers?",
+                    "heard":  "Can you send over the latest numbers?",
+                    "ok":  true
+                },
+    "kyv01f":  {
+                   "t":  "I would appreciate it if you could review this by Friday.",
+                   "heard":  "I would appreciate it if you could review this by Friday.",
+                   "ok":  true
+               },
+    "1ha4ci8":  {
+                    "t":  "Could you look at this by Friday?",
+                    "heard":  "Could you look at this by Friday?",
+                    "ok":  true
+                },
+    "1tpe4dw":  {
+                    "t":  "Please let me know if you have any questions.",
+                    "heard":  "Please let me know if you have any questions.",
+                    "ok":  true
+                },
+    "tokd9a":  {
+                   "t":  "Let me know if you have questions.",
+                   "heard":  "Let me know if you have questions.",
+                   "ok":  true
+               },
+    "1lk84q1":  {
+                    "t":  "Could you confirm the meeting time?",
+                    "heard":  "Could you confirm the meeting time?",
+                    "ok":  true
+                },
+    "1q9083n":  {
+                    "t":  "Can you confirm the time?",
+                    "heard":  "Can you confirm the time?",
+                    "ok":  true
+                },
+    "r0ario":  {
+                   "t":  "When you have a moment, please check the file.",
+                   "heard":  "When you have a moment, please check the file.",
+                   "ok":  true
+               },
+    "1xlca4":  {
+                   "t":  "Whenever you get a chance, take a look.",
+                   "heard":  "Whenever you get a chance, take a look.",
+                   "ok":  true
+               },
+    "9yxrq5":  {
+                   "t":  "I need your approval on this.",
+                   "heard":  "I need your approval on this.",
+                   "ok":  true
+               },
+    "1kd7imd":  {
+                    "t":  "I just need your sign-off on this.",
+                    "heard":  "I just need your sign-off on this.",
+                    "ok":  true
+                },
+    "eiji5j":  {
+                   "t":  "Please find the report attached.",
+                   "heard":  "Please find the report attached.",
+                   "ok":  true
+               },
+    "or1bdj":  {
+                   "t":  "I\u0027ve attached the report.",
+                   "heard":  "I\u0027ve attached the report.",
+                   "ok":  true
+               },
+    "fk997k":  {
+                   "t":  "I\u0027ve attached the updated file.",
+                   "heard":  "I\u0027ve attached the updated file.",
+                   "ok":  true
+               },
+    "ibkkyp":  {
+                   "t":  "Here\u0027s the updated version.",
+                   "heard":  "Here\u0027s the updated version.",
+                   "ok":  true
+               },
+    "1yxff5n":  {
+                    "t":  "Did you receive my email?",
+                    "heard":  "Did you receive my email?",
+                    "ok":  true
+                },
+    "1906coe":  {
+                    "t":  "Did my email come through?",
+                    "heard":  "Did my email come through?",
+                    "ok":  true
+                },
+    "190y7yh":  {
+                    "t":  "I can\u0027t open the attachment.",
+                    "heard":  "I can\u0027t open the attachment.",
+                    "ok":  true
+                },
+    "133kh5g":  {
+                    "t":  "The file won\u0027t open for me.",
+                    "heard":  "The file won\u0027t open for me.",
+                    "ok":  true
+                },
+    "mxq9cc":  {
+                   "t":  "Could you resend it, please?",
+                   "heard":  "Could you resend it, please?",
+                   "ok":  true
+               },
+    "1wz22d1":  {
+                    "t":  "Mind sending it again?",
+                    "heard":  "Mind sending it again?",
+                    "ok":  true
+                },
+    "1muy8aj":  {
+                    "t":  "I\u0027ll share the link with the team.",
+                    "heard":  "I\u0027ll share the link with the team.",
+                    "ok":  true
+                },
+    "1lhrhcm":  {
+                    "t":  "I\u0027ll drop the link in the team chat.",
+                    "heard":  "I\u0027ll drop the link in the team chat.",
+                    "ok":  true
+                },
+    "exf9xs":  {
+                   "t":  "I look forward to hearing from you.",
+                   "heard":  "I look forward to hearing from you.",
+                   "ok":  true
+               },
+    "9s17hb":  {
+                   "t":  "Looking forward to hearing from you.",
+                   "heard":  "Looking forward to hearing from you.",
+                   "ok":  true
+               },
+    "1ag4ht6":  {
+                    "t":  "Thank you in advance for your help.",
+                    "heard":  "Thank you in advance for your help.",
+                    "ok":  true
+                },
+    "1j3spq4":  {
+                    "t":  "Thanks in advance!",
+                    "heard":  "Thanks in advance.",
+                    "ok":  true
+                },
+    "11kfkoj":  {
+                    "t":  "Please feel free to contact me anytime.",
+                    "heard":  "Please feel free to contact me anytime.",
+                    "ok":  true
+                },
+    "1dkefa4":  {
+                    "t":  "Feel free to reach out anytime.",
+                    "heard":  "Feel free to reach out anytime.",
+                    "ok":  true
+                },
+    "1i0m28e":  {
+                    "t":  "Have a great weekend.",
+                    "heard":  "Have a great weekend.",
+                    "ok":  true
+                },
+    "1k8s3r8":  {
+                    "t":  "Have a good one!",
+                    "heard":  "Have a good one.",
+                    "ok":  true
+                },
+    "eqppid":  {
+                   "t":  "Best regards, Min.",
+                   "heard":  "Best regards, Min.",
+                   "ok":  true
+               },
+    "1a6bghh":  {
+                    "t":  "Best, Min",
+                    "heard":  "Best, Min.",
+                    "ok":  true
+                },
+    "19yf8wm":  {
+                    "t":  "Let me know what you think.",
+                    "heard":  "Let me know what you think.",
+                    "ok":  true
+                },
+    "vhrm5g":  {
+                   "t":  "Thoughts?",
+                   "heard":  "Thoughts?",
+                   "ok":  true
+               },
+    "1uuyp2r":  {
+                    "t":  "I\u0027m sorry for the late reply.",
+                    "heard":  "I\u0027m sorry for the late reply.",
+                    "ok":  true
+                },
+    "jvr1si":  {
+                   "t":  "Sorry for the slow reply!",
+                   "heard":  "Sorry for the slow reply.",
+                   "ok":  true
+               },
+    "1wjdjsx":  {
+                    "t":  "I apologize for the delay.",
+                    "heard":  "I apologize for the delay.",
+                    "ok":  true
+                },
+    "fla39h":  {
+                   "t":  "Sorry this took so long.",
+                   "heard":  "Sorry, this took so long.",
+                   "ok":  true
+               },
+    "1hqb7r7":  {
+                    "t":  "I was out of the office last week.",
+                    "heard":  "I was out of the office last week.",
+                    "ok":  true
+                },
+    "r34ex":  {
+                  "t":  "I was out last week.",
+                  "heard":  "I was out last week.",
+                  "ok":  true
+              },
+    "mgg6fk":  {
+                   "t":  "Your email got buried in my inbox.",
+                   "heard":  "Your email got buried in my inbox.",
+                   "ok":  true
+               },
+    "8p1q4c":  {
+                   "t":  "Your email slipped through the cracks.",
+                   "heard":  "Your email slipped through the cracks.",
+                   "ok":  true
+               },
+    "1cahub9":  {
+                    "t":  "Thank you for your patience.",
+                    "heard":  "Thank you for your patience.",
+                    "ok":  true
+                },
+    "lyhwk3":  {
+                   "t":  "Thanks for bearing with me.",
+                   "heard":  "Thanks for bearing with me.",
+                   "ok":  true
+               },
+    "863o93":  {
+                   "t":  "I\u0027ll get back to you by the end of today.",
+                   "heard":  "I\u0027ll get back to you by the end of today.",
+                   "ok":  true
+               },
+    "15qd8eh":  {
+                    "t":  "I\u0027ll get back to you by end of day.",
+                    "heard":  "I\u0027ll get back to you by end of day.",
+                    "ok":  true
+                },
+    "n3qjfs":  {
+                   "t":  "Could you do me a favor?",
+                   "heard":  "Could you do me a favor?",
+                   "ok":  true
+               },
+    "hw5b3h":  {
+                   "t":  "Can you do me a favor?",
+                   "heard":  "Can you do me a favor?",
+                   "ok":  true
+               },
+    "ccnyvn":  {
+                   "t":  "Would you mind checking this for me?",
+                   "heard":  "Would you mind checking this for me?",
+                   "ok":  true
+               },
+    "2b483h":  {
+                   "t":  "Mind taking a look at this?",
+                   "heard":  "Mind taking a look at this?",
+                   "ok":  true
+               },
+    "hvm5jr":  {
+                   "t":  "I need some help with this report.",
+                   "heard":  "I need some help with this report.",
+                   "ok":  true
+               },
+    "rfe23r":  {
+                   "t":  "Could use a hand with this report.",
+                   "heard":  "Could use a hand with this report.",
+                   "ok":  true
+               },
+    "iuhwl9":  {
+                   "t":  "Do you have a minute?",
+                   "heard":  "Do you have a minute?",
+                   "ok":  true
+               },
+    "n7ebns":  {
+                   "t":  "Got a sec?",
+                   "heard":  "Got a sec?",
+                   "ok":  true
+               },
+    "120kviu":  {
+                    "t":  "If it\u0027s not too much trouble, please call the client.",
+                    "heard":  "If it\u0027s not too much trouble, please call the client.",
+                    "ok":  true
+                },
+    "7aj2qs":  {
+                   "t":  "If you don\u0027t mind, could you call the client?",
+                   "heard":  "If you don\u0027t mind, could you call the client?",
+                   "ok":  true
+               },
+    "53z7m4":  {
+                   "t":  "I\u0027d really appreciate your help.",
+                   "heard":  "I\u0027d really appreciate your help.",
+                   "ok":  true
+               },
+    "1ra1e2c":  {
+                    "t":  "I owe you one.",
+                    "heard":  "I owe you one.",
+                    "ok":  true
+                },
+    "1x194f4":  {
+                    "t":  "I\u0027m afraid I can\u0027t make it.",
+                    "heard":  "I\u0027m afraid I can\u0027t make it.",
+                    "ok":  true
+                },
+    "1vhbvvf":  {
+                    "t":  "I can\u0027t make it, sorry.",
+                    "heard":  "I can\u0027t make it. Sorry.",
+                    "ok":  true
+                },
+    "1t2i15a":  {
+                    "t":  "Unfortunately, that\u0027s not possible this week.",
+                    "heard":  "Unfortunately, that\u0027s not possible this week.",
+                    "ok":  true
+                },
+    "z95e08":  {
+                   "t":  "This week\u0027s not gonna work.",
+                   "heard":  "This week\u0027s not going to work.",
+                   "ok":  false
+               },
+    "ipz6do":  {
+                   "t":  "I\u0027d love to, but I have another meeting.",
+                   "heard":  "I\u0027d love to, but I have another meeting.",
+                   "ok":  true
+               },
+    "1pkuebw":  {
+                    "t":  "I\u0027d love to, but I\u0027m booked.",
+                    "heard":  "I\u0027d love to, but I\u0027m booked.",
+                    "ok":  true
+                },
+    "11r7l4":  {
+                   "t":  "I don\u0027t think I\u0027m the right person for this.",
+                   "heard":  "I don\u0027t think I\u0027m the right person for this.",
+                   "ok":  true
+               },
+    "c9mitj":  {
+                   "t":  "I\u0027m probably not the best person for this.",
+                   "heard":  "I\u0027m probably not the best person for this.",
+                   "ok":  true
+               },
+    "sdx6oe":  {
+                   "t":  "Let me think about it and get back to you.",
+                   "heard":  "Let me think about it and get back to you.",
+                   "ok":  true
+               },
+    "1clqo75":  {
+                    "t":  "Let me get back to you on that.",
+                    "heard":  "Let me get back to you on that.",
+                    "ok":  true
+                },
+    "my244h":  {
+                   "t":  "Maybe next time.",
+                   "heard":  "Maybe next time.",
+                   "ok":  true
+               },
+    "1e7xv0s":  {
+                    "t":  "Rain check?",
+                    "heard":  "Rain check?",
+                    "ok":  true
+                },
+    "de7y8w":  {
+                   "t":  "Is there anything I can help with?",
+                   "heard":  "Is there anything I can help with?",
+                   "ok":  true
+               },
+    "1yoxpto":  {
+                    "t":  "Need a hand?",
+                    "heard":  "Need a hand?",
+                    "ok":  true
+                },
+    "1898wmv":  {
+                    "t":  "Let me know if you need anything.",
+                    "heard":  "Let me know if you need anything.",
+                    "ok":  true
+                },
+    "l66vrb":  {
+                   "t":  "Holler if you need anything.",
+                   "heard":  "Holler if you need anything.",
+                   "ok":  true
+               },
+    "ytb82i":  {
+                   "t":  "I can take care of that for you.",
+                   "heard":  "I can take care of that for you.",
+                   "ok":  true
+               },
+    "x5upbb":  {
+                   "t":  "I got it.",
+                   "heard":  "I got it.",
+                   "ok":  true
+               },
+    "1uq2e49":  {
+                    "t":  "Would you like me to send it again?",
+                    "heard":  "Would you like me to send it again?",
+                    "ok":  true
+                },
+    "d20grp":  {
+                   "t":  "Want me to resend it?",
+                   "heard":  "Want me to resend it?",
+                   "ok":  true
+               },
+    "4kjtuo":  {
+                   "t":  "I\u0027m happy to help.",
+                   "heard":  "I\u0027m happy to help.",
+                   "ok":  true
+               },
+    "1d84l7o":  {
+                    "t":  "Happy to help!",
+                    "heard":  "Happy to help.",
+                    "ok":  true
+                },
+    "1q4cobt":  {
+                    "t":  "Shall I book a meeting room?",
+                    "heard":  "Shall I book a meeting room?",
+                    "ok":  true
+                },
+    "1lhv1c6":  {
+                    "t":  "Should I grab a room?",
+                    "heard":  "Should I grab a room?",
+                    "ok":  true
+                },
+    "deq7d4":  {
+                   "t":  "Thank you so much for your help.",
+                   "heard":  "Thank you so much for your help.",
+                   "ok":  true
+               },
+    "1iotphl":  {
+                    "t":  "Thanks a ton!",
+                    "heard":  "Thanks a ton.",
+                    "ok":  true
+                },
+    "14du2jx":  {
+                    "t":  "I really appreciate your support.",
+                    "heard":  "I really appreciate your support.",
+                    "ok":  true
+                },
+    "1bgfnfi":  {
+                    "t":  "I really appreciate it.",
+                    "heard":  "I really appreciate it.",
+                    "ok":  true
+                },
+    "1xfylcr":  {
+                    "t":  "That was very kind of you.",
+                    "heard":  "That was very kind of you.",
+                    "ok":  true
+                },
+    "wxinkt":  {
+                   "t":  "That\u0027s so nice of you.",
+                   "heard":  "That\u0027s so nice of you.",
+                   "ok":  true
+               },
+    "19gfhb3":  {
+                    "t":  "Your advice was very helpful.",
+                    "heard":  "Your advice was very helpful.",
+                    "ok":  true
+                },
+    "rbusdn":  {
+                   "t":  "That advice really helped.",
+                   "heard":  "That advice really helped.",
+                   "ok":  true
+               },
+    "1fsbqtr":  {
+                    "t":  "We couldn\u0027t have done it without you.",
+                    "heard":  "We couldn\u0027t have done it without you.",
+                    "ok":  true
+                },
+    "1et376t":  {
+                    "t":  "Couldn\u0027t have done it without you.",
+                    "heard":  "Couldn\u0027t have done it without you.",
+                    "ok":  true
+                },
+    "qc97as":  {
+                   "t":  "Thanks for having me.",
+                   "heard":  "Thanks for having me.",
+                   "ok":  true
+               },
+    "nucs21":  {
+                   "t":  "Thanks for having me!",
+                   "heard":  "Thanks for having me.",
+                   "ok":  true
+               },
+    "1dnqciv":  {
+                    "t":  "I\u0027m sorry. That was my mistake.",
+                    "heard":  "I\u0027m sorry. That was my mistake.",
+                    "ok":  true
+                },
+    "mb82ba":  {
+                   "t":  "My bad.",
+                   "heard":  "My bad.",
+                   "ok":  true
+               },
+    "18hysho":  {
+                    "t":  "I apologize for the confusion.",
+                    "heard":  "I apologize for the confusion.",
+                    "ok":  true
+                },
+    "1pmurqk":  {
+                    "t":  "Sorry for the mix-up.",
+                    "heard":  "Sorry for the mix up.",
+                    "ok":  true
+                },
+    "13a3lwn":  {
+                    "t":  "I sent you the wrong file.",
+                    "heard":  "I sent you the wrong file.",
+                    "ok":  true
+                },
+    "1bze1lb":  {
+                    "t":  "Oops, wrong file.",
+                    "heard":  "Oops, wrong file.",
+                    "ok":  true
+                },
+    "1frum51":  {
+                    "t":  "I\u0027ll fix it right away.",
+                    "heard":  "I\u0027ll fix it right away.",
+                    "ok":  true
+                },
+    "z3eiik":  {
+                   "t":  "I\u0027m on it.",
+                   "heard":  "I\u0027m on it.",
+                   "ok":  true
+               },
+    "v0ezy1":  {
+                   "t":  "It won\u0027t happen again.",
+                   "heard":  "It won\u0027t happen again.",
+                   "ok":  true
+               },
+    "1sloj9y":  {
+                    "t":  "Won\u0027t happen again.",
+                    "heard":  "Won\u0027t happen again.",
+                    "ok":  true
+                },
+    "1xa6nh6":  {
+                    "t":  "Thank you for pointing that out.",
+                    "heard":  "Thank you for pointing that out.",
+                    "ok":  true
+                },
+    "vv0n9g":  {
+                   "t":  "Good catch, thanks.",
+                   "heard":  "Good catch. Thanks.",
+                   "ok":  true
+               },
+    "1nfubz5":  {
+                    "t":  "The project is on schedule.",
+                    "heard":  "The project is on schedule.",
+                    "ok":  true
+                },
+    "2kgjzf":  {
+                   "t":  "We\u0027re on track.",
+                   "heard":  "We\u0027re on track.",
+                   "ok":  true
+               },
+    "91a2kf":  {
+                   "t":  "We have finished about seventy percent.",
+                   "heard":  "We have finished about 70%.",
+                   "ok":  false
+               },
+    "3mxgf7":  {
+                   "t":  "We\u0027re about seventy percent done.",
+                   "heard":  "We\u0027re about 70% done.",
+                   "ok":  false
+               },
+    "2zebiw":  {
+                   "t":  "The draft will be ready by Wednesday.",
+                   "heard":  "The draft will be ready by Wednesday.",
+                   "ok":  true
+               },
+    "1bmzvzo":  {
+                    "t":  "The draft should be done by Wednesday.",
+                    "heard":  "The draft should be done by Wednesday.",
+                    "ok":  true
+                },
+    "40irhi":  {
+                   "t":  "We are slightly behind schedule.",
+                   "heard":  "We are slightly behind schedule.",
+                   "ok":  true
+               },
+    "14ms4zf":  {
+                    "t":  "We\u0027re running a little behind.",
+                    "heard":  "We\u0027re running a little behind.",
+                    "ok":  true
+                },
+    "21g0mh":  {
+                   "t":  "Here is a quick update on the project.",
+                   "heard":  "Here is a quick update on the project.",
+                   "ok":  true
+               },
+    "mqlgie":  {
+                   "t":  "Quick update on the project.",
+                   "heard":  "Quick update on the project.",
+                   "ok":  true
+               },
+    "1dul9c8":  {
+                    "t":  "Everything is going smoothly so far.",
+                    "heard":  "Everything is going smoothly so far.",
+                    "ok":  true
+                },
+    "hsonzh":  {
+                   "t":  "So far, so good.",
+                   "heard":  "So far, so good.",
+                   "ok":  true
+               },
+    "8lizso":  {
+                   "t":  "We have a small problem.",
+                   "heard":  "We have a small problem.",
+                   "ok":  true
+               },
+    "hs13j0":  {
+                   "t":  "We\u0027ve got a small issue.",
+                   "heard":  "We\u0027ve got a small issue.",
+                   "ok":  true
+               },
+    "1opb938":  {
+                    "t":  "The shipment has been delayed.",
+                    "heard":  "The shipment has been delayed.",
+                    "ok":  true
+                },
+    "1u3gd4d":  {
+                    "t":  "The shipment\u0027s running late.",
+                    "heard":  "The shipment\u0027s running late.",
+                    "ok":  true
+                },
+    "ziaqdz":  {
+                   "t":  "The system is down at the moment.",
+                   "heard":  "The system is down at the moment.",
+                   "ok":  true
+               },
+    "16yjx1z":  {
+                    "t":  "The system\u0027s down right now.",
+                    "heard":  "The system\u0027s down right now.",
+                    "ok":  true
+                },
+    "12wze6q":  {
+                    "t":  "We are looking into the cause.",
+                    "heard":  "We are looking into the cause.",
+                    "ok":  true
+                },
+    "kzn5sp":  {
+                   "t":  "We\u0027re looking into it.",
+                   "heard":  "We\u0027re looking into it.",
+                   "ok":  true
+               },
+    "6wuyvo":  {
+                   "t":  "I suggest we inform the client today.",
+                   "heard":  "I suggest we inform the client today.",
+                   "ok":  true
+               },
+    "1kqaar1":  {
+                    "t":  "We should probably give the client a heads-up today.",
+                    "heard":  "We should probably give the client a heads up today.",
+                    "ok":  true
+                },
+    "a7o37q":  {
+                   "t":  "I\u0027ll keep you posted.",
+                   "heard":  "I\u0027ll keep you posted.",
+                   "ok":  true
+               },
+    "vw5q2r":  {
+                   "t":  "I\u0027ll keep you in the loop.",
+                   "heard":  "I\u0027ll keep you in the loop.",
+                   "ok":  true
+               },
+    "36g46k":  {
+                   "t":  "When\u0027s this due?",
+                   "heard":  "When\u0027s this due?",
+                   "ok":  true
+               },
+    "2pzot9":  {
+                   "t":  "This needs to be done by Monday.",
+                   "heard":  "This needs to be done by Monday.",
+                   "ok":  true
+               },
+    "oobqc4":  {
+                   "t":  "This has to be done by Monday.",
+                   "heard":  "This has to be done by Monday.",
+                   "ok":  true
+               },
+    "1pf9of0":  {
+                    "t":  "Is it possible to extend the deadline?",
+                    "heard":  "Is it possible to extend the deadline?",
+                    "ok":  true
+                },
+    "1we6j9n":  {
+                    "t":  "Any chance we could get more time?",
+                    "heard":  "Any chance we could get more time?",
+                    "ok":  true
+                },
+    "1caeu3n":  {
+                    "t":  "We can meet the deadline.",
+                    "heard":  "We can meet the deadline.",
+                    "ok":  true
+                },
+    "rbrrwa":  {
+                   "t":  "We can make it.",
+                   "heard":  "We can make it.",
+                   "ok":  true
+               },
+    "1iivfvw":  {
+                    "t":  "It\u0027s a tight schedule.",
+                    "heard":  "It\u0027s a tight schedule.",
+                    "ok":  true
+                },
+    "qw1cbu":  {
+                   "t":  "It\u0027s gonna be tight.",
+                   "heard":  "It\u0027s gonna be tight.",
+                   "ok":  true
+               },
+    "12kzzgy":  {
+                    "t":  "Please treat this as a priority.",
+                    "heard":  "Please treat this as a priority.",
+                    "ok":  true
+                },
+    "1eyqyty":  {
+                    "t":  "This one\u0027s urgent.",
+                    "heard":  "This one\u0027s urgent.",
+                    "ok":  true
+                },
+    "z8es2z":  {
+                   "t":  "Sales went up by ten percent.",
+                   "heard":  "Sales went up by 10%.",
+                   "ok":  false
+               },
+    "8j5w2m":  {
+                   "t":  "Sales are up ten percent.",
+                   "heard":  "Sales are up 10%.",
+                   "ok":  false
+               },
+    "wyu8ln":  {
+                   "t":  "Costs went down slightly last quarter.",
+                   "heard":  "Costs went down slightly last quarter.",
+                   "ok":  true
+               },
+    "yzg7wn":  {
+                   "t":  "Costs dipped a bit last quarter.",
+                   "heard":  "Costs dipped a bit last quarter.",
+                   "ok":  true
+               },
+    "1mmn6q1":  {
+                    "t":  "Our revenue was two point five billion won.",
+                    "heard":  "Our revenue was 2.5 billion won.",
+                    "ok":  false
+                },
+    "5uzmaq":  {
+                   "t":  "Revenue came in at two point five billion won.",
+                   "heard":  "Revenue came in at 2.5 billion won.",
+                   "ok":  false
+               },
+    "fmterh":  {
+                   "t":  "The number is higher than we expected.",
+                   "heard":  "The number is higher than we expected.",
+                   "ok":  true
+               },
+    "1ul3pnt":  {
+                    "t":  "That\u0027s higher than we thought.",
+                    "heard":  "That\u0027s higher than we thought.",
+                    "ok":  true
+                },
+    "1tsc0l4":  {
+                    "t":  "This chart shows the monthly trend.",
+                    "heard":  "This chart shows the monthly trend.",
+                    "ok":  true
+                },
+    "1crr5cy":  {
+                    "t":  "Here\u0027s the monthly trend.",
+                    "heard":  "Here\u0027s the monthly trend.",
+                    "ok":  true
+                },
+    "19jw4fj":  {
+                    "t":  "It\u0027s about the same as last year.",
+                    "heard":  "It\u0027s about the same as last year.",
+                    "ok":  true
+                },
+    "4fokf0":  {
+                   "t":  "It\u0027s pretty flat compared to last year.",
+                   "heard":  "It\u0027s pretty flat compared to last year.",
+                   "ok":  true
+               },
+    "5r7tf2":  {
+                   "t":  "Good afternoon, everyone. Thank you for coming.",
+                   "heard":  "Good afternoon, everyone. Thank you for coming.",
+                   "ok":  true
+               },
+    "1hm6aqc":  {
+                    "t":  "Hi, everyone. Thanks for being here.",
+                    "heard":  "Hi everyone. Thanks for being here.",
+                    "ok":  true
+                },
+    "1y5tp6e":  {
+                    "t":  "Today I\u0027m going to talk about our new strategy.",
+                    "heard":  "Today, I\u0027m going to talk about our new strategy.",
+                    "ok":  true
+                },
+    "3aobc8":  {
+                   "t":  "Today I\u0027ll walk you through our new strategy.",
+                   "heard":  "Today, I\u0027ll walk you through our new strategy.",
+                   "ok":  true
+               },
+    "137582v":  {
+                    "t":  "My presentation has three parts.",
+                    "heard":  "My presentation has three parts.",
+                    "ok":  true
+                },
+    "xeauim":  {
+                   "t":  "I\u0027ve split this into three parts.",
+                   "heard":  "I\u0027ve split this into three parts.",
+                   "ok":  true
+               },
+    "wqhqdg":  {
+                   "t":  "It will take about fifteen minutes.",
+                   "heard":  "It will take about 15 minutes.",
+                   "ok":  true
+               },
+    "1oecgf2":  {
+                    "t":  "This\u0027ll take about fifteen minutes.",
+                    "heard":  "This\u0027ll take about 15 minutes.",
+                    "ok":  true
+                },
+    "1xg648h":  {
+                    "t":  "Please feel free to ask questions at the end.",
+                    "heard":  "Please feel free to ask questions at the end.",
+                    "ok":  true
+                },
+    "173ztgd":  {
+                    "t":  "Save your questions for the end, if you can.",
+                    "heard":  "Save your questions for the end if you can.",
+                    "ok":  true
+                },
+    "zbwuni":  {
+                   "t":  "Let me start with some background.",
+                   "heard":  "Let me start with some background.",
+                   "ok":  true
+               },
+    "egqcvf":  {
+                   "t":  "Let me give you some context first.",
+                   "heard":  "Let me give you some context first.",
+                   "ok":  true
+               },
+    "1pdc9iy":  {
+                    "t":  "Let\u0027s move on to the next slide.",
+                    "heard":  "Let\u0027s move on to the next slide.",
+                    "ok":  true
+                },
+    "oiyiii":  {
+                   "t":  "Moving on.",
+                   "heard":  "Moving on.",
+                   "ok":  true
+               },
+    "lqf4j0":  {
+                   "t":  "As you can see, the trend is positive.",
+                   "heard":  "As you can see, the trend is positive.",
+                   "ok":  true
+               },
+    "1h087q4":  {
+                    "t":  "As you can see, things are looking up.",
+                    "heard":  "As you can see, things are looking up.",
+                    "ok":  true
+                },
+    "ax17un":  {
+                   "t":  "This is the most important point.",
+                   "heard":  "This is the most important point.",
+                   "ok":  true
+               },
+    "vbp809":  {
+                   "t":  "Here\u0027s the big takeaway.",
+                   "heard":  "Here\u0027s the big takeaway.",
+                   "ok":  true
+               },
+    "19ygsv7":  {
+                    "t":  "Let me give you an example.",
+                    "heard":  "Let me give you an example.",
+                    "ok":  true
+                },
+    "1xogiik":  {
+                    "t":  "Here\u0027s an example.",
+                    "heard":  "Here\u0027s an example.",
+                    "ok":  true
+                },
+    "e33v4a":  {
+                   "t":  "To conclude, we need to act quickly.",
+                   "heard":  "To conclude, we need to act quickly.",
+                   "ok":  true
+               },
+    "u8q47u":  {
+                   "t":  "Bottom line, we need to move fast.",
+                   "heard":  "Bottom line, we need to move fast.",
+                   "ok":  true
+               },
+    "1w5irg6":  {
+                    "t":  "Thank you for your attention.",
+                    "heard":  "Thank you for your attention.",
+                    "ok":  true
+                },
+    "glpbum":  {
+                   "t":  "That\u0027s a great question.",
+                   "heard":  "That\u0027s a great question.",
+                   "ok":  true
+               },
+    "xwg6ok":  {
+                   "t":  "Great question.",
+                   "heard":  "Great question.",
+                   "ok":  true
+               },
+    "awh8je":  {
+                   "t":  "Could you repeat the question?",
+                   "heard":  "Could you repeat the question?",
+                   "ok":  true
+               },
+    "1rwm6a3":  {
+                    "t":  "Sorry, what was the question again?",
+                    "heard":  "Sorry, what was the question again?",
+                    "ok":  true
+                },
+    "egngic":  {
+                   "t":  "I don\u0027t have that number with me right now.",
+                   "heard":  "I don\u0027t have that number with me right now.",
+                   "ok":  true
+               },
+    "1kqbv0w":  {
+                    "t":  "I don\u0027t have that number handy.",
+                    "heard":  "I don\u0027t have that number handy.",
+                    "ok":  true
+                },
+    "ia8xzk":  {
+                   "t":  "Let me check and get back to you.",
+                   "heard":  "Let me check and get back to you.",
+                   "ok":  true
+               },
+    "d99bos":  {
+                   "t":  "Let me check and circle back.",
+                   "heard":  "Let me check and circle back.",
+                   "ok":  true
+               },
+    "v5rj6l":  {
+                   "t":  "Does that answer your question?",
+                   "heard":  "Does that answer your question?",
+                   "ok":  true
+               },
+    "e9xtvs":  {
+                   "t":  "Does that make sense?",
+                   "heard":  "Does that make sense?",
+                   "ok":  true
+               },
+    "1jf3xcz":  {
+                    "t":  "Are there any other questions?",
+                    "heard":  "Are there any other questions?",
+                    "ok":  true
+                },
+    "1k41d1p":  {
+                    "t":  "Anything else?",
+                    "heard":  "Anything else?",
+                    "ok":  true
+                },
+    "xte985":  {
+                   "t":  "We\u0027d like to find a solution that works for both of us.",
+                   "heard":  "We\u0027d like to find a solution that works for both of us.",
+                   "ok":  true
+               },
+    "w6pior":  {
+                   "t":  "Let\u0027s find something that works for both of us.",
+                   "heard":  "Let\u0027s find something that works for both of us.",
+                   "ok":  true
+               },
+    "1j2jcmu":  {
+                    "t":  "What is your main concern?",
+                    "heard":  "What is your main concern?",
+                    "ok":  true
+                },
+    "1bhb9oa":  {
+                    "t":  "What\u0027s your biggest concern?",
+                    "heard":  "What\u0027s your biggest concern?",
+                    "ok":  true
+                },
+    "14t2alq":  {
+                    "t":  "We\u0027re flexible on the delivery date.",
+                    "heard":  "We\u0027re flexible on the delivery date.",
+                    "ok":  true
+                },
+    "1qmwxkv":  {
+                    "t":  "We\u0027ve got some wiggle room on the delivery date.",
+                    "heard":  "We\u0027ve got some wiggle room on the delivery date.",
+                    "ok":  true
+                },
+    "u3v2yu":  {
+                   "t":  "That\u0027s a little higher than our budget.",
+                   "heard":  "That\u0027s a little higher than our budget.",
+                   "ok":  true
+               },
+    "18uxn4v":  {
+                    "t":  "That\u0027s a bit over our budget.",
+                    "heard":  "That\u0027s a bit over our budget.",
+                    "ok":  true
+                },
+    "11zs098":  {
+                    "t":  "If you can lower the price, we can sign today.",
+                    "heard":  "If you can lower the price, we can sign today.",
+                    "ok":  true
+                },
+    "26262q":  {
+                   "t":  "Drop the price a little and we can sign today.",
+                   "heard":  "Drop the price a little and we can sign today.",
+                   "ok":  true
+               },
+    "1xaposz":  {
+                    "t":  "Let\u0027s meet halfway.",
+                    "heard":  "Let\u0027s meet halfway.",
+                    "ok":  true
+                },
+    "1trq450":  {
+                    "t":  "Let\u0027s split the difference.",
+                    "heard":  "Let\u0027s split the difference.",
+                    "ok":  true
+                },
+    "1qbewtm":  {
+                    "t":  "Could you send us a price quote?",
+                    "heard":  "Could you send us a price quote?",
+                    "ok":  true
+                },
+    "1nc1ney":  {
+                    "t":  "Can you send over a quote?",
+                    "heard":  "Can you send over a quote?",
+                    "ok":  true
+                },
+    "1a0b6tt":  {
+                    "t":  "Does the price include shipping?",
+                    "heard":  "Does the price include shipping?",
+                    "ok":  true
+                },
+    "da72e0":  {
+                   "t":  "Is shipping included?",
+                   "heard":  "Is shipping included?",
+                   "ok":  true
+               },
+    "17rchy3":  {
+                    "t":  "Do you offer a discount for large orders?",
+                    "heard":  "Do you offer a discount for large orders?",
+                    "ok":  true
+                },
+    "1ex9b31":  {
+                    "t":  "Any discount if we order in bulk?",
+                    "heard":  "Any discount if we order in bulk?",
+                    "ok":  true
+                },
+    "1kru0di":  {
+                    "t":  "What are your payment terms?",
+                    "heard":  "What are your payment terms?",
+                    "ok":  true
+                },
+    "1j8k60i":  {
+                    "t":  "How does payment work?",
+                    "heard":  "How does payment work?",
+                    "ok":  true
+                },
+    "9yovak":  {
+                   "t":  "We usually pay within thirty days.",
+                   "heard":  "We usually pay within 30 days.",
+                   "ok":  true
+               },
+    "ewzi6z":  {
+                   "t":  "We normally pay in thirty days.",
+                   "heard":  "We normally pay in 30 days.",
+                   "ok":  true
+               },
+    "1kfkdia":  {
+                    "t":  "Is this your best price?",
+                    "heard":  "Is this your best price?",
+                    "ok":  true
+                },
+    "1s9z7aq":  {
+                    "t":  "Is that the best you can do?",
+                    "heard":  "Is that the best you can do?",
+                    "ok":  true
+                },
+    "158vtvb":  {
+                    "t":  "Let\u0027s confirm what we agreed on.",
+                    "heard":  "Let\u0027s confirm what we agreed on.",
+                    "ok":  true
+                },
+    "pnymqw":  {
+                   "t":  "Let\u0027s make sure we\u0027re on the same page.",
+                   "heard":  "Let\u0027s make sure we\u0027re on the same page.",
+                   "ok":  true
+               },
+    "s7az6j":  {
+                   "t":  "We will send you the contract this week.",
+                   "heard":  "We will send you the contract this week.",
+                   "ok":  true
+               },
+    "1h7hl7t":  {
+                    "t":  "We\u0027ll get the contract to you this week.",
+                    "heard":  "We\u0027ll get the contract to you this week.",
+                    "ok":  true
+                },
+    "l17d7w":  {
+                   "t":  "Please review the terms carefully.",
+                   "heard":  "Please review the terms carefully.",
+                   "ok":  true
+               },
+    "1lm7pc9":  {
+                    "t":  "Take a close look at the terms.",
+                    "heard":  "Take a close look at the terms.",
+                    "ok":  true
+                },
+    "oqt0h2":  {
+                   "t":  "We need to check with our legal team.",
+                   "heard":  "We need to check with our legal team.",
+                   "ok":  true
+               },
+    "50506l":  {
+                   "t":  "We\u0027ll need to run it by legal.",
+                   "heard":  "We\u0027ll need to run it by legal.",
+                   "ok":  true
+               },
+    "1px5yrc":  {
+                    "t":  "Everything looks good to us.",
+                    "heard":  "Everything looks good to us.",
+                    "ok":  true
+                },
+    "1t0olbc":  {
+                    "t":  "Looks good on our end.",
+                    "heard":  "Looks good on our end.",
+                    "ok":  true
+                },
+    "1lk4rwm":  {
+                    "t":  "We have a deal.",
+                    "heard":  "We have a deal.",
+                    "ok":  true
+                },
+    "fqblhm":  {
+                   "t":  "Deal!",
+                   "heard":  "Deal.",
+                   "ok":  true
+               },
+    "1h42z1w":  {
+                    "t":  "Welcome to our office.",
+                    "heard":  "Welcome to our office.",
+                    "ok":  true
+                },
+    "qlgf7t":  {
+                   "t":  "Welcome! Glad you made it.",
+                   "heard":  "Welcome! Glad you made it.",
+                   "ok":  true
+               },
+    "lwyv4m":  {
+                   "t":  "Did you find us easily?",
+                   "heard":  "Did you find us easily?",
+                   "ok":  true
+               },
+    "1g4t1b6":  {
+                    "t":  "Was it easy to find us?",
+                    "heard":  "Was it easy to find us?",
+                    "ok":  true
+                },
+    "1h49dgh":  {
+                    "t":  "Could you keep my luggage until this afternoon?",
+                    "heard":  "Could you keep my luggage until this afternoon?",
+                    "ok":  true
+                },
+    "1oxfvtk":  {
+                    "t":  "Can I leave my bags here till this afternoon?",
+                    "heard":  "Can I leave my bags here till this afternoon?",
+                    "ok":  true
+                },
+    "inaesk":  {
+                   "t":  "Checking out, room 512.",
+                   "heard":  "Checking out room 512.",
+                   "ok":  true
+               },
+    "1b9zgky":  {
+                    "t":  "The AC\u0027s not working.",
+                    "heard":  "The AC\u0027s not working.",
+                    "ok":  true
+                }
+}
