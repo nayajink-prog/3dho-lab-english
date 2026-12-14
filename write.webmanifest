@@ -1,0 +1,2 @@
+{"name":"영어 문장 쓰기","short_name":"문장 쓰기","id":"./write.html","description":"듣고, 맞추고, 직접 써 보는 영어 문장 쓰기","lang":"ko","start_url":"./write.html","scope":"./","display":"standalone","background_color":"#ffffff","theme_color":"#ffffff",
+"icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}

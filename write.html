@@ -1,0 +1,442 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="듣고, 맞추고, 직접 써 보는 영어 문장 쓰기 연습">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="문장 쓰기">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="write.webmanifest">
+<title>영어 문장 쓰기</title>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
+<script>(function(){var ua=navigator.userAgent||'';try{if(/KAKAOTALK/i.test(ua)){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);}}catch(e){}})();</script>
+<script>try{var t=localStorage.getItem('eng-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* 영어 문장 쓰기 v1.0 · 색·버튼은 3Dho LAB English(index.html)와 같은 값 */
+:root{
+  --bg:#f5f7fa; --surface:#ffffff; --sunk:#eef1f5; --ink:#111418; --muted:#4f5763; --line:#dfe3e8;
+  --accent:#1f66d1; --accent-ink:#ffffff; --accent-soft:#e8f0fc;
+  --good:#1d7a49; --good-soft:#e1f3e8; --warn:#8a5a0c; --warn-soft:#faefdc; --bad:#b4332d; --bad-soft:#fce6e4;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-en:"Segoe UI","SF Pro Text",-apple-system,system-ui,sans-serif;
+  --f-num:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c0e11; --surface:#15181d; --sunk:#1c2026; --ink:#eef1f4; --muted:#a6aeb8; --line:#2b3038;
+  --accent:#6ea6ff; --accent-ink:#0a1322; --accent-soft:#16253d;
+  --good:#6fd39b; --good-soft:#12301f; --warn:#f0bd62; --warn-soft:#33270f; --bad:#ff8a82; --bad-soft:#3a1a18; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c0e11; --surface:#15181d; --sunk:#1c2026; --ink:#eef1f4; --muted:#a6aeb8; --line:#2b3038;
+  --accent:#6ea6ff; --accent-ink:#0a1322; --accent-soft:#16253d;
+  --good:#6fd39b; --good-soft:#12301f; --warn:#f0bd62; --warn-soft:#33270f; --bad:#ff8a82; --bad-soft:#3a1a18; color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;margin:0;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{padding-block:10px;display:flex;align-items:center;gap:10px}
+.top h1{margin:0;font-size:18px}
+.top h1 a{color:var(--ink);text-decoration:none}
+.ver{font-family:var(--f-num);font-size:11px;color:var(--muted)}
+.top .today{margin-left:auto;font-family:var(--f-num);font-weight:600;color:var(--accent);font-size:13px;white-space:nowrap}
+main{display:grid;gap:14px;padding-top:14px}
+h2{font-size:18px;margin:0}
+h3{font-size:15px;margin:0}
+p{margin:0}
+.muted{color:var(--muted)}.small{font-size:13px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,.btn{font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;-webkit-tap-highlight-color:transparent}
+button.primary,.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button.sm{min-height:36px;padding:5px 11px;font-size:13px;border-radius:999px}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill.good{background:var(--good-soft);color:var(--good)}.pill.info{background:var(--accent-soft);color:var(--accent)}.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.bar{height:8px;background:var(--sunk);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);transition:width .25s}
+/* 8일 카드 */
+.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:3px;text-decoration:none;color:inherit}
+.day .dn{font-family:var(--f-num);font-weight:600;font-size:13px;color:var(--muted)}
+.day b{font-size:15px;line-height:1.35}
+.day .ex{font-family:var(--f-en);font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day.next{border:2px solid var(--accent);background:var(--accent-soft)}
+.day.next .dn{color:var(--accent)}
+.day.done{background:var(--good-soft);border-color:transparent}
+.day.done .dn{color:var(--good)}
+.banner{border-radius:12px;padding:12px 14px;font-weight:600;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.banner.good{background:var(--good-soft);color:var(--good)}
+.banner.info{background:var(--accent-soft);color:var(--accent)}
+.list a{display:flex;justify-content:space-between;gap:8px;padding:11px 2px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:500}
+.list a:first-child{border-top:0}
+/* 학습 */
+.step{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.02em}
+.stage{background:var(--sunk);border-radius:14px;padding:16px 14px;display:grid;gap:10px;text-align:center}
+.en{font-family:var(--f-en);font-size:21px;font-weight:600;line-height:1.45;overflow-wrap:break-word}
+.ko{font-size:17px;font-weight:600}
+.opts{display:grid;gap:8px}
+.opts button{justify-content:flex-start;text-align:left;font-family:var(--f-en);font-size:17px;font-weight:500;padding:12px 14px;min-height:52px}
+.opts button.right{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.opts button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.cards{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:52px;align-content:flex-start}
+.cards.ans{background:var(--surface);border:2px dashed var(--line);border-radius:12px;padding:8px;min-height:62px}
+.cards.ans.ok{border-color:var(--good);border-style:solid}
+.cards.ans.ng{border-color:var(--bad);border-style:solid}
+.card{font-family:var(--f-en);font-size:18px;font-weight:600;min-height:44px;padding:6px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);box-shadow:0 1px 0 var(--line)}
+.cards.ans .card{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.cards.ans .card.bad{background:var(--bad-soft);color:var(--bad)}
+input.w{font-family:var(--f-en);font-size:19px;width:100%;padding:11px 12px;min-height:52px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
+input.w:focus{border-color:var(--accent);outline:0}
+.diff{font-family:var(--f-en);font-size:18px;line-height:1.9;text-align:left}
+.diff .ok{color:var(--good);font-weight:600}
+.diff .miss{color:var(--bad);font-weight:600;background:var(--bad-soft);border-radius:4px;padding:0 3px}
+.diff .extra{color:var(--bad);text-decoration:line-through}
+.msg{font-weight:600;text-align:center;min-height:24px}
+.msg.good{color:var(--good)}.msg.bad{color:var(--bad)}
+.navrow{display:flex;gap:8px}.navrow>*{flex:1}
+.sent{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+.sent:first-of-type{border-top:0}
+.sent .en{font-size:17px;font-weight:500}
+.sent .ko{font-size:13px;font-weight:400;color:var(--muted)}
+.foot{font-size:12px;color:var(--muted);text-align:center;padding-top:4px}
+.share{width:100%;font-family:var(--f-body);font-size:15px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--sunk);color:var(--ink)}
+@media (max-width:380px){.days{grid-template-columns:minmax(0,1fr)}.en{font-size:19px}}
+</style>
+</head><body>
+<header class="top"><div class="wrap">
+  <h1><a href="#home">✏️ 영어 문장 쓰기</a></h1><span class="ver" id="ver"></span><span class="today" id="todayBadge"></span>
+</div></header>
+<div class="wrap"><main id="view" aria-live="polite"></main></div>
+
+<script>
+{
+const VER = 'v1.0';
+/* ===== 문장 데이터: 표현 4개 × 10문장 [영어, 한국어 뜻] ===== */
+const GROUPS = [
+{ id: 'W1', t: '알고 있는지 묻고 답하기', p: 'Do you know about ~? / Yes, I know ~. / No, I don\'t.', s: [
+  ["Do you know about the new library?", "새 도서관에 대해 알고 있니?"],
+  ["Yes, I know about it.", "응, 그것에 대해 알아."],
+  ["No, I don't.", "아니, 몰라."],
+  ["Do you know about K-pop?", "케이팝에 대해 알고 있니?"],
+  ["Yes, I know BTS.", "응, BTS를 알아."],
+  ["Do you know about the school festival?", "학교 축제에 대해 알고 있니?"],
+  ["No, I don't. What is it?", "아니, 몰라. 그게 뭐야?"],
+  ["Do you know about this game?", "이 게임에 대해 알고 있니?"],
+  ["Yes, I know it well.", "응, 그거 잘 알아."],
+  ["Do you know about Dokdo?", "독도에 대해 알고 있니?"]
+]},
+{ id: 'W2', t: '비교하기', p: 'A is taller / bigger / faster than B.', s: [
+  ["My brother is taller than me.", "우리 형(오빠)은 나보다 키가 커."],
+  ["A tiger is bigger than a cat.", "호랑이는 고양이보다 커."],
+  ["A cheetah is faster than a horse.", "치타는 말보다 빨라."],
+  ["Seoul is bigger than Busan.", "서울은 부산보다 커."],
+  ["This bag is heavier than that bag.", "이 가방은 저 가방보다 무거워."],
+  ["My phone is newer than yours.", "내 폰이 네 것보다 더 새것이야."],
+  ["Summer is hotter than spring.", "여름은 봄보다 더워."],
+  ["Math is easier than science.", "수학은 과학보다 쉬워."],
+  ["The river is longer than the bridge.", "강은 다리보다 길어."],
+  ["Jisu is faster than Minho.", "지수는 민호보다 빨라."]
+]},
+{ id: 'W3', t: '계획 묻고 답하기', p: 'What are you going to do ~? / I\'m going to ~.', s: [
+  ["What are you going to do this weekend?", "이번 주말에 뭐 할 거야?"],
+  ["I'm going to visit my grandma.", "할머니 댁에 갈 거야."],
+  ["What are you going to do after school?", "방과 후에 뭐 할 거야?"],
+  ["I'm going to play soccer.", "축구할 거야."],
+  ["I'm going to study English.", "영어 공부할 거야."],
+  ["What are you going to do on vacation?", "방학 때 뭐 할 거야?"],
+  ["I'm going to go to Jeju.", "제주도에 갈 거야."],
+  ["I'm going to read a book.", "책을 읽을 거야."],
+  ["What are you going to eat for lunch?", "점심으로 뭐 먹을 거야?"],
+  ["I'm going to watch a movie.", "영화를 볼 거야."]
+]},
+{ id: 'W4', t: '약속 장소·시간 정하기', p: 'Let\'s meet at (장소) at (시각).', s: [
+  ["Let's meet at the park at three.", "3시에 공원에서 만나자."],
+  ["Let's meet at the library at 10 o'clock.", "10시에 도서관에서 만나자."],
+  ["Let's meet at the bus stop at 8:30.", "8시 30분에 버스 정류장에서 만나자."],
+  ["Where shall we meet?", "어디서 만날까?"],
+  ["What time shall we meet?", "몇 시에 만날까?"],
+  ["Let's meet in front of the school at four.", "4시에 학교 앞에서 만나자."],
+  ["Let's meet at the station at noon.", "정오(낮 12시)에 역에서 만나자."],
+  ["See you at the park!", "공원에서 봐!"],
+  ["Let's meet at my house at two.", "2시에 우리 집에서 만나자."],
+  ["Sounds good. See you then.", "좋아. 그때 봐."]
+]}
+];
+const SENT = {}; GROUPS.forEach(g => g.s.forEach((x, i) => { SENT[g.id + '-' + (i + 1)] = { id: g.id + '-' + (i + 1), g, en: x[0], ko: x[1] }; }));
+/* 8일 코스: 표현마다 이틀(앞 5문장 / 뒤 5문장) */
+const DAYS = []; GROUPS.forEach(g => { DAYS.push({ g, ids: [1, 2, 3, 4, 5].map(n => g.id + '-' + n) }); DAYS.push({ g, ids: [6, 7, 8, 9, 10].map(n => g.id + '-' + n) }); });
+
+/* ===== 공통 도구 ===== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function btn(label, cls, fn) { const b = el('button', cls || '', label); b.type = 'button'; if (fn) b.onclick = fn; return b; }
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pad = n => String(n).padStart(2, '0');
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+const mmdd = s => +s.slice(5, 7) + '/' + +s.slice(8, 10);
+
+/* ===== 기록: 이 기기 브라우저에만 저장 (이름·점수 없음) ===== */
+const KEY = 'eng-write';
+const blank = () => ({ v: 1, days: {}, wrong: {}, log: {} });
+let S = blank();
+try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j && j.v === 1) S = Object.assign(blank(), j); } catch (e) { }
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
+const nextDay = () => { const i = DAYS.findIndex((_, k) => !S.days[k + 1]); return i < 0 ? 0 : i + 1; };
+const doneToday = () => Object.entries(S.days).filter(([, d]) => d === today()).map(([k]) => +k);
+
+/* ===== 음성: index.html과 같은 규칙 (voice/<키>.mp3 여자, voice/m/ 남자, 없으면 기기 음성) ===== */
+const vkey = t => { let h = 0x811c9dc5; for (const c of String(t).replace(/\s+/g, ' ').trim()) { h ^= c.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); };
+const VF = new Set(), VM = new Set();
+const loadIdx = (u, set) => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).then(j => Object.keys(j).forEach(k => set.add(k))).catch(() => { });
+if (location.protocol !== 'file:') { loadIdx('voice/index.json', VF); loadIdx('voice/m/index.json', VM); }
+const TTS = 'speechSynthesis' in window;
+let VOICES = []; const loadVoices = () => { if (TTS) VOICES = speechSynthesis.getVoices() || []; };
+if (TTS) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+const pickVoice = () => { const l = VOICES.filter(v => /^en[-_]/i.test(v.lang)); return l.find(v => /en[-_]US/i.test(v.lang) && /Samantha|Google US|Aria|Jenny|Ava|Allison/i.test(v.name)) || l.find(v => /en[-_]US/i.test(v.lang)) || l[0] || null; };
+const AU = new Audio(); AU.preload = 'auto';
+document.addEventListener('pointerdown', function unlock() { document.removeEventListener('pointerdown', unlock); try { AU.muted = true; AU.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='; AU.play().then(() => { AU.pause(); AU.muted = false; }).catch(() => { AU.muted = false; }); } catch (e) { } });
+let auFin = null;
+function playMp3(src, rate) {
+  if (auFin) auFin(false);
+  return new Promise(res => {
+    let done = false; const fin = ok => { if (!done) { done = true; if (auFin === fin) auFin = null; AU.onended = AU.onerror = null; res(ok); } };
+    auFin = fin; AU.pause(); AU.muted = false; AU.src = src; AU.playbackRate = rate; AU.preservesPitch = true;
+    AU.onended = () => fin(true); AU.onerror = () => fin(null);
+    AU.play().then(() => { AU.playbackRate = rate; }).catch(() => fin(null));
+  });
+}
+function speakDevice(text, rate) {
+  return new Promise(res => {
+    if (!TTS) return res(false);
+    const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; const v = pickVoice(); if (v) u.voice = v; u.rate = rate;
+    let done = false; const fin = ok => { if (!done) { done = true; clearTimeout(t); res(ok); } };
+    u.onend = () => fin(true); u.onerror = () => fin(false);
+    const t = setTimeout(() => fin(true), 2500 + text.length * 120 / rate);
+    try { speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { fin(false); }
+  });
+}
+async function speak(text, slow) {
+  const k = vkey(text), src = VF.has(k) ? `voice/${k}.mp3` : VM.has(k) ? `voice/m/${k}.mp3` : null;
+  if (src) { if (TTS) speechSynthesis.cancel(); const r = await playMp3(src, slow ? 0.75 : 1); if (r !== null) return r; }
+  return speakDevice(text, slow ? 0.68 : 0.9);
+}
+function stopSpeak() { if (auFin) auFin(false); try { AU.pause(); } catch (e) { } if (TTS) speechSynthesis.cancel(); }
+const listenRow = text => { const r = el('div', 'row'); r.style.justifyContent = 'center'; r.append(btn('▶ 듣기', 'primary', () => speak(text)), btn('🐢 천천히', '', () => speak(text, true))); return r; };
+
+/* ===== 채점: 쓰기는 철자가 핵심 → 단어 단위로 정확히 비교 (대소문자·문장부호는 관대, 숫자는 3 = three 인정) ===== */
+const NUMW = { one: '1', two: '2', three: '3', four: '4', five: '5', six: '6', seven: '7', eight: '8', nine: '9', ten: '10', eleven: '11', twelve: '12' };
+const words = s => String(s).replace(/[’‘]/g, "'").split(/\s+/).filter(Boolean);
+const normW = w => { w = w.toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, ''); return NUMW[w] || w; };
+/* 정답 단어마다 맞음/틀림, 학생 단어 중 남는 것 (LCS 정렬) */
+function compare(ref, typed) {
+  const A = words(ref), B = words(typed), a = A.map(normW), b = B.map(normW);
+  const L = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const refOk = new Array(a.length).fill(false), extra = []; let i = 0, j = 0;
+  while (i < a.length && j < b.length) { if (a[i] === b[j]) { refOk[i] = true; i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) i++; else { extra.push(B[j]); j++; } }
+  while (j < b.length) extra.push(B[j++]);
+  const ok = refOk.every(Boolean) && extra.length === 0 && a.length === b.length;
+  return { ok, A, refOk, extra };
+}
+function diffHtml(r) {
+  return r.A.map((w, k) => `<span class="${r.refOk[k] ? 'ok' : 'miss'}">${esc(w)}</span>`).join(' ') + (r.extra.length ? `<div class="small muted">필요 없는 단어: ${r.extra.map(w => `<span class="extra">${esc(w)}</span>`).join(' ')}</div>` : '');
+}
+/* 듣고 고르기 오답: 자주 틀리는 문법으로 한 군데만 바꾼 문장 */
+const TRAPS = [[/\bDo you know\b/, 'Are you know'], [/\bthan\b/, 'then'], [/\bI'm going to\b/, 'I going to'], [/\bare you going to do\b/, 'are you go to do'], [/\bLet's meet\b/, "Let's meeting"], [/\bI know\b/, 'I knows'], [/\bI don't\b/, "I doesn't"], [/\bWhere shall we\b/, 'Where we shall'], [/\bWhat time shall we\b/, 'What time we shall'], [/\bSee you at\b/, 'See you on'], [/\bSounds good\b/, 'Sound good']];
+function trap(en) { for (const [re, to] of TRAPS) { if (re.test(en)) return en.replace(re, to); } const w = words(en); if (w.length > 2) { [w[1], w[2]] = [w[2], w[1]]; return w.join(' '); } return en + ' too'; }
+function options(s) {
+  const t = trap(s.en), others = shuffle(s.g.s.map(x => x[0]).filter(x => x !== s.en && x !== t));
+  return shuffle([s.en, t, others[0]]);
+}
+
+/* ===== 화면 ===== */
+let cleanup = null;
+function head(v, title, sub) { const h = el('div'); h.innerHTML = `<h2>${esc(title)}</h2>${sub ? `<p class="small muted" style="margin-top:2px">${sub}</p>` : ''}`; v.append(h); }
+
+function viewHome(v) {
+  const nd = nextDay(), dt = doneToday();
+  if (dt.length) v.append(el('div', 'banner good', `✅ 오늘 완료 · Day ${dt.join(', ')}`));
+  else v.append(el('div', 'banner info', `오늘 할 차례: Day ${nd} · ${esc(DAYS[nd - 1].g.t)}`));
+  const p = el('div', 'panel'); p.append(el('h3', '', '8일 코스 · 하루 5문장'), el('p', 'small muted', '파란 카드가 오늘 할 차례예요. 끝난 날도 눌러서 다시 할 수 있어요.'));
+  const grid = el('div', 'days');
+  DAYS.forEach((d, k) => {
+    const n = k + 1, a = el('a', 'day' + (S.days[n] ? ' done' : n === nd ? ' next' : ''));
+    a.href = '#d' + n;
+    a.innerHTML = `<span class="dn">Day ${n} ${S.days[n] ? '✅ ' + mmdd(S.days[n]) : n === nd ? '· 오늘' : ''}</span><b>${esc(d.g.t)}</b><span class="ex">${esc(SENT[d.ids[0]].en)}</span>`;
+    grid.append(a);
+  });
+  p.append(grid); v.append(p);
+  const nw = Object.keys(S.wrong).length;
+  const q = el('div', 'panel'); q.append(el('h3', '', '더 연습하기'));
+  const list = el('div', 'list');
+  list.innerHTML = `<a href="#wrong"><span>✍️ 틀린 문장 다시 쓰기</span><span class="pill ${nw ? 'bad' : 'good'}">${nw}문장</span></a>` + GROUPS.map(g => `<a href="#g-${g.id}"><span>📖 ${esc(g.t)}</span><span class="muted small">10문장 듣기</span></a>`).join('');
+  q.append(list); v.append(q);
+  v.append(el('p', 'foot', `기록은 이 기기에만 저장돼요 · ${VER}`));
+}
+
+function viewGroup(v, id) {
+  const g = GROUPS.find(x => x.id === id) || GROUPS[0];
+  head(v, g.t, esc(g.p));
+  const p = el('div', 'panel');
+  g.s.forEach(x => { const r = el('div', 'sent'); const t = el('div'); t.innerHTML = `<div class="en">${esc(x[0])}</div><div class="ko">${esc(x[1])}</div>`; r.append(t, btn('▶', 'sm', () => speak(x[0]))); p.append(r); });
+  v.append(p, backHome());
+}
+const backHome = () => { const a = el('a', 'btn', '← 처음으로'); a.href = '#home'; return a; };
+
+/* 하루 학습(또는 오답 다시 쓰기): 문장마다 단계를 차례로 */
+function runSession(v, ids, steps, title, onDone) {
+  let si = 0, st = 0, tries = 0, alive = true;
+  cleanup = () => { alive = false; stopSpeak(); };
+  const total = ids.length * steps.length;
+  const top = el('div', 'panel');
+  const bar = el('div', 'bar', '<i></i>'), info = el('div', 'row small muted');
+  top.append(el('h3', '', esc(title)), info, bar);
+  const box = el('div', 'panel');
+  v.append(top, box);
+  const LABEL = { listen: '① 듣고 고르기', order: '② 단어 카드 순서 맞추기', copy: '③ 보고 따라 쓰기', recall: '④ 안 보고 쓰기' };
+  function next() {
+    st++; tries = 0;
+    if (st >= steps.length) { st = 0; si++; }
+    if (si >= ids.length) return finish();
+    draw();
+  }
+  function finish() { stopSpeak(); box.innerHTML = ''; onDone(box); bar.firstChild.style.width = '100%'; }
+  function draw() {
+    if (!alive) return;
+    const s = SENT[ids[si]], step = steps[st];
+    info.innerHTML = `<span>문장 ${si + 1}/${ids.length}</span><span>·</span><span>${LABEL[step]}</span>`;
+    bar.firstChild.style.width = Math.round((si * steps.length + st) / total * 100) + '%';
+    box.innerHTML = ''; box.append(el('div', 'step', LABEL[step]));
+    ({ listen: stepListen, order: stepOrder, copy: stepCopy, recall: stepRecall })[step](s);
+  }
+  const msg = () => { const m = el('div', 'msg'); box.append(m); return m; };
+  const nextBtn = (label) => { const b = btn(label || '다음 →', 'primary', next); return b; };
+
+  function stepListen(s) {
+    const stg = el('div', 'stage'); stg.append(el('p', 'muted', '잘 듣고 들은 문장을 고르세요'), listenRow(s.en)); box.append(stg);
+    const o = el('div', 'opts'), m = msg(), nav = el('div', 'navrow'); let solved = false;
+    options(s).forEach(t => { const b = btn(esc(t), '', () => {
+      if (solved) return;
+      if (t === s.en) { solved = true; b.classList.add('right'); m.className = 'msg good'; m.textContent = '맞았어요! ' + s.ko; nav.append(nextBtn()); speak(s.en); }
+      else { b.classList.add('wrong'); b.disabled = true; m.className = 'msg bad'; m.textContent = '다시 들어 보세요'; }
+    }); o.append(b); });
+    box.append(o, nav); box.insertBefore(m, nav);
+    setTimeout(() => alive && speak(s.en), 300);
+  }
+
+  function stepOrder(s) {
+    const W = words(s.en); let pool = W.map((w, k) => ({ w, k })); do { pool = shuffle(pool); } while (W.length > 1 && pool.every((x, k) => x.k === k));
+    const picked = [];
+    const stg = el('div', 'stage'); stg.append(el('p', 'ko', esc(s.ko)), el('p', 'small muted', '카드를 눌러 순서대로 놓으세요. 놓은 카드를 누르면 돌아가요.'));
+    const ans = el('div', 'cards ans'), src = el('div', 'cards'), m = msg(), nav = el('div', 'navrow');
+    stg.append(ans); box.append(stg, src); box.append(m, nav);
+    const hint = btn('💡 힌트', '', () => { const want = W[picked.length]; const i = pool.findIndex(x => x.w === want); if (i >= 0 && picked.every((x, k) => x.w === W[k])) { picked.push(pool.splice(i, 1)[0]); tries++; paint(); } else { while (picked.length) pool.push(picked.pop()); paint(); } });
+    nav.append(hint, btn('▶ 듣기', '', () => speak(s.en)));
+    function paint() {
+      ans.className = 'cards ans'; ans.innerHTML = ''; src.innerHTML = '';
+      picked.forEach((x, k) => { const c = btn(esc(x.w), 'card', () => { pool.push(...picked.splice(k, 1)); m.textContent = ''; paint(); }); ans.append(c); });
+      src.hidden = !pool.length;
+      pool.forEach((x, k) => { const c = btn(esc(x.w), 'card', () => { picked.push(pool.splice(k, 1)[0]); paint(); }); src.append(c); });
+      if (!pool.length) {
+        const good = picked.every((x, k) => x.w === W[k]);
+        if (good) { ans.classList.add('ok'); m.className = 'msg good'; m.textContent = '완성! 소리 내어 읽어 보세요.'; nav.innerHTML = ''; nav.append(btn('▶ 듣기', '', () => speak(s.en)), nextBtn()); speak(s.en); }
+        else { ans.classList.add('ng'); [...ans.children].forEach((c, k) => { if (picked[k].w !== W[k]) c.classList.add('bad'); }); m.className = 'msg bad'; m.textContent = '빨간 카드를 눌러 돌려놓고 다시 해 보세요'; }
+      }
+    }
+    paint();
+  }
+
+  function writeBox(s, show, onCheck) {
+    const stg = el('div', 'stage');
+    if (show) stg.append(el('div', 'en', esc(s.en)), el('p', 'muted small', esc(s.ko)));
+    else stg.append(el('p', 'ko', esc(s.ko)), listenRow(s.en));
+    box.append(stg);
+    const f = el('form'); f.noValidate = true;
+    const inp = el('input', 'w'); inp.type = 'text'; inp.id = 'w-in'; inp.setAttribute('autocomplete', 'off'); inp.setAttribute('autocapitalize', 'off'); inp.setAttribute('autocorrect', 'off'); inp.spellcheck = false; inp.setAttribute('enterkeyhint', 'done'); inp.placeholder = '여기에 영어로 쓰세요';
+    const go = btn('확인', 'primary'); go.type = 'submit'; go.style.marginTop = '8px'; go.style.width = '100%';
+    f.append(inp, go); box.append(f);
+    const res = el('div', 'diff'), m = msg(), nav = el('div', 'navrow'); box.append(res, m, nav);
+    f.onsubmit = e => { e.preventDefault(); if (!inp.value.trim()) return; onCheck(compare(s.en, inp.value), { inp, res, m, nav, f }); };
+    setTimeout(() => { try { inp.focus({ preventScroll: true }); } catch (e) { } }, 50);
+  }
+
+  function stepCopy(s) {
+    writeBox(s, true, (r, u) => {
+      u.res.innerHTML = diffHtml(r);
+      if (r.ok) { u.m.className = 'msg good'; u.m.textContent = '똑같이 잘 썼어요!'; u.f.hidden = true; u.nav.append(nextBtn()); }
+      else { u.m.className = 'msg bad'; u.m.textContent = '빨간 단어를 고쳐서 다시 확인을 눌러요'; }
+    });
+  }
+
+  function stepRecall(s) {
+    writeBox(s, false, (r, u) => {
+      tries++;
+      if (r.ok) {
+        u.res.innerHTML = diffHtml(r); u.m.className = 'msg good'; u.m.textContent = tries === 1 ? '안 보고 한 번에 썼어요! 👏' : '고쳐서 맞혔어요!'; u.f.hidden = true;
+        if (S.wrong[s.id] && steps.length === 2) { delete S.wrong[s.id]; persist(); }
+        u.nav.append(nextBtn());
+      } else if (tries < 2) {
+        u.res.innerHTML = r.A.map((w, k) => `<span class="${r.refOk[k] ? 'ok' : 'miss'}">${r.refOk[k] ? esc(w) : '＿'.repeat(Math.min(6, w.length))}</span>`).join(' ');
+        u.m.className = 'msg bad'; u.m.textContent = '빈칸 부분을 다시 생각해서 한 번 더 써 보세요';
+      } else {
+        u.res.innerHTML = diffHtml(r); u.m.className = 'msg bad'; u.m.textContent = '정답을 확인하세요. 틀린 문장에 모아 둘게요.'; u.f.hidden = true;
+        S.wrong[s.id] = (S.wrong[s.id] || 0) + 1; persist();
+        u.nav.append(nextBtn());
+      }
+    });
+  }
+  draw();
+}
+
+function viewDay(v, n) {
+  n = Math.min(8, Math.max(1, +n || 1)); const d = DAYS[n - 1];
+  runSession(v, d.ids, ['listen', 'order', 'copy', 'recall'], `Day ${n} · ${d.g.t}`, box => {
+    const t = today(); S.days[n] = t; S.log[t] = (S.log[t] || 0) + 1; persist(); badge();
+    box.append(el('div', 'banner good', `🎉 Day ${n} 완료! 5문장을 직접 써 봤어요.`));
+    const text = `[영어 문장 쓰기] Day ${n} 완료 ✅ (${mmdd(t)}) ${d.g.t}`;
+    const ta = el('textarea', 'share'); ta.readOnly = true; ta.rows = 2; ta.value = text; ta.id = 'share-text';
+    const sb = btn('📤 아빠에게 완료 보내기', 'primary', async () => {
+      try { if (navigator.share) { await navigator.share({ text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+      try { await navigator.clipboard.writeText(text); sb.textContent = '복사했어요! 카톡에 붙여넣기'; } catch (e) { ta.hidden = false; ta.select(); sb.textContent = '아래 글을 길게 눌러 복사하세요'; }
+    });
+    ta.hidden = true; sb.style.width = '100%';
+    const nav = el('div', 'navrow'); nav.append(backHome());
+    if (n < 8) { const a = el('a', 'btn', `Day ${n + 1} 하기 →`); a.href = '#d' + (n + 1); nav.append(a); }
+    box.append(sb, ta, nav);
+  });
+}
+
+function viewWrong(v) {
+  const ids = Object.keys(S.wrong).filter(id => SENT[id]);
+  if (!ids.length) { head(v, '틀린 문장 다시 쓰기'); v.append(el('div', 'panel', '<p class="muted" style="text-align:center;padding:16px 0">틀린 문장이 없어요. 👍<br>④ 안 보고 쓰기에서 두 번 틀린 문장이 여기에 모여요.</p>'), backHome()); return; }
+  runSession(v, ids, ['copy', 'recall'], `틀린 문장 다시 쓰기 · ${ids.length}문장`, box => {
+    const left = Object.keys(S.wrong).length;
+    box.append(el('div', 'banner ' + (left ? 'info' : 'good'), left ? `남은 틀린 문장 ${left}개. 내일 한 번 더 해 봐요.` : '🎉 틀린 문장을 모두 고쳤어요!'), backHome());
+  });
+}
+
+function badge() { $('#todayBadge').textContent = doneToday().length ? '오늘 완료 ✅' : `오늘 Day ${nextDay()}`; }
+const ROUTES = { home: viewHome, d: viewDay, wrong: viewWrong, g: viewGroup };
+function render() {
+  if (cleanup) { try { cleanup(); } catch (e) { } cleanup = null; }
+  const h = (location.hash || '#home').slice(1); let r = 'home', arg = '';
+  if (/^d\d$/.test(h)) { r = 'd'; arg = h.slice(1); } else if (h === 'wrong') r = 'wrong'; else if (/^g-W\d$/.test(h)) { r = 'g'; arg = h.slice(2); }
+  badge();
+  const v = $('#view'); v.innerHTML = ''; ROUTES[r](v, arg);
+}
+$('#ver').textContent = VER;
+window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
+render();
+/* 자가 점검용(?selftest): 내부 함수 노출 */
+if (/selftest/.test(location.search)) window.__w = { SENT, DAYS, compare, options, trap, vkey, S: () => S };
+}
+</script>
+</body></html>
