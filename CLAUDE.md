@@ -1,0 +1,21 @@
+# 3dho-lab-english 작업 규칙
+
+## 상시 규칙 (모든 화면, 12/14 차장님 지시)
+- **상단·하단 메뉴는 항상 고정**: header는 `position:sticky` + `top:env(safe-area-inset-top)`, 하단 고정 요소는 `bottom`에 `env(safe-area-inset-bottom)`을 더한다. 메뉴가 본문을 가리지 않게 한다.
+- **확대·축소 막기**: viewport에 `maximum-scale=1,user-scalable=no`, `html,body{touch-action:pan-x pan-y}`, 버튼·링크·입력칸 `touch-action:manipulation`(더블탭 확대 방지), iOS `gesturestart/gesturechange/gestureend`와 `touchmove`(scale≠1)는 `preventDefault`.
+- **확대 대신 앱 안 「글자 크기」 3단**: 작게 0.9 / 보통 1 / 크게 1.15. localStorage `eng-fs`(s·m·l)에 저장하고, `--zoom`을 `main`에만 적용한다(`main{zoom:var(--zoom)}`). 메뉴는 크기가 바뀌지 않는다. index.html과 write.html이 같은 키를 쓴다.
+- **입력칸 글자 16px 이상**(iOS 입력 시 자동 확대 방지): `main` 안 입력칸은 `calc(16px / var(--zoom))` 이상.
+- 글자 최소 11px, 배경 대비 4.5:1 이상.
+
+## 공통 원칙
+- 공개 저장소다. 아이 이름·점수·평가 결과는 커밋하지 않는다. 학습 기록은 기기 localStorage에만 둔다.
+- 화면에 버전을 표시하고, 수정할 때마다 코드 안 버전 값과 화면 표시를 같이 올린다(write.html `VER`, index.html 메뉴의 Rev).
+- 수정한 파일이 캐시 목록에 있으면 `sw.js`의 캐시 이름(`eng-v날짜시각`)을 올린다.
+
+## 음성 파일
+- `voice/<키>.mp3`(여자 Kira), `voice/m/<키>.mp3`(남자). 키는 문장 공백을 정리한 뒤 FNV-1a 32비트 해시를 36진수로 바꾼 값(`vkey`)이다. 각 폴더의 `index.json`에 키가 있어야 재생하고, 없으면 기기 음성으로 읽는다.
+- 생성 절차·검수·비용은 `.claude/skills/gemini-tts/SKILL.md`를 따른다.
+
+## write.html 기록 형식 (수학 앱 「오늘 할 일」이 같은 오리진에서 읽음)
+- localStorage `eng-write` v2: `{ v:2, log:{ 'YYYY-MM-DD': {date, day, status:'partial'|'done', at} }, days:{ n:'YYYY-MM-DD' }, wrong:{ 문장id:횟수 } }`
+- 형식을 바꾸면 v를 올리고 개발실에 먼저 알린다.

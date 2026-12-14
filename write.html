@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="듣고, 맞추고, 직접 써 보는 영어 문장 쓰기 연습">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,12 +12,13 @@
 <title>영어 문장 쓰기</title>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
 <script>(function(){var ua=navigator.userAgent||'';try{if(/KAKAOTALK/i.test(ua)){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);}}catch(e){}})();</script>
+<script>/* 상시 규칙: 확대·축소 막고 앱 안 글자 크기 3단(eng-fs: s·m·l)으로 대신 */(function(){var z={s:.9,m:1,l:1.15},f='m';try{f=localStorage.getItem('eng-fs')||'m'}catch(e){}document.documentElement.style.setProperty('--zoom',z[f]||1);['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});document.addEventListener('touchmove',function(e){if(e.scale&&e.scale!==1)e.preventDefault()},{passive:false});})();</script>
 <script>try{var t=localStorage.getItem('eng-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
-/* 영어 문장 쓰기 v1.1 · 남색 한 가지 강조색 · 얇은 선 아이콘 · 글자 최소 11px · 대비 4.5:1 이상 */
+/* 영어 문장 쓰기 v1.2 · 남색 한 가지 강조색 · 얇은 선 아이콘 · 글자 최소 11px · 대비 4.5:1 이상 */
 :root{
   --bg:#f5f7fa; --surface:#ffffff; --sunk:#eef1f5; --ink:#111418; --muted:#4f5763; --line:#dfe3e8;
   --accent:#1e3a6e; --accent-ink:#ffffff; --accent-soft:#e9eef7;
@@ -36,6 +37,14 @@
   --good:#a9c1ee; --good-soft:#18233a; --bad:#d4d8de; --bad-soft:#23272e; color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
+/* 상시 규칙: 메뉴 고정 · 확대 대신 글자 크기 · 입력칸 16px 이상 */
+html,body{touch-action:pan-x pan-y}
+a,button,input,select,textarea,label,summary{touch-action:manipulation}
+main{zoom:var(--zoom,1)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--sunk);border-radius:10px;padding:3px;gap:3px}
+.seg button{min-height:36px;border:0;background:transparent;font-size:13px;font-weight:600;color:var(--muted);border-radius:8px;padding:4px}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--accent);box-shadow:0 0 0 1px var(--line)}
+
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;margin:0;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
 .wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
@@ -91,7 +100,7 @@ button:disabled{opacity:.45;cursor:default}
 .card{font-family:var(--f-en);font-size:18px;font-weight:600;min-height:44px;padding:6px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);box-shadow:0 1px 0 var(--line)}
 .cards.ans .card{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
 .cards.ans .card.bad{background:var(--surface);color:var(--bad);border:1.5px dashed var(--bad)}
-input.w{font-family:var(--f-en);font-size:19px;width:100%;padding:11px 12px;min-height:52px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
+input.w{font-family:var(--f-en);font-size:max(19px, calc(16px / var(--zoom,1)));width:100%;padding:11px 12px;min-height:52px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
 input.w:focus{border-color:var(--accent);outline:0}
 .diff{font-family:var(--f-en);font-size:18px;line-height:1.9;text-align:left}
 .diff .ok{color:var(--good);font-weight:600}
@@ -121,7 +130,7 @@ input.w:focus{border-color:var(--accent);outline:0}
 
 <script>
 {
-const VER = 'v1.1';
+const VER = 'v1.2';
 /* ===== 문장 데이터: 표현 4개 × 10문장 [영어, 한국어 뜻] ===== */
 const GROUPS = [
 { id: 'W1', t: '알고 있는지 묻고 답하기', p: 'Do you know about ~? / Yes, I know ~. / No, I don\'t.', s: [
@@ -309,6 +318,7 @@ function viewHome(v) {
   const list = el('div', 'list');
   list.innerHTML = `<a href="#wrong"><span class="chk">${ic('pen')}틀린 문장 다시 쓰기</span><span class="pill info">${nw}문장</span></a>` + GROUPS.map(g => `<a href="#g-${g.id}"><span class="chk">${ic('book')}${esc(g.t)}</span><span class="muted small">10문장 듣기</span></a>`).join('');
   q.append(list); v.append(q);
+  const fs = el('div', 'panel'); fs.innerHTML = '<h3>글자 크기</h3><div class="seg" role="group" aria-label="글자 크기"><button type="button" data-fs="s">작게</button><button type="button" data-fs="m">보통</button><button type="button" data-fs="l">크게</button></div>'; v.append(fs); applyFs();
   v.append(el('p', 'foot', `기록은 이 기기에만 저장돼요 · ${VER}`));
 }
 
@@ -449,6 +459,11 @@ function viewWrong(v) {
 }
 
 function badge() { $('#todayBadge').innerHTML = doneToday().length ? `<span class="chk">${ic('check')}오늘 완료</span>` : `오늘 Day ${nextDay()}`; }
+/* 글자 크기 3단 (index.html과 같은 키 'eng-fs') */
+const FSZ = { s: 0.9, m: 1, l: 1.15 };
+function getFs() { try { return localStorage.getItem('eng-fs') || 'm'; } catch (e) { return 'm'; } }
+function applyFs() { const f = getFs(); document.documentElement.style.setProperty('--zoom', FSZ[f] || 1); document.querySelectorAll('[data-fs]').forEach(b => b.setAttribute('aria-pressed', b.dataset.fs === f ? 'true' : 'false')); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-fs]'); if (b) { try { localStorage.setItem('eng-fs', b.dataset.fs); } catch (x) { } applyFs(); } });
 const ROUTES = { home: viewHome, d: viewDay, wrong: viewWrong, g: viewGroup };
 function render() {
   if (cleanup) { try { cleanup(); } catch (e) { } cleanup = null; }

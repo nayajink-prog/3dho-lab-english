@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="듣고 따라 말하는 업무·여행 영어 회화 연습 앱">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -11,6 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
 <script>(function(){var ua=navigator.userAgent||'';try{if(/KAKAOTALK/i.test(ua)){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);}else if(/ Line\//i.test(ua)&&location.search.indexOf('openExternalBrowser')<0){var h=location.hash||'';location.replace(location.origin+location.pathname+(location.search?location.search+'&':'?')+'openExternalBrowser=1'+h);}}catch(e){}})();</script>
+<script>/* 상시 규칙: 확대·축소 막고 앱 안 글자 크기 3단(eng-fs: s·m·l)으로 대신 */(function(){var z={s:.9,m:1,l:1.15},f='m';try{f=localStorage.getItem('eng-fs')||'m'}catch(e){}document.documentElement.style.setProperty('--zoom',z[f]||1);['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});document.addEventListener('touchmove',function(e){if(e.scale&&e.scale!==1)e.preventDefault()},{passive:false});})();</script>
 <script>try{var t=localStorage.getItem('eng-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 </head><body><title>3Dho LAB English</title>
@@ -37,6 +38,12 @@
   --good:#6fd39b; --good-soft:#12301f; --warn:#f0bd62; --warn-soft:#33270f; --bad:#ff8a82; --bad-soft:#3a1a18; color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
+/* 상시 규칙: 메뉴 고정 · 확대 대신 글자 크기 · 입력칸 16px 이상 */
+html,body{touch-action:pan-x pan-y}
+a,button,input,select,textarea,label,summary{touch-action:manipulation}
+main{zoom:var(--zoom,1)}
+main input,main select,main textarea{font-size:calc(16px / var(--zoom,1))}
+.seg+.seg{margin-top:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6;margin:0;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
 .wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
@@ -182,6 +189,9 @@ details>summary{cursor:pointer}
     <div class="row"><span class="logo"><span class="wm">3Dho</span><b>LAB</b><em>English</em></span><button type="button" class="ghost sm" id="menuClose" style="margin-left:auto">닫기</button></div>
     <div class="small muted">기록은 이 기기 브라우저에만 저장됩니다.</div>
     <div class="seg" role="group" aria-label="화면 테마"><button type="button" data-th="system">시스템</button><button type="button" data-th="light">라이트</button><button type="button" data-th="dark">다크</button></div>
+    <div class="small muted">글자 크기</div>
+    <div class="seg" role="group" aria-label="글자 크기"><button type="button" data-fs="s">작게</button><button type="button" data-fs="m">보통</button><button type="button" data-fs="l">크게</button></div>
+    <div class="small muted">Rev 1.4</div>
     <nav id="tabs">
       <a href="#home">오늘</a><a href="#seasons">시즌 목표</a><a href="#plan">학습플랜</a><a href="#units">표현 목록</a><a href="#patterns">패턴 드릴</a><a href="#dialogs">대화 연습</a><a href="#review">복습·오답</a><a href="#listen-today">듣기 모드</a><a href="#sounds">실제 발음 알아듣기</a><a href="#ai">AI 대화</a><a href="#settings">설정·백업</a><a href="#install">홈 화면 추가 · 공유</a>
     </nav>
@@ -1977,7 +1987,7 @@ function viewAI(v) {
 /* ===== 설정·백업 ===== */
 function viewSettings(v) {
   head(v, '설정·백업', '기록은 이 기기의 브라우저에만 저장됩니다. 기기를 바꾸거나 브라우저 데이터를 지우기 전에 백업하세요.');
-  const t = el('section', 'panel'); t.innerHTML = '<h3>화면 테마</h3>' + themeSeg(); v.append(t); applyTheme();
+  const t = el('section', 'panel'); t.innerHTML = '<h3>화면 테마</h3>' + themeSeg() + '<h3>글자 크기</h3>' + fsSeg(); v.append(t); applyTheme(); applyFs();
   const s = el('section', 'panel'); s.innerHTML = '<h3>음성</h3>';
   const vs = enVoices();
   if (!TTS) s.append(el('p', 'small', '이 브라우저는 음성 읽기를 지원하지 않습니다.'));
@@ -2031,6 +2041,12 @@ function getTheme() { try { return localStorage.getItem(TH) || 'system'; } catch
 function applyTheme() { const t = getTheme(); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme'); document.querySelectorAll('[data-th]').forEach(b => b.setAttribute('aria-pressed', b.dataset.th === t ? 'true' : 'false')); }
 function setTheme(t) { try { localStorage.setItem(TH, t); } catch (e) { } applyTheme(); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-th]'); if (b) setTheme(b.dataset.th); });
+/* 글자 크기 3단 (write.html과 같은 키 'eng-fs') */
+const FSZ = { s: 0.9, m: 1, l: 1.15 };
+function getFs() { try { return localStorage.getItem('eng-fs') || 'm'; } catch (e) { return 'm'; } }
+function applyFs() { const f = getFs(); document.documentElement.style.setProperty('--zoom', FSZ[f] || 1); document.querySelectorAll('[data-fs]').forEach(b => b.setAttribute('aria-pressed', b.dataset.fs === f ? 'true' : 'false')); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-fs]'); if (b) { try { localStorage.setItem('eng-fs', b.dataset.fs); } catch (x) { } applyFs(); } });
+const fsSeg = () => `<div class="seg" role="group" aria-label="글자 크기"><button type="button" data-fs="s">작게</button><button type="button" data-fs="m">보통</button><button type="button" data-fs="l">크게</button></div>`;
 const themeSeg = () => `<div class="seg" role="group" aria-label="화면 테마"><button type="button" data-th="system">시스템</button><button type="button" data-th="light">라이트</button><button type="button" data-th="dark">다크</button></div>`;
 
 /* ===== 홈 화면 추가·공유 ===== */
@@ -2071,7 +2087,7 @@ function shareCard() {
 function viewInstall(v) { head(v, '홈 화면 추가 · 공유', isStandalone() ? '지금 홈 화면 앱으로 실행 중입니다.' : '아래 순서대로 홈 화면에 추가하세요.'); v.append(installCard(true)); v.append(shareCard()); }
 
 /* ===== 시작 ===== */
-applyTheme();
+applyTheme(); applyFs();
 render();
 
 /* ===== 자가 점검 (?selftest): 모든 화면을 그려 오류·가로 넘침을 #selftest에 기록 ===== */
