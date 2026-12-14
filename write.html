@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
-/* 영어 문장 쓰기 v1.2 · 남색 한 가지 강조색 · 얇은 선 아이콘 · 글자 최소 11px · 대비 4.5:1 이상 */
+/* 영어 문장 쓰기 v1.3 · 남색 한 가지 강조색 · 얇은 선 아이콘 · 글자 최소 11px · 대비 4.5:1 이상 */
 :root{
   --bg:#f5f7fa; --surface:#ffffff; --sunk:#eef1f5; --ink:#111418; --muted:#4f5763; --line:#dfe3e8;
   --accent:#1e3a6e; --accent-ink:#ffffff; --accent-soft:#e9eef7;
@@ -113,6 +113,14 @@ input.w:focus{border-color:var(--accent);outline:0}
 .sent:first-of-type{border-top:0}
 .sent .en{font-size:17px;font-weight:500}
 .sent .ko{font-size:13px;font-weight:400;color:var(--muted)}
+.week{border-top:1px solid var(--line);padding-top:2px}
+.week>summary{display:flex;gap:8px;align-items:center;cursor:pointer;padding:10px 2px;list-style:none;font-weight:600;min-height:44px}
+.week>summary::-webkit-details-marker{display:none}
+.week>summary::before{content:"";width:7px;height:7px;border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted);transform:rotate(-45deg);margin:0 4px 0 2px;transition:transform .15s}
+.week[open]>summary::before{transform:rotate(45deg)}
+.week .wk{font-family:var(--f-num);font-size:13px;color:var(--accent);white-space:nowrap}
+.week .wt{flex:1}
+.week .days{padding-bottom:12px}
 .foot{font-size:12px;color:var(--muted);text-align:center;padding-top:4px}
 .ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .back{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--accent);text-decoration:none;min-height:36px}
@@ -130,7 +138,7 @@ input.w:focus{border-color:var(--accent);outline:0}
 
 <script>
 {
-const VER = 'v1.2';
+const VER = 'v1.3';
 /* ===== 문장 데이터: 표현 4개 × 10문장 [영어, 한국어 뜻] ===== */
 const GROUPS = [
 { id: 'W1', t: '알고 있는지 묻고 답하기', p: 'Do you know about ~? / Yes, I know ~. / No, I don\'t.', s: [
@@ -182,9 +190,129 @@ const GROUPS = [
   ["Sounds good. See you then.", "좋아. 그때 봐."]
 ]}
 ];
+/* ===== 2단계 「중1 기본 문장」 7주 × 5일 × 5문장 (Day 9~43) =====
+   주마다 days 5개. 지루해하면 주 4일 + 복습 1일로 바꿀 수 있게 열어 둠:
+   어느 날을 { t: '복습', tip: '...', review: true } 로 바꾸면 그 주 나머지 날 문장에서 5개를 골라 복습한다(새 문장 없음).
+   문장 id는 'M주-날-번호'(예: M1-1-1)라 날 순서를 바꿔도 오답 기록이 유지된다. */
+const PAST = { do: 'did', come: 'came', have: 'had', go: 'went', get: 'got', call: 'called' };
+const toPast = v => PAST[v] || v + 'ed';
+const WEEKS = [
+{ id: 'M1', t: '자기소개·be동사 긍정', rule: 'I am · You are · He/She/It is · We/They are',
+  traps: [[/\bI am\b/, 'I is'], [/\bI'm\b/, 'I is'], [/\bYou are\b/, 'You is'], [/\bWe are\b/, 'We is'], [/\bThey are\b/, 'They is'], [/\bis\b/, 'are'], [/\bare\b/, 'is'], [/\bI like\b/, 'I likes'], [/\bI have\b/, 'I has'], [/\bNice to meet\b/, 'Nice meet']],
+  days: [
+  { t: '자기소개', tip: '이름은 my name is, 나이·출신은 I\'m(= I am)으로 말해요.', s: [
+    ["Hello, my name is Jiho.", "안녕, 내 이름은 지호야."], ["I'm thirteen years old.", "나는 열세 살이야."], ["I'm from Korea.", "나는 한국에서 왔어."], ["I like soccer and games.", "나는 축구와 게임을 좋아해."], ["Nice to meet you.", "만나서 반가워."]] },
+  { t: 'I am · You are', tip: 'I 뒤에는 am, you 뒤에는 are를 써요.', s: [
+    ["I am a middle school student.", "나는 중학생이야."], ["I am in the first grade.", "나는 1학년이야."], ["You are my new classmate.", "너는 내 새 반 친구야."], ["You are very kind.", "너는 정말 친절해."], ["I am happy today.", "나는 오늘 기분이 좋아."]] },
+  { t: 'He is · She is', tip: '한 사람(he, she, my mom)은 is를 써요.', s: [
+    ["He is my best friend.", "그는 내 가장 친한 친구야."], ["She is my English teacher.", "그녀는 우리 영어 선생님이야."], ["He is tall and funny.", "그는 키가 크고 재미있어."], ["She is from Canada.", "그녀는 캐나다에서 왔어."], ["My mom is a nurse.", "우리 엄마는 간호사야."]] },
+  { t: 'We are · They are · It is', tip: '여럿(we, they, books)은 are, 하나(it, my dog)는 is.', s: [
+    ["We are in the same class.", "우리는 같은 반이야."], ["They are my classmates.", "그들은 내 반 친구들이야."], ["It is a nice day.", "날씨가 좋은 날이야."], ["My dog is small and cute.", "우리 개는 작고 귀여워."], ["The books are on the desk.", "책들이 책상 위에 있어."]] },
+  { t: '친구 소개하기', tip: 'This is ~ 로 소개하고, 좋아하는 것은 My favorite ~ is.', s: [
+    ["This is my friend, Yuna.", "이 아이는 내 친구 유나야."], ["She is good at drawing.", "그녀는 그림을 잘 그려."], ["My favorite subject is music.", "내가 제일 좋아하는 과목은 음악이야."], ["My favorite food is pizza.", "내가 제일 좋아하는 음식은 피자야."], ["I have one sister.", "나는 자매가 한 명 있어."]] }
+  ] },
+{ id: 'M2', t: 'be동사 부정·의문', rule: '부정: be 뒤에 not · 의문: be를 맨 앞으로',
+  traps: [[/\bI'm not\b/, 'I not'], [/\bis not\b/, 'not is'], [/\bisn't\b/, "don't"], [/\baren't\b/, "isn't"], [/^Are you\b/, 'Do you'], [/^Is (he|she|it|this)\b/, 'Does $1'], [/^Is the (\w+)/, 'Are the $1'], [/^Are (they|we)\b/, 'Is $1'], [/\bYes, I am\b/, 'Yes, I do'], [/\bYes, he is\b/, 'Yes, he does'], [/\bYes, they are\b/, 'Yes, they is']],
+  days: [
+  { t: 'be동사 부정', tip: "am not · isn't(is not) · aren't(are not)", s: [
+    ["I'm not tired.", "나는 피곤하지 않아."], ["He is not at home.", "그는 집에 없어."], ["She isn't my sister.", "그녀는 내 자매가 아니야."], ["They aren't late.", "그들은 늦지 않았어."], ["It isn't cold today.", "오늘은 춥지 않아."]] },
+  { t: 'Are you ~?', tip: '대답은 Yes, I am. / No, I\'m not.', s: [
+    ["Are you a new student?", "너 새로 온 학생이니?"], ["Yes, I am.", "응, 맞아."], ["Are you hungry?", "너 배고프니?"], ["No, I'm not.", "아니, 안 고파."], ["Are you ready?", "준비됐니?"]] },
+  { t: 'Is he ~? · Is she ~?', tip: "대답은 Yes, he is. / No, she isn't.", s: [
+    ["Is he your brother?", "그가 네 형제니?"], ["Yes, he is.", "응, 맞아."], ["Is she in your class?", "그녀는 너희 반이니?"], ["No, she isn't.", "아니, 아니야."], ["Is it your bag?", "그거 네 가방이니?"]] },
+  { t: 'Are they ~? · Is this ~?', tip: "여럿은 Are they ~?, 물건 하나는 Is this ~?", s: [
+    ["Are they your friends?", "그들은 네 친구들이니?"], ["Yes, they are.", "응, 맞아."], ["Is this your pencil?", "이거 네 연필이니?"], ["No, it isn't. It's Mina's.", "아니, 그건 미나 거야."], ["Are we late for class?", "우리 수업에 늦었니?"]] },
+  { t: '부정·의문 종합', tip: '부정은 not을 be 뒤에, 질문은 be를 앞으로.', s: [
+    ["I'm not good at math.", "나는 수학을 잘 못해."], ["Is the library open today?", "오늘 도서관 열었니?"], ["The test isn't difficult.", "시험은 어렵지 않아."], ["Are you and Jiho friends?", "너랑 지호는 친구니?"], ["We aren't in the same class.", "우리는 같은 반이 아니야."]] }
+  ] },
+{ id: 'M3', t: '일반동사 현재', rule: "I/You/We/They + 동사 · 부정 don't · 의문 Do ~?",
+  traps: [[/\bdon't\b/, "doesn't"], [/^Do (you|they)\b/, 'Are $1'], [/\bYes, I do\b/, 'Yes, I am'], [/\busually go\b/, 'usually goes'], [/\bI study\b/, 'I studies'], [/\b(I|We) have\b/, '$1 has'], [/\b(I|We|They|You) (play|get|eat|live|walk|like|want|have|speak|study)\b/, '$1 $2s']],
+  days: [
+  { t: '매일 하는 일', tip: 'I·we·they 뒤의 동사는 모양이 그대로예요.', s: [
+    ["I play basketball after school.", "나는 방과 후에 농구를 해."], ["I get up at seven.", "나는 7시에 일어나."], ["We eat lunch at twelve.", "우리는 12시에 점심을 먹어."], ["They live in Seoul.", "그들은 서울에 살아."], ["I walk to school.", "나는 걸어서 학교에 가."]] },
+  { t: 'like · want · have', tip: 'like 좋아하다 · want 원하다 · have 가지고 있다', s: [
+    ["I like music very much.", "나는 음악을 아주 좋아해."], ["I want a new phone.", "나는 새 폰을 갖고 싶어."], ["We have English class today.", "우리는 오늘 영어 수업이 있어."], ["I have two cats.", "나는 고양이가 두 마리 있어."], ["You speak English well.", "너는 영어를 잘해."]] },
+  { t: "don't + 동사", tip: "하지 않는다: don't(do not) + 동사", s: [
+    ["I don't like carrots.", "나는 당근을 안 좋아해."], ["I don't have a pet.", "나는 반려동물이 없어."], ["We don't have school on Saturday.", "우리는 토요일에 학교에 안 가."], ["They don't eat meat.", "그들은 고기를 안 먹어."], ["I don't know his name.", "나는 그의 이름을 몰라."]] },
+  { t: 'Do you ~?', tip: "대답은 Yes, I do. / No, I don't.", s: [
+    ["Do you like sports?", "너 운동 좋아하니?"], ["Yes, I do.", "응, 좋아해."], ["Do you have a pen?", "너 펜 있니?"], ["No, I don't. Sorry.", "아니, 없어. 미안."], ["Do you walk to school?", "너 걸어서 학교 가니?"]] },
+  { t: '일반동사 종합', tip: 'usually(보통), every day(매일)는 습관을 말할 때 써요.', s: [
+    ["Do they play soccer on Sunday?", "그들은 일요일에 축구를 하니?"], ["I usually go to bed at ten.", "나는 보통 10시에 자."], ["We don't watch TV at night.", "우리는 밤에 TV를 안 봐."], ["Do you read books every day?", "너는 매일 책을 읽니?"], ["I study English every morning.", "나는 매일 아침 영어를 공부해."]] }
+  ] },
+{ id: 'M4', t: '3인칭 단수 -s', rule: "He/She/It + 동사s · doesn't + 동사 · Does ~?",
+  traps: [[/\bdoesn't\b/, "don't"], [/^Does\b/, 'Do'], [/\bYes, she does\b/, 'Yes, she do'], [/\bNo, he doesn't\b/, "No, he don't"],
+    [/\b(plays|likes|drives|reads|opens|watches|goes|studies|has|does|speaks|walks|comes)\b/, m => ({ plays: 'play', likes: 'like', drives: 'drive', reads: 'read', opens: 'open', watches: 'watch', goes: 'go', studies: 'study', has: 'have', does: 'do', speaks: 'speak', walks: 'walk', comes: 'come' })[m]]],
+  days: [
+  { t: '동사 + s', tip: 'he·she·it(한 사람·한 개) 뒤에서는 동사에 s를 붙여요.', s: [
+    ["He plays the piano.", "그는 피아노를 쳐."], ["She likes cats.", "그녀는 고양이를 좋아해."], ["My uncle drives a bus.", "우리 삼촌은 버스를 운전해."], ["Mina reads a book every day.", "미나는 매일 책을 읽어."], ["The store opens at nine.", "그 가게는 9시에 열어."]] },
+  { t: '-es · has · does', tip: 'watch→watches, go→goes, study→studies, have→has, do→does', s: [
+    ["He watches TV after dinner.", "그는 저녁 먹고 TV를 봐."], ["She goes to school by bus.", "그녀는 버스로 학교에 가."], ["My brother studies hard.", "우리 형은 열심히 공부해."], ["He has a new bike.", "그는 새 자전거가 있어."], ["My sister does her homework.", "우리 언니는 숙제를 해."]] },
+  { t: "doesn't + 동사", tip: "doesn't 뒤의 동사에는 s를 붙이지 않아요.", s: [
+    ["He doesn't like math.", "그는 수학을 안 좋아해."], ["She doesn't eat breakfast.", "그녀는 아침을 안 먹어."], ["My cat doesn't sleep at night.", "우리 고양이는 밤에 안 자."], ["Tom doesn't have a phone.", "톰은 휴대폰이 없어."], ["It doesn't rain much here.", "여기는 비가 많이 안 와."]] },
+  { t: 'Does ~?', tip: "대답은 Yes, she does. / No, he doesn't.", s: [
+    ["Does she like K-pop?", "그녀는 케이팝을 좋아하니?"], ["Yes, she does.", "응, 좋아해."], ["Does he live near here?", "그는 이 근처에 사니?"], ["No, he doesn't.", "아니, 안 살아."], ["Does your school start at nine?", "너희 학교는 9시에 시작하니?"]] },
+  { t: '3인칭 종합', tip: '주어가 한 사람·한 개인지 먼저 확인해요.', s: [
+    ["My friend speaks Chinese.", "내 친구는 중국어를 해."], ["Does your mom work on Saturday?", "너희 엄마는 토요일에 일하시니?"], ["He usually walks his dog.", "그는 보통 개를 산책시켜."], ["She doesn't watch scary movies.", "그녀는 무서운 영화를 안 봐."], ["The bus comes every ten minutes.", "버스는 10분마다 와."]] }
+  ] },
+{ id: 'M5', t: '현재진행형·can', rule: 'be + 동사ing(~하고 있다) · can + 동사원형(~할 수 있다)',
+  traps: [[/\b(\w{2,})ing\b/, '$1'], [/\bcan't\b/, "don't can"], [/^Can (you|I)\b/, 'Do $1 can'], [/\bYes, I can\b/, 'Yes, I do'], [/\bcan (swim|play|run|meet|read)\b/, 'can $1s']],
+  days: [
+  { t: '~하고 있다', tip: 'am/is/are + 동사ing', s: [
+    ["I am reading a book.", "나는 책을 읽고 있어."], ["She is talking on the phone.", "그녀는 통화하고 있어."], ["They are playing soccer.", "그들은 축구를 하고 있어."], ["We are eating dinner now.", "우리는 지금 저녁을 먹고 있어."], ["It is raining outside.", "밖에 비가 오고 있어."]] },
+  { t: '진행형 부정·의문', tip: "I'm not ~ing · Are you ~ing?", s: [
+    ["I'm not sleeping.", "나 자고 있지 않아."], ["He isn't listening to me.", "그는 내 말을 안 듣고 있어."], ["Are you doing your homework?", "너 숙제하고 있니?"], ["What are you doing now?", "너 지금 뭐 하고 있어?"], ["I'm watching a movie.", "나는 영화 보고 있어."]] },
+  { t: 'can + 동사', tip: 'can 뒤에는 동사원형(s 없음)', s: [
+    ["I can swim.", "나는 수영할 수 있어."], ["She can play the guitar.", "그녀는 기타를 칠 수 있어."], ["He can run very fast.", "그는 아주 빨리 달릴 수 있어."], ["We can meet after school.", "우리는 방과 후에 만날 수 있어."], ["My little brother can read now.", "내 남동생은 이제 글을 읽을 수 있어."]] },
+  { t: "can't · Can you ~?", tip: "못 해: can't · 할 수 있니?: Can you ~?", s: [
+    ["I can't cook well.", "나는 요리를 잘 못해."], ["Can you speak Chinese?", "너 중국어 할 수 있니?"], ["Yes, I can.", "응, 할 수 있어."], ["No, I can't.", "아니, 못 해."], ["Can you help me?", "나 좀 도와줄 수 있니?"]] },
+  { t: '진행형·can 종합', tip: 'Can I ~? 는 "~해도 돼?"라고 허락을 구할 때도 써요.', s: [
+    ["Can I use your pen?", "네 펜 써도 돼?"], ["Sure, you can.", "물론, 써도 돼."], ["My friends are waiting for me.", "친구들이 나를 기다리고 있어."], ["She can't come to the party.", "그녀는 파티에 올 수 없어."], ["Is he sleeping now?", "그는 지금 자고 있니?"]] }
+  ] },
+{ id: 'M6', t: '의문사 의문문', rule: '의문사 + be/do + 주어 ~?',
+  traps: [[/^What does\b/, 'What do'], [/^When does\b/, 'When do'], [/^((?:What|Where|When|How|Who|Why|Which)(?: time| many \w+| much| old| one)?) (is|are|do) (\w+)/, '$1 $3 $2'], [/\bunder the\b/, 'on the'], [/\bin May\b/, 'on May'], [/\bIt starts\b/, 'It start'], [/\bBecause I'm\b/, 'Because I']],
+  days: [
+  { t: 'What', tip: 'What = 무엇. What time = 몇 시', s: [
+    ["What is your name?", "너 이름이 뭐야?"], ["What do you want for your birthday?", "생일에 뭐 갖고 싶어?"], ["What time is it now?", "지금 몇 시야?"], ["What is your favorite color?", "가장 좋아하는 색이 뭐야?"], ["What does your father do?", "너희 아빠는 무슨 일을 하시니?"]] },
+  { t: 'Where', tip: 'Where = 어디', s: [
+    ["Where do you live?", "너 어디 살아?"], ["Where is the bathroom?", "화장실이 어디야?"], ["Where are you from?", "너 어디에서 왔어?"], ["Where is my phone?", "내 폰 어디 있지?"], ["It's under the bed.", "침대 밑에 있어."]] },
+  { t: 'When', tip: 'When = 언제. 달 앞에는 in (in May)', s: [
+    ["When is your birthday?", "네 생일은 언제야?"], ["My birthday is in May.", "내 생일은 5월이야."], ["When do you go to bed?", "너는 언제 자?"], ["When does the movie start?", "영화 언제 시작해?"], ["It starts at seven.", "7시에 시작해."]] },
+  { t: 'How', tip: 'How old 몇 살 · How many 몇 개 · How much 얼마', s: [
+    ["How are you today?", "오늘 기분 어때?"], ["How old are you?", "너 몇 살이야?"], ["How do you go to school?", "너 학교에 어떻게 가?"], ["How many brothers do you have?", "너 형제가 몇 명이야?"], ["How much is this bag?", "이 가방 얼마예요?"]] },
+  { t: 'Who · Why · Which', tip: 'Who 누구 · Why 왜(대답은 Because) · Which 어느 것', s: [
+    ["Who is that boy?", "저 남자애는 누구야?"], ["Who is your favorite singer?", "가장 좋아하는 가수가 누구야?"], ["Why are you sad?", "너 왜 슬퍼?"], ["Because I'm tired.", "피곤하거든."], ["Which one do you want?", "어느 것을 원해?"]] }
+  ] },
+{ id: 'M7', t: '과거형 기초', rule: "was/were · 동사+ed · went/ate/saw · didn't · Did ~?",
+  traps: [[/\bdidn't (\w+)/, (m, v) => "didn't " + toPast(v)], [/\b(Did|did) (you|she|he|they|we) (\w+)/, (m, d, s, v) => `${d} ${s} ${toPast(v)}`], [/\bYes, I did\b/, 'Yes, I do'],
+    [/^Were you\b/, 'Was you'], [/\bWe were\b/, 'We was'], [/\bwasn't\b/, "weren't"], [/\bwas\b/, 'were'],
+    [/\b(played|watched|visited|studied|walked|went|ate|saw|got|had)\b/, m => ({ played: 'play', watched: 'watch', visited: 'visit', studied: 'study', walked: 'walk', went: 'goed', ate: 'eated', saw: 'seed', got: 'getted', had: 'haved' })[m]]],
+  days: [
+  { t: 'was · were', tip: 'am/is의 과거 was, are의 과거 were', s: [
+    ["I was sick yesterday.", "나는 어제 아팠어."], ["The movie was very funny.", "그 영화는 정말 웃겼어."], ["We were at the park.", "우리는 공원에 있었어."], ["She wasn't at school today.", "그녀는 오늘 학교에 없었어."], ["Were you busy last night?", "너 어젯밤에 바빴니?"]] },
+  { t: '동사 + ed', tip: 'play→played, study→studied (y를 i로)', s: [
+    ["I played games last night.", "나는 어젯밤에 게임을 했어."], ["She watched a movie yesterday.", "그녀는 어제 영화를 봤어."], ["We visited our grandma.", "우리는 할머니 댁에 갔어."], ["He studied for the test.", "그는 시험 공부를 했어."], ["They walked to the park.", "그들은 공원까지 걸어갔어."]] },
+  { t: '모양이 바뀌는 과거', tip: 'go→went, eat→ate, see→saw, get→got, have→had', s: [
+    ["I went to the beach last summer.", "나는 지난여름에 바다에 갔어."], ["She ate pizza for lunch.", "그녀는 점심으로 피자를 먹었어."], ["We saw a movie last weekend.", "우리는 지난 주말에 영화를 봤어."], ["He got up late this morning.", "그는 오늘 아침 늦게 일어났어."], ["I had a good time.", "즐거운 시간을 보냈어."]] },
+  { t: "didn't · Did ~?", tip: "didn't와 Did 뒤에는 동사원형을 써요.", s: [
+    ["I didn't do my homework.", "나는 숙제를 안 했어."], ["He didn't come to school.", "그는 학교에 안 왔어."], ["Did you have fun?", "재미있었니?"], ["Yes, I did.", "응, 재미있었어."], ["Did she call you yesterday?", "그녀가 어제 너한테 전화했니?"]] },
+  { t: '과거형 종합', tip: 'What did you ~? 로 지난 일을 물어봐요.', s: [
+    ["What did you do last weekend?", "지난 주말에 뭐 했어?"], ["I went shopping with my mom.", "엄마랑 쇼핑하러 갔어."], ["Where did you go on vacation?", "방학 때 어디 갔었어?"], ["When did you get home?", "집에 언제 왔어?"], ["It was a great day.", "정말 멋진 하루였어."]] }
+  ] }
+];
+
 const SENT = {}; GROUPS.forEach(g => g.s.forEach((x, i) => { SENT[g.id + '-' + (i + 1)] = { id: g.id + '-' + (i + 1), g, en: x[0], ko: x[1] }; }));
-/* 8일 코스: 표현마다 이틀(앞 5문장 / 뒤 5문장) */
-const DAYS = []; GROUPS.forEach(g => { DAYS.push({ g, ids: [1, 2, 3, 4, 5].map(n => g.id + '-' + n) }); DAYS.push({ g, ids: [6, 7, 8, 9, 10].map(n => g.id + '-' + n) }); });
+/* 2단계 주: g.s = 그 주 문장 전체(듣고 고르기 오답·문장 보기에 씀) */
+WEEKS.forEach((w, wi) => { w.s = []; w.p = w.rule; w.days.forEach((d, di) => { if (d.review) return; d.s.forEach((x, i) => { const id = `${w.id}-${di + 1}-${i + 1}`; SENT[id] = { id, g: w, en: x[0], ko: x[1] }; w.s.push(x); }); }); });
+/* 코스: 1단계 Day 1~8(표현마다 이틀) + 2단계 Day 9~43. 화면·기록은 모두 이 순서의 Day 번호를 씀 */
+const DAYS = [];
+GROUPS.forEach(g => { DAYS.push({ stage: 1, g, t: g.t, ids: [1, 2, 3, 4, 5].map(n => g.id + '-' + n) }); DAYS.push({ stage: 1, g, t: g.t, ids: [6, 7, 8, 9, 10].map(n => g.id + '-' + n) }); });
+WEEKS.forEach((w, wi) => w.days.forEach((d, di) => {
+  let ids;
+  if (d.review) { const all = Object.keys(SENT).filter(id => id.startsWith(w.id + '-')); ids = [0, 1, 2, 3, 4].map(k => all[Math.floor(k * all.length / 5) + (wi % 2)]).filter(Boolean); }
+  else ids = d.s.map((_, i) => `${w.id}-${di + 1}-${i + 1}`);
+  DAYS.push({ stage: 2, g: w, week: wi + 1, t: d.t, tip: d.tip, ids });
+}));
+DAYS.forEach((d, k) => { d.n = k + 1; });
 
 /* ===== 공통 도구 ===== */
 const $ = s => document.querySelector(s);
@@ -290,9 +418,9 @@ function diffHtml(r) {
 }
 /* 듣고 고르기 오답: 자주 틀리는 문법으로 한 군데만 바꾼 문장 */
 const TRAPS = [[/\bDo you know\b/, 'Are you know'], [/\bthan\b/, 'then'], [/\bI'm going to\b/, 'I going to'], [/\bare you going to do\b/, 'are you go to do'], [/\bLet's meet\b/, "Let's meeting"], [/\bI know\b/, 'I knows'], [/\bI don't\b/, "I doesn't"], [/\bWhere shall we\b/, 'Where we shall'], [/\bWhat time shall we\b/, 'What time we shall'], [/\bSee you at\b/, 'See you on'], [/\bSounds good\b/, 'Sound good']];
-function trap(en) { for (const [re, to] of TRAPS) { if (re.test(en)) return en.replace(re, to); } const w = words(en); if (w.length > 2) { [w[1], w[2]] = [w[2], w[1]]; return w.join(' '); } return en + ' too'; }
+function trap(en, g) { for (const [re, to] of [...((g && g.traps) || []), ...TRAPS]) { if (re.test(en)) return en.replace(re, to); } const end = (en.match(/[.?!]$/) || [''])[0], w = words(en.replace(/[.?!]$/, '')); if (w.length > 2) { [w[1], w[2]] = [w[2], w[1]]; return w.join(' ') + end; } return en.replace(/[.?!]$/, '') + ' too' + end; }
 function options(s) {
-  const t = trap(s.en), others = shuffle(s.g.s.map(x => x[0]).filter(x => x !== s.en && x !== t));
+  const t = trap(s.en, s.g), others = shuffle(s.g.s.map(x => x[0]).filter(x => x !== s.en && x !== t));
   return shuffle([s.en, t, others[0]]);
 }
 
@@ -303,27 +431,36 @@ function head(v, title, sub) { const h = el('div'); h.innerHTML = `<h2>${esc(tit
 function viewHome(v) {
   const nd = nextDay(), dt = doneToday();
   if (dt.length) v.append(el('div', 'banner info', `<span class="chk">${ic('check')}오늘 완료</span> · Day ${dt.join(', ')}`));
-  else v.append(el('div', 'banner info', `오늘 할 차례: Day ${nd} · ${esc(DAYS[nd - 1].g.t)}`));
-  const p = el('div', 'panel'); p.append(el('h3', '', '8일 코스 · 하루 5문장'), el('p', 'small muted', '진한 테두리 카드가 오늘 할 차례예요. 끝난 날도 눌러서 다시 할 수 있어요.'));
-  const grid = el('div', 'days');
-  DAYS.forEach((d, k) => {
-    const n = k + 1, a = el('a', 'day' + (S.days[n] ? ' done' : n === nd ? ' next' : ''));
+  else v.append(el('div', 'banner info', `오늘 할 차례: Day ${nd} · ${esc(DAYS[nd - 1].t)}`));
+  const card = d => {
+    const n = d.n, a = el('a', 'day' + (S.days[n] ? ' done' : n === nd ? ' next' : ''));
     a.href = '#d' + n;
-    a.innerHTML = `<span class="dn">Day ${n} ${S.days[n] ? '<span class="chk">' + ic('check') + mmdd(S.days[n]) + '</span>' : n === nd ? '· 오늘' : ''}</span><b>${esc(d.g.t)}</b><span class="ex">${esc(SENT[d.ids[0]].en)}</span>`;
-    grid.append(a);
+    a.innerHTML = `<span class="dn">Day ${n} ${S.days[n] ? '<span class="chk">' + ic('check') + mmdd(S.days[n]) + '</span>' : n === nd ? '· 오늘' : ''}</span><b>${esc(d.t)}</b><span class="ex">${esc(SENT[d.ids[0]].en)}</span>`;
+    return a;
+  };
+  const doneN = list => list.filter(d => S.days[d.n]).length;
+  const s1 = DAYS.filter(d => d.stage === 1), p = el('div', 'panel');
+  p.append(el('h3', '', `1단계 · 8일 코스 <span class="pill info">${doneN(s1)}/8</span>`), el('p', 'small muted', '진한 테두리 카드가 오늘 할 차례예요. 끝난 날도 눌러서 다시 할 수 있어요.'));
+  const grid = el('div', 'days'); s1.forEach(d => grid.append(card(d))); p.append(grid); v.append(p);
+  const q2 = el('div', 'panel'); q2.append(el('h3', '', `2단계 · 중1 기본 문장 <span class="pill info">${doneN(DAYS.filter(d => d.stage === 2))}/35</span>`), el('p', 'small muted', '7주 · 하루 5문장. 1단계를 다 하지 않아도 열 수 있어요.'));
+  WEEKS.forEach((w, wi) => {
+    const list = DAYS.filter(d => d.week === wi + 1), det = el('details', 'week');
+    det.open = list.some(d => d.n === nd);
+    det.innerHTML = `<summary><span class="wk">${wi + 1}주</span><span class="wt">${esc(w.t)}</span><span class="pill info">${doneN(list)}/${list.length}</span></summary>`;
+    const g2 = el('div', 'days'); list.forEach(d => g2.append(card(d))); det.append(g2); q2.append(det);
   });
-  p.append(grid); v.append(p);
+  v.append(q2);
   const nw = Object.keys(S.wrong).length;
   const q = el('div', 'panel'); q.append(el('h3', '', '더 연습하기'));
   const list = el('div', 'list');
-  list.innerHTML = `<a href="#wrong"><span class="chk">${ic('pen')}틀린 문장 다시 쓰기</span><span class="pill info">${nw}문장</span></a>` + GROUPS.map(g => `<a href="#g-${g.id}"><span class="chk">${ic('book')}${esc(g.t)}</span><span class="muted small">10문장 듣기</span></a>`).join('');
+  list.innerHTML = `<a href="#wrong"><span class="chk">${ic('pen')}틀린 문장 다시 쓰기</span><span class="pill info">${nw}문장</span></a>` + [...GROUPS, ...WEEKS].map(g => `<a href="#g-${g.id}"><span class="chk">${ic('book')}${esc(g.t)}</span><span class="muted small">${g.s.length}문장 듣기</span></a>`).join('');
   q.append(list); v.append(q);
   const fs = el('div', 'panel'); fs.innerHTML = '<h3>글자 크기</h3><div class="seg" role="group" aria-label="글자 크기"><button type="button" data-fs="s">작게</button><button type="button" data-fs="m">보통</button><button type="button" data-fs="l">크게</button></div>'; v.append(fs); applyFs();
   v.append(el('p', 'foot', `기록은 이 기기에만 저장돼요 · ${VER}`));
 }
 
 function viewGroup(v, id) {
-  const g = GROUPS.find(x => x.id === id) || GROUPS[0];
+  const g = [...GROUPS, ...WEEKS].find(x => x.id === id) || GROUPS[0];
   head(v, g.t, esc(g.p));
   const p = el('div', 'panel');
   g.s.forEach(x => { const r = el('div', 'sent'); const t = el('div'); t.innerHTML = `<div class="en">${esc(x[0])}</div><div class="ko">${esc(x[1])}</div>`; r.append(t, btn(ic('play'), 'sm', () => speak(x[0]))); p.append(r); });
@@ -332,7 +469,7 @@ function viewGroup(v, id) {
 const backHome = () => { const a = el('a', 'btn', ic('back') + '처음으로'); a.href = '#home'; return a; };
 
 /* 하루 학습(또는 오답 다시 쓰기): 문장마다 단계를 차례로 */
-function runSession(v, ids, steps, title, onDone) {
+function runSession(v, ids, steps, title, onDone, intro) {
   let si = 0, st = 0, tries = 0, alive = true;
   cleanup = () => { alive = false; stopSpeak(); };
   const total = ids.length * steps.length;
@@ -433,20 +570,29 @@ function runSession(v, ids, steps, title, onDone) {
       }
     });
   }
-  draw();
+  if (intro) {
+    info.innerHTML = `<span>시작 전</span><span>·</span><span>오늘의 문법</span>`; bar.firstChild.style.width = '0%';
+    box.append(el('div', 'step', '오늘의 문법'));
+    const stg = el('div', 'stage'); stg.style.textAlign = 'left';
+    stg.append(el('p', 'small muted', esc(intro.rule)), el('p', 'ko', esc(intro.tip)));
+    const ex = SENT[ids[0]], exr = el('div', 'row'); exr.append(btn(ic('play'), 'sm', () => speak(ex.en)), el('span', 'en', esc(ex.en)));
+    exr.lastChild.style.fontSize = '17px'; stg.append(exr, el('p', 'small muted', esc(ex.ko)));
+    const go = btn('시작하기' + ic('next'), 'primary', () => draw()); go.style.width = '100%';
+    box.append(stg, go);
+  } else draw();
 }
 
 function viewDay(v, n) {
-  n = Math.min(8, Math.max(1, +n || 1)); const d = DAYS[n - 1];
+  n = Math.min(DAYS.length, Math.max(1, +n || 1)); const d = DAYS[n - 1];
   mark(n, 'partial');
-  runSession(v, d.ids, ['listen', 'order', 'copy', 'recall'], `Day ${n} · ${d.g.t}`, box => {
+  runSession(v, d.ids, ['listen', 'order', 'copy', 'recall'], d.stage === 2 ? `Day ${n} · ${d.week}주 ${d.t}` : `Day ${n} · ${d.t}`, box => {
     mark(n, 'done'); badge();
     box.append(el('div', 'banner info', `<span class="chk">${ic('check')}Day ${n} 완료</span> · 5문장을 직접 써 봤어요.`));
     const nav = el('div', 'navrow'); nav.append(backHome());
-    if (n < 8) { const a = el('a', 'btn', `Day ${n + 1} 하기` + ic('next')); a.href = '#d' + (n + 1); nav.append(a); }
+    if (n < DAYS.length) { const a = el('a', 'btn', `Day ${n + 1} 하기` + ic('next')); a.href = '#d' + (n + 1); nav.append(a); }
     const hub = el('a', 'btn primary', ic('back') + '오늘 할 일로'); hub.href = '../3dho-lab-math/'; hub.style.width = '100%';
     box.append(hub, nav);
-  });
+  }, d.stage === 2 ? { rule: d.g.rule, tip: d.tip } : null);
 }
 
 function viewWrong(v) {
@@ -468,7 +614,7 @@ const ROUTES = { home: viewHome, d: viewDay, wrong: viewWrong, g: viewGroup };
 function render() {
   if (cleanup) { try { cleanup(); } catch (e) { } cleanup = null; }
   const h = (location.hash || '#home').slice(1); let r = 'home', arg = '';
-  if (/^d\d$/.test(h)) { r = 'd'; arg = h.slice(1); } else if (h === 'wrong') r = 'wrong'; else if (/^g-W\d$/.test(h)) { r = 'g'; arg = h.slice(2); }
+  if (/^d\d{1,2}$/.test(h)) { r = 'd'; arg = h.slice(1); } else if (h === 'wrong') r = 'wrong'; else if (/^g-[WM]\d$/.test(h)) { r = 'g'; arg = h.slice(2); }
   badge();
   const v = $('#view'); v.innerHTML = ''; ROUTES[r](v, arg);
 }
@@ -476,7 +622,7 @@ $('#ver').textContent = VER;
 window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
 render();
 /* 자가 점검용(?selftest): 내부 함수 노출 */
-if (/selftest/.test(location.search)) window.__w = { SENT, DAYS, compare, options, trap, vkey, S: () => S };
+if (/selftest/.test(location.search)) window.__w = { SENT, DAYS, WEEKS, compare, options, trap, vkey, S: () => S };
 }
 </script>
 </body></html>

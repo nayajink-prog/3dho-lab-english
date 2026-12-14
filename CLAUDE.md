@@ -19,3 +19,8 @@
 ## write.html 기록 형식 (수학 앱 「오늘 할 일」이 같은 오리진에서 읽음)
 - localStorage `eng-write` v2: `{ v:2, log:{ 'YYYY-MM-DD': {date, day, status:'partial'|'done', at} }, days:{ n:'YYYY-MM-DD' }, wrong:{ 문장id:횟수 } }`
 - 형식을 바꾸면 v를 올리고 개발실에 먼저 알린다.
+
+## write.html 코스 구조
+- 1단계 Day 1~8(GROUPS, 표현 4개 × 10문장), 2단계 Day 9~43(WEEKS, 7주 × 5일 × 5문장). Day 번호는 DAYS 배열 순서다.
+- 주 4일 + 복습 1일로 바꿀 때: WEEKS의 해당 날을 `{ t: '복습', tip: '...', review: true, s: [] }`로 바꾸면 그 주 다른 날 문장 5개로 복습한다. 문장 id(`M주-날-번호`)는 그대로라 오답 기록이 유지된다.
+- 듣고 고르기 오답 보기는 주별 `traps`(문법 함정) → 공통 `TRAPS` → 단어 순서 바꾸기 순으로 만든다.
