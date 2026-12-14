@@ -17,23 +17,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
-/* 영어 문장 쓰기 v1.0 · 색·버튼은 3Dho LAB English(index.html)와 같은 값 */
+/* 영어 문장 쓰기 v1.1 · 남색 한 가지 강조색 · 얇은 선 아이콘 · 글자 최소 11px · 대비 4.5:1 이상 */
 :root{
   --bg:#f5f7fa; --surface:#ffffff; --sunk:#eef1f5; --ink:#111418; --muted:#4f5763; --line:#dfe3e8;
-  --accent:#1f66d1; --accent-ink:#ffffff; --accent-soft:#e8f0fc;
-  --good:#1d7a49; --good-soft:#e1f3e8; --warn:#8a5a0c; --warn-soft:#faefdc; --bad:#b4332d; --bad-soft:#fce6e4;
+  --accent:#1e3a6e; --accent-ink:#ffffff; --accent-soft:#e9eef7;
+  --good:#1e3a6e; --good-soft:#e9eef7; --bad:#3a3f47; --bad-soft:#eceef1;
   --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   --f-en:"Segoe UI","SF Pro Text",-apple-system,system-ui,sans-serif;
   --f-num:"IBM Plex Mono",ui-monospace,Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0c0e11; --surface:#15181d; --sunk:#1c2026; --ink:#eef1f4; --muted:#a6aeb8; --line:#2b3038;
-  --accent:#6ea6ff; --accent-ink:#0a1322; --accent-soft:#16253d;
-  --good:#6fd39b; --good-soft:#12301f; --warn:#f0bd62; --warn-soft:#33270f; --bad:#ff8a82; --bad-soft:#3a1a18; color-scheme:dark}}
+  --accent:#a9c1ee; --accent-ink:#0c1526; --accent-soft:#18233a;
+  --good:#a9c1ee; --good-soft:#18233a; --bad:#d4d8de; --bad-soft:#23272e; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0c0e11; --surface:#15181d; --sunk:#1c2026; --ink:#eef1f4; --muted:#a6aeb8; --line:#2b3038;
-  --accent:#6ea6ff; --accent-ink:#0a1322; --accent-soft:#16253d;
-  --good:#6fd39b; --good-soft:#12301f; --warn:#f0bd62; --warn-soft:#33270f; --bad:#ff8a82; --bad-soft:#3a1a18; color-scheme:dark}
+  --accent:#a9c1ee; --accent-ink:#0c1526; --accent-soft:#18233a;
+  --good:#a9c1ee; --good-soft:#18233a; --bad:#d4d8de; --bad-soft:#23272e; color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;margin:0;overflow-x:hidden}
@@ -68,8 +68,8 @@ button:disabled{opacity:.45;cursor:default}
 .day .ex{font-family:var(--f-en);font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .day.next{border:2px solid var(--accent);background:var(--accent-soft)}
 .day.next .dn{color:var(--accent)}
-.day.done{background:var(--good-soft);border-color:transparent}
-.day.done .dn{color:var(--good)}
+.day.done{background:var(--surface);border-color:var(--line)}
+.day.done .dn{color:var(--accent)}
 .banner{border-radius:12px;padding:12px 14px;font-weight:600;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .banner.good{background:var(--good-soft);color:var(--good)}
 .banner.info{background:var(--accent-soft);color:var(--accent)}
@@ -83,19 +83,19 @@ button:disabled{opacity:.45;cursor:default}
 .opts{display:grid;gap:8px}
 .opts button{justify-content:flex-start;text-align:left;font-family:var(--f-en);font-size:17px;font-weight:500;padding:12px 14px;min-height:52px}
 .opts button.right{background:var(--good-soft);border-color:var(--good);color:var(--good)}
-.opts button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.opts button.wrong{background:var(--bad-soft);border-color:var(--line);color:var(--bad);text-decoration:line-through}
 .cards{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:52px;align-content:flex-start}
 .cards.ans{background:var(--surface);border:2px dashed var(--line);border-radius:12px;padding:8px;min-height:62px}
 .cards.ans.ok{border-color:var(--good);border-style:solid}
-.cards.ans.ng{border-color:var(--bad);border-style:solid}
+.cards.ans.ng{border-color:var(--bad);border-style:dashed}
 .card{font-family:var(--f-en);font-size:18px;font-weight:600;min-height:44px;padding:6px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);box-shadow:0 1px 0 var(--line)}
 .cards.ans .card{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
-.cards.ans .card.bad{background:var(--bad-soft);color:var(--bad)}
+.cards.ans .card.bad{background:var(--surface);color:var(--bad);border:1.5px dashed var(--bad)}
 input.w{font-family:var(--f-en);font-size:19px;width:100%;padding:11px 12px;min-height:52px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
 input.w:focus{border-color:var(--accent);outline:0}
 .diff{font-family:var(--f-en);font-size:18px;line-height:1.9;text-align:left}
 .diff .ok{color:var(--good);font-weight:600}
-.diff .miss{color:var(--bad);font-weight:600;background:var(--bad-soft);border-radius:4px;padding:0 3px}
+.diff .miss{color:var(--bad);font-weight:600;background:var(--bad-soft);border-radius:4px;padding:0 3px;text-decoration:underline dashed;text-underline-offset:5px}
 .diff .extra{color:var(--bad);text-decoration:line-through}
 .msg{font-weight:600;text-align:center;min-height:24px}
 .msg.good{color:var(--good)}.msg.bad{color:var(--bad)}
@@ -105,18 +105,23 @@ input.w:focus{border-color:var(--accent);outline:0}
 .sent .en{font-size:17px;font-weight:500}
 .sent .ko{font-size:13px;font-weight:400;color:var(--muted)}
 .foot{font-size:12px;color:var(--muted);text-align:center;padding-top:4px}
-.share{width:100%;font-family:var(--f-body);font-size:15px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--sunk);color:var(--ink)}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.back{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--accent);text-decoration:none;min-height:36px}
+.top .wrap{flex-wrap:wrap;row-gap:0}
+.top .back{flex-basis:100%}
+.chk{display:inline-flex;align-items:center;gap:3px}
 @media (max-width:380px){.days{grid-template-columns:minmax(0,1fr)}.en{font-size:19px}}
 </style>
 </head><body>
 <header class="top"><div class="wrap">
-  <h1><a href="#home">✏️ 영어 문장 쓰기</a></h1><span class="ver" id="ver"></span><span class="today" id="todayBadge"></span>
+  <a class="back" id="hubLink" href="../3dho-lab-math/"><svg class="ic" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>오늘 할 일로</a>
+  <h1><a href="#home">영어 문장 쓰기</a></h1><span class="ver" id="ver"></span><span class="today" id="todayBadge"></span>
 </div></header>
 <div class="wrap"><main id="view" aria-live="polite"></main></div>
 
 <script>
 {
-const VER = 'v1.0';
+const VER = 'v1.1';
 /* ===== 문장 데이터: 표현 4개 × 10문장 [영어, 한국어 뜻] ===== */
 const GROUPS = [
 { id: 'W1', t: '알고 있는지 묻고 답하기', p: 'Do you know about ~? / Yes, I know ~. / No, I don\'t.', s: [
@@ -174,6 +179,13 @@ const DAYS = []; GROUPS.forEach(g => { DAYS.push({ g, ids: [1, 2, 3, 4, 5].map(n
 
 /* ===== 공통 도구 ===== */
 const $ = s => document.querySelector(s);
+/* 얇은 선 아이콘 (이모지 대신) */
+const IC = {
+  play: '<path d="M8 5.5v13l10-6.5z"/>', back: '<path d="M15 18l-6-6 6-6"/>', next: '<path d="M9 6l6 6-6 6"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', hint: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+  book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>', pen: '<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>'
+};
+const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 function btn(label, cls, fn) { const b = el('button', cls || '', label); b.type = 'button'; if (fn) b.onclick = fn; return b; }
@@ -183,11 +195,29 @@ const pad = n => String(n).padStart(2, '0');
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
 const mmdd = s => +s.slice(5, 7) + '/' + +s.slice(8, 10);
 
-/* ===== 기록: 이 기기 브라우저에만 저장 (이름·점수 없음) ===== */
+/* ===== 기록: 이 기기 브라우저에만 저장 (이름·점수 없음) =====
+   localStorage 'eng-write' 형식 v2 (수학 앱 「오늘 할 일」이 같은 오리진에서 읽음 — 바꾸면 수학 앱도 함께 수정)
+   { v: 2,
+     log:   { 'YYYY-MM-DD': { date: 'YYYY-MM-DD', day: 1~8, status: 'partial' | 'done', at: 'YYYY-MM-DDTHH:MM:SS+09:00' } },
+     days:  { '1'~'8': 'YYYY-MM-DD' }   // Day별 마지막 완료 날짜
+     wrong: { 'W1-2': 틀린 횟수 } }       // 다시 쓰기 대상 문장
+   log: Day를 시작하면 그날 partial, 끝내면 done. 같은 날 done이 있으면 partial로 되돌리지 않음. at = 마지막 갱신 시각(기기 현지 시각) */
 const KEY = 'eng-write';
-const blank = () => ({ v: 1, days: {}, wrong: {}, log: {} });
+const blank = () => ({ v: 2, log: {}, days: {}, wrong: {} });
 let S = blank();
-try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j && j.v === 1) S = Object.assign(blank(), j); } catch (e) { }
+try {
+  const j = JSON.parse(localStorage.getItem(KEY) || 'null');
+  if (j && j.v === 2) S = Object.assign(blank(), j);
+  else if (j && j.v === 1) { S = Object.assign(blank(), { days: j.days || {}, wrong: j.wrong || {} }); Object.entries(S.days).forEach(([n, d]) => { S.log[d] = { date: d, day: +n, status: 'done', at: d + 'T00:00:00' }; }); }
+} catch (e) { }
+const stamp = () => { const d = new Date(), o = -d.getTimezoneOffset(), sg = o >= 0 ? '+' : '-', a = Math.abs(o); return today() + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()) + sg + pad(Math.floor(a / 60)) + ':' + pad(a % 60); };
+function mark(n, status) {
+  const t = today(), cur = S.log[t];
+  if (status === 'partial' && cur && cur.status === 'done') return;
+  S.log[t] = { date: t, day: n, status, at: stamp() };
+  if (status === 'done') S.days[n] = t;
+  persist();
+}
 const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
 const nextDay = () => { const i = DAYS.findIndex((_, k) => !S.days[k + 1]); return i < 0 ? 0 : i + 1; };
 const doneToday = () => Object.entries(S.days).filter(([, d]) => d === today()).map(([k]) => +k);
@@ -229,7 +259,7 @@ async function speak(text, slow) {
   return speakDevice(text, slow ? 0.68 : 0.9);
 }
 function stopSpeak() { if (auFin) auFin(false); try { AU.pause(); } catch (e) { } if (TTS) speechSynthesis.cancel(); }
-const listenRow = text => { const r = el('div', 'row'); r.style.justifyContent = 'center'; r.append(btn('▶ 듣기', 'primary', () => speak(text)), btn('🐢 천천히', '', () => speak(text, true))); return r; };
+const listenRow = text => { const r = el('div', 'row'); r.style.justifyContent = 'center'; r.append(btn(ic('play') + '듣기', 'primary', () => speak(text)), btn(ic('play') + '천천히 0.75×', '', () => speak(text, true))); return r; };
 
 /* ===== 채점: 쓰기는 철자가 핵심 → 단어 단위로 정확히 비교 (대소문자·문장부호는 관대, 숫자는 3 = three 인정) ===== */
 const NUMW = { one: '1', two: '2', three: '3', four: '4', five: '5', six: '6', seven: '7', eight: '8', nine: '9', ten: '10', eleven: '11', twelve: '12' };
@@ -263,21 +293,21 @@ function head(v, title, sub) { const h = el('div'); h.innerHTML = `<h2>${esc(tit
 
 function viewHome(v) {
   const nd = nextDay(), dt = doneToday();
-  if (dt.length) v.append(el('div', 'banner good', `✅ 오늘 완료 · Day ${dt.join(', ')}`));
+  if (dt.length) v.append(el('div', 'banner info', `<span class="chk">${ic('check')}오늘 완료</span> · Day ${dt.join(', ')}`));
   else v.append(el('div', 'banner info', `오늘 할 차례: Day ${nd} · ${esc(DAYS[nd - 1].g.t)}`));
-  const p = el('div', 'panel'); p.append(el('h3', '', '8일 코스 · 하루 5문장'), el('p', 'small muted', '파란 카드가 오늘 할 차례예요. 끝난 날도 눌러서 다시 할 수 있어요.'));
+  const p = el('div', 'panel'); p.append(el('h3', '', '8일 코스 · 하루 5문장'), el('p', 'small muted', '진한 테두리 카드가 오늘 할 차례예요. 끝난 날도 눌러서 다시 할 수 있어요.'));
   const grid = el('div', 'days');
   DAYS.forEach((d, k) => {
     const n = k + 1, a = el('a', 'day' + (S.days[n] ? ' done' : n === nd ? ' next' : ''));
     a.href = '#d' + n;
-    a.innerHTML = `<span class="dn">Day ${n} ${S.days[n] ? '✅ ' + mmdd(S.days[n]) : n === nd ? '· 오늘' : ''}</span><b>${esc(d.g.t)}</b><span class="ex">${esc(SENT[d.ids[0]].en)}</span>`;
+    a.innerHTML = `<span class="dn">Day ${n} ${S.days[n] ? '<span class="chk">' + ic('check') + mmdd(S.days[n]) + '</span>' : n === nd ? '· 오늘' : ''}</span><b>${esc(d.g.t)}</b><span class="ex">${esc(SENT[d.ids[0]].en)}</span>`;
     grid.append(a);
   });
   p.append(grid); v.append(p);
   const nw = Object.keys(S.wrong).length;
   const q = el('div', 'panel'); q.append(el('h3', '', '더 연습하기'));
   const list = el('div', 'list');
-  list.innerHTML = `<a href="#wrong"><span>✍️ 틀린 문장 다시 쓰기</span><span class="pill ${nw ? 'bad' : 'good'}">${nw}문장</span></a>` + GROUPS.map(g => `<a href="#g-${g.id}"><span>📖 ${esc(g.t)}</span><span class="muted small">10문장 듣기</span></a>`).join('');
+  list.innerHTML = `<a href="#wrong"><span class="chk">${ic('pen')}틀린 문장 다시 쓰기</span><span class="pill info">${nw}문장</span></a>` + GROUPS.map(g => `<a href="#g-${g.id}"><span class="chk">${ic('book')}${esc(g.t)}</span><span class="muted small">10문장 듣기</span></a>`).join('');
   q.append(list); v.append(q);
   v.append(el('p', 'foot', `기록은 이 기기에만 저장돼요 · ${VER}`));
 }
@@ -286,10 +316,10 @@ function viewGroup(v, id) {
   const g = GROUPS.find(x => x.id === id) || GROUPS[0];
   head(v, g.t, esc(g.p));
   const p = el('div', 'panel');
-  g.s.forEach(x => { const r = el('div', 'sent'); const t = el('div'); t.innerHTML = `<div class="en">${esc(x[0])}</div><div class="ko">${esc(x[1])}</div>`; r.append(t, btn('▶', 'sm', () => speak(x[0]))); p.append(r); });
+  g.s.forEach(x => { const r = el('div', 'sent'); const t = el('div'); t.innerHTML = `<div class="en">${esc(x[0])}</div><div class="ko">${esc(x[1])}</div>`; r.append(t, btn(ic('play'), 'sm', () => speak(x[0]))); p.append(r); });
   v.append(p, backHome());
 }
-const backHome = () => { const a = el('a', 'btn', '← 처음으로'); a.href = '#home'; return a; };
+const backHome = () => { const a = el('a', 'btn', ic('back') + '처음으로'); a.href = '#home'; return a; };
 
 /* 하루 학습(또는 오답 다시 쓰기): 문장마다 단계를 차례로 */
 function runSession(v, ids, steps, title, onDone) {
@@ -318,7 +348,7 @@ function runSession(v, ids, steps, title, onDone) {
     ({ listen: stepListen, order: stepOrder, copy: stepCopy, recall: stepRecall })[step](s);
   }
   const msg = () => { const m = el('div', 'msg'); box.append(m); return m; };
-  const nextBtn = (label) => { const b = btn(label || '다음 →', 'primary', next); return b; };
+  const nextBtn = (label) => { const b = btn(label || '다음' + ic('next'), 'primary', next); return b; };
 
   function stepListen(s) {
     const stg = el('div', 'stage'); stg.append(el('p', 'muted', '잘 듣고 들은 문장을 고르세요'), listenRow(s.en)); box.append(stg);
@@ -338,8 +368,8 @@ function runSession(v, ids, steps, title, onDone) {
     const stg = el('div', 'stage'); stg.append(el('p', 'ko', esc(s.ko)), el('p', 'small muted', '카드를 눌러 순서대로 놓으세요. 놓은 카드를 누르면 돌아가요.'));
     const ans = el('div', 'cards ans'), src = el('div', 'cards'), m = msg(), nav = el('div', 'navrow');
     stg.append(ans); box.append(stg, src); box.append(m, nav);
-    const hint = btn('💡 힌트', '', () => { const want = W[picked.length]; const i = pool.findIndex(x => x.w === want); if (i >= 0 && picked.every((x, k) => x.w === W[k])) { picked.push(pool.splice(i, 1)[0]); tries++; paint(); } else { while (picked.length) pool.push(picked.pop()); paint(); } });
-    nav.append(hint, btn('▶ 듣기', '', () => speak(s.en)));
+    const hint = btn(ic('hint') + '힌트', '', () => { const want = W[picked.length]; const i = pool.findIndex(x => x.w === want); if (i >= 0 && picked.every((x, k) => x.w === W[k])) { picked.push(pool.splice(i, 1)[0]); tries++; paint(); } else { while (picked.length) pool.push(picked.pop()); paint(); } });
+    nav.append(hint, btn(ic('play') + '듣기', '', () => speak(s.en)));
     function paint() {
       ans.className = 'cards ans'; ans.innerHTML = ''; src.innerHTML = '';
       picked.forEach((x, k) => { const c = btn(esc(x.w), 'card', () => { pool.push(...picked.splice(k, 1)); m.textContent = ''; paint(); }); ans.append(c); });
@@ -347,8 +377,8 @@ function runSession(v, ids, steps, title, onDone) {
       pool.forEach((x, k) => { const c = btn(esc(x.w), 'card', () => { picked.push(pool.splice(k, 1)[0]); paint(); }); src.append(c); });
       if (!pool.length) {
         const good = picked.every((x, k) => x.w === W[k]);
-        if (good) { ans.classList.add('ok'); m.className = 'msg good'; m.textContent = '완성! 소리 내어 읽어 보세요.'; nav.innerHTML = ''; nav.append(btn('▶ 듣기', '', () => speak(s.en)), nextBtn()); speak(s.en); }
-        else { ans.classList.add('ng'); [...ans.children].forEach((c, k) => { if (picked[k].w !== W[k]) c.classList.add('bad'); }); m.className = 'msg bad'; m.textContent = '빨간 카드를 눌러 돌려놓고 다시 해 보세요'; }
+        if (good) { ans.classList.add('ok'); m.className = 'msg good'; m.textContent = '완성! 소리 내어 읽어 보세요.'; nav.innerHTML = ''; nav.append(btn(ic('play') + '듣기', '', () => speak(s.en)), nextBtn()); speak(s.en); }
+        else { ans.classList.add('ng'); [...ans.children].forEach((c, k) => { if (picked[k].w !== W[k]) c.classList.add('bad'); }); m.className = 'msg bad'; m.textContent = '점선 카드를 눌러 돌려놓고 다시 해 보세요'; }
       }
     }
     paint();
@@ -372,7 +402,7 @@ function runSession(v, ids, steps, title, onDone) {
     writeBox(s, true, (r, u) => {
       u.res.innerHTML = diffHtml(r);
       if (r.ok) { u.m.className = 'msg good'; u.m.textContent = '똑같이 잘 썼어요!'; u.f.hidden = true; u.nav.append(nextBtn()); }
-      else { u.m.className = 'msg bad'; u.m.textContent = '빨간 단어를 고쳐서 다시 확인을 눌러요'; }
+      else { u.m.className = 'msg bad'; u.m.textContent = '밑줄 친 단어를 고쳐서 다시 확인을 눌러요'; }
     });
   }
 
@@ -380,7 +410,7 @@ function runSession(v, ids, steps, title, onDone) {
     writeBox(s, false, (r, u) => {
       tries++;
       if (r.ok) {
-        u.res.innerHTML = diffHtml(r); u.m.className = 'msg good'; u.m.textContent = tries === 1 ? '안 보고 한 번에 썼어요! 👏' : '고쳐서 맞혔어요!'; u.f.hidden = true;
+        u.res.innerHTML = diffHtml(r); u.m.className = 'msg good'; u.m.textContent = tries === 1 ? '안 보고 한 번에 썼어요!' : '고쳐서 맞혔어요!'; u.f.hidden = true;
         if (S.wrong[s.id] && steps.length === 2) { delete S.wrong[s.id]; persist(); }
         u.nav.append(nextBtn());
       } else if (tries < 2) {
@@ -398,32 +428,27 @@ function runSession(v, ids, steps, title, onDone) {
 
 function viewDay(v, n) {
   n = Math.min(8, Math.max(1, +n || 1)); const d = DAYS[n - 1];
+  mark(n, 'partial');
   runSession(v, d.ids, ['listen', 'order', 'copy', 'recall'], `Day ${n} · ${d.g.t}`, box => {
-    const t = today(); S.days[n] = t; S.log[t] = (S.log[t] || 0) + 1; persist(); badge();
-    box.append(el('div', 'banner good', `🎉 Day ${n} 완료! 5문장을 직접 써 봤어요.`));
-    const text = `[영어 문장 쓰기] Day ${n} 완료 ✅ (${mmdd(t)}) ${d.g.t}`;
-    const ta = el('textarea', 'share'); ta.readOnly = true; ta.rows = 2; ta.value = text; ta.id = 'share-text';
-    const sb = btn('📤 아빠에게 완료 보내기', 'primary', async () => {
-      try { if (navigator.share) { await navigator.share({ text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
-      try { await navigator.clipboard.writeText(text); sb.textContent = '복사했어요! 카톡에 붙여넣기'; } catch (e) { ta.hidden = false; ta.select(); sb.textContent = '아래 글을 길게 눌러 복사하세요'; }
-    });
-    ta.hidden = true; sb.style.width = '100%';
+    mark(n, 'done'); badge();
+    box.append(el('div', 'banner info', `<span class="chk">${ic('check')}Day ${n} 완료</span> · 5문장을 직접 써 봤어요.`));
     const nav = el('div', 'navrow'); nav.append(backHome());
-    if (n < 8) { const a = el('a', 'btn', `Day ${n + 1} 하기 →`); a.href = '#d' + (n + 1); nav.append(a); }
-    box.append(sb, ta, nav);
+    if (n < 8) { const a = el('a', 'btn', `Day ${n + 1} 하기` + ic('next')); a.href = '#d' + (n + 1); nav.append(a); }
+    const hub = el('a', 'btn primary', ic('back') + '오늘 할 일로'); hub.href = '../3dho-lab-math/'; hub.style.width = '100%';
+    box.append(hub, nav);
   });
 }
 
 function viewWrong(v) {
   const ids = Object.keys(S.wrong).filter(id => SENT[id]);
-  if (!ids.length) { head(v, '틀린 문장 다시 쓰기'); v.append(el('div', 'panel', '<p class="muted" style="text-align:center;padding:16px 0">틀린 문장이 없어요. 👍<br>④ 안 보고 쓰기에서 두 번 틀린 문장이 여기에 모여요.</p>'), backHome()); return; }
+  if (!ids.length) { head(v, '틀린 문장 다시 쓰기'); v.append(el('div', 'panel', '<p class="muted" style="text-align:center;padding:16px 0">틀린 문장이 없어요.<br>④ 안 보고 쓰기에서 두 번 틀린 문장이 여기에 모여요.</p>'), backHome()); return; }
   runSession(v, ids, ['copy', 'recall'], `틀린 문장 다시 쓰기 · ${ids.length}문장`, box => {
     const left = Object.keys(S.wrong).length;
-    box.append(el('div', 'banner ' + (left ? 'info' : 'good'), left ? `남은 틀린 문장 ${left}개. 내일 한 번 더 해 봐요.` : '🎉 틀린 문장을 모두 고쳤어요!'), backHome());
+    box.append(el('div', 'banner ' + (left ? 'info' : 'good'), left ? `남은 틀린 문장 ${left}개. 내일 한 번 더 해 봐요.` : '틀린 문장을 모두 고쳤어요!'), backHome());
   });
 }
 
-function badge() { $('#todayBadge').textContent = doneToday().length ? '오늘 완료 ✅' : `오늘 Day ${nextDay()}`; }
+function badge() { $('#todayBadge').innerHTML = doneToday().length ? `<span class="chk">${ic('check')}오늘 완료</span>` : `오늘 Day ${nextDay()}`; }
 const ROUTES = { home: viewHome, d: viewDay, wrong: viewWrong, g: viewGroup };
 function render() {
   if (cleanup) { try { cleanup(); } catch (e) { } cleanup = null; }
