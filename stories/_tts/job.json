@@ -99,5 +99,9 @@
   "s03/key-1",
   "s03/key-2"
  ],
- "done": false
+ "done": true,
+ "got": 96,
+ "miss": [],
+ "outTokens": 25376,
+ "usd": 0.1142
 }

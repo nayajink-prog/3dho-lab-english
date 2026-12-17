@@ -9,7 +9,15 @@
    "easy": 419,
    "normal": 532
   },
-  "audio": []
+  "audio": [
+   "preview",
+   "easy",
+   "normal"
+  ],
+  "drill": {
+   "easy": 166,
+   "normal": 192
+  }
  },
  {
   "id": "s02",
@@ -21,7 +29,15 @@
    "easy": 430,
    "normal": 472
   },
-  "audio": []
+  "audio": [
+   "preview",
+   "easy",
+   "normal"
+  ],
+  "drill": {
+   "easy": 151,
+   "normal": 169
+  }
  },
  {
   "id": "s03",
@@ -33,6 +49,14 @@
    "easy": 376,
    "normal": 460
   },
-  "audio": []
+  "audio": [
+   "preview",
+   "easy",
+   "normal"
+  ],
+  "drill": {
+   "easy": 140,
+   "normal": 166
+  }
  }
 ]
