@@ -30,3 +30,8 @@
 - 기록: localStorage `dad-eng` v1(단어 상자·일별 완료·역할극 횟수·진단·월말 시험), 녹음은 IndexedDB `dad-eng-rec`. 모두 기기에만 있고 저장소에 넣지 않는다.
 - 날짜 점검: `index.html?selftest&date=2027-01-05` (selftest는 모든 화면 오류·가로 넘침 점검, date는 그날로 가정).
 - `biz.html` = 기존 업무 영어 앱(Rev 1.4, 630문장)을 '비즈니스 자료'로 보관. `write.html` = 아이 문장 쓰기.
+
+## 개발 도구 (12/17 개발실, 팀 설치분에서 가져옴)
+- 커밋 검사 훅 `.claude/hooks/guard_commit.py` Rev1.0: 커밋에 휴대폰·주민번호·Gmail·API 키·Apps Script/시트 주소·카드번호 형식이나 xlsx·csv·pdf가 새로 들어가면 막는다. 이름은 저장소에 적지 않고 환경 변수 FAMILY_GUARD_WORDS로만. 끄기 = `.claude/settings.json` hooks 삭제.
+- 스킬 `diagnosing-bugs`(원인 모를 오류: 재현 명령 → 가설 3~5개 → 하나씩), `prototype`(화면 A/B안을 버릴 코드로 먼저 보여 주기). MIT, mattpocock/skills 61703f8.
+- 에이전트 `blind-reviewer`: 내기 전에 결과물 경로와 원래 요청 한 줄만 주고 맥락 없이 다시 보게 한다.
