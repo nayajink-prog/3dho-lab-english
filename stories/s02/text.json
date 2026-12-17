@@ -1,0 +1,83 @@
+{
+ "id": "s02",
+ "ko": "해님 달님",
+ "en": "The Sun and the Moon",
+ "group": "옛이야기",
+ "office": false,
+ "preview": "오늘 들을 이야기는 해님 달님입니다. 떡 하나 주면 안 잡아먹지! 엄마를 잡아먹은 호랑이가 엄마인 척하며 남매를 찾아옵니다. 남매는 나무 위로 도망치고, 하늘에 동아줄을 내려 달라고 빕니다. 무서워하다라는 뜻의 be afraid of를 잘 들어 보세요.",
+ "easy": [
+  "Long ago, a mother lived with her son and daughter in a small house in the mountains. Every day, the mother went to work at a rich family's house. In the evening, she walked home over the hills.",
+  "One evening, she was walking home with a basket of rice cakes. A big tiger jumped out in front of her. \"Give me a rice cake, and I won't eat you,\" said the tiger.",
+  "The mother gave him a rice cake. But at the next hill, the tiger came back. \"Give me another rice cake, and I won't eat you.\" Again and again, the tiger asked. Soon the basket was empty. Then the tiger ate the mother.",
+  "The tiger put on the mother's clothes. He pretended to be the mother. He went to the little house and knocked on the door. \"Children, it's Mom. Open the door.\"",
+  "\"Your voice is strange,\" said the boy. \"I have a cold,\" said the tiger.",
+  "\"Show us your hand,\" said the girl. The tiger put his hand through a hole in the door. It was big and hairy. \"That's not Mom's hand!\" said the children.",
+  "The children ran out the back door. They climbed a tall tree next to a well.",
+  "The tiger looked for them. Then he looked into the well and saw the children in the water. \"How did you get down there?\" he asked.",
+  "The boy laughed. \"We are up here! Put sesame oil on your hands and climb.\" The tiger tried, but the tree was slippery, and he slid down.",
+  "Then the little girl said, \"Silly tiger! Use an axe!\" Oh no. The tiger got an axe and cut steps into the tree. He started to climb.",
+  "The children were scared. They looked up at the sky and prayed. \"Please, if you want to save us, send down a strong rope.\"",
+  "A strong new rope came down from the sky. The children held on, and the rope pulled them up into the sky.",
+  "The tiger prayed, too. \"Send me a rope!\" A rope came down, but it was old and rotten. The tiger climbed up, and the rope broke. He fell into a field of millet. People say that is why millet stalks are red.",
+  "In the sky, the boy became the sun, and the girl became the moon. But the girl was afraid of the dark night. \"Can we change places?\" she asked.",
+  "So the boy became the moon, and the girl became the sun. She was shy, so she shines very brightly. That way, people cannot look at her face."
+ ],
+ "normal": [
+  "Long ago, deep in the mountains, a widow lived with her two young children, a brother and a sister. To feed them, she worked all day at a rich man's house on the other side of the hills, and every evening she carried home whatever food she had earned.",
+  "One evening, as the sun was setting, she started home with a basket of rice cakes on her head. She had just reached the first hill when a huge tiger blocked the path. \"Give me a rice cake,\" it growled, \"and I won't eat you.\"",
+  "Trembling, she handed one over, and the tiger disappeared into the trees. But at the second hill, there it was again, asking for the same thing. Hill after hill, the tiger kept coming back, until the basket was empty. At the last hill, the tiger said, \"No more rice cakes? Then I'll eat you instead.\" And it did.",
+  "Still hungry, the tiger put on the mother's clothes and headed for the little house where the children were waiting. \"Open the door, my darlings. Mommy's home,\" it called out.",
+  "The brother frowned. \"Mom's voice isn't that rough.\" \"I caught a cold on the way home,\" the tiger answered.",
+  "\"Then show us your hand,\" said the sister. When a large, hairy paw came through the hole in the paper door, the children knew the truth. Quietly, they slipped out the back and climbed the tall tree beside the well.",
+  "The tiger searched the whole house before it noticed their reflection in the well water. \"How did you get down there?\" it asked. The brother couldn't help laughing. \"We're up here! We climbed with sesame oil on our hands.\" The tiger tried, but kept sliding down the slippery trunk.",
+  "Then the little sister, without thinking, called out, \"Silly tiger! Use an axe to cut steps!\" Her brother covered her mouth, but it was too late. The tiger fetched an axe and began chopping its way up the tree.",
+  "With nowhere left to run, the children looked up at the sky. \"Heaven, if you want to save us, please send down a strong rope.\" A brand-new rope came down, and they held on tight as it lifted them into the clouds.",
+  "The tiger prayed for a rope, too, and one came down. But it was old and rotten, and halfway up, it snapped. The tiger fell into a millet field below, and people say that's why millet stalks are stained red to this day.",
+  "Up in the sky, the brother was made the sun and the sister the moon. But the sister was afraid of the long, dark nights, so the two of them changed places. She was also too shy to be stared at, and that's why the sun shines so brightly that no one can look straight at it."
+ ],
+ "keys": [
+  "Give me a rice cake, and I won't eat you.",
+  "Show us your hand.",
+  "If you want to save us, send down a strong rope."
+ ],
+ "expr": [
+  [
+   "Give me ~",
+   "~ 줘"
+  ],
+  [
+   "pretend to be",
+   "~인 척하다"
+  ],
+  [
+   "knock on the door",
+   "문을 두드리다"
+  ],
+  [
+   "be afraid of",
+   "~을 무서워하다"
+  ],
+  [
+   "change places",
+   "자리를 바꾸다"
+  ]
+ ],
+ "scenes": [
+  {
+   "ko": "호랑이가 엄마인 척하는 장면을 영어 1~2문장으로 말해 보세요.",
+   "model": "The tiger pretended to be the mother, but the children saw its big, hairy hand.",
+   "keys": [
+    "pretended to be",
+    "hand"
+   ]
+  },
+  {
+   "ko": "남매와 호랑이가 동아줄을 잡는 장면을 말해 보세요.",
+   "model": "The children prayed and a strong rope came down. The tiger's rope was rotten, so it broke.",
+   "keys": [
+    "rope",
+    "broke"
+   ]
+  }
+ ]
+}

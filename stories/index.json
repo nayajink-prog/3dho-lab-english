@@ -1,0 +1,38 @@
+[
+ {
+  "id": "s01",
+  "ko": "흥부와 놀부",
+  "en": "Heungbu and Nolbu",
+  "group": "옛이야기",
+  "office": false,
+  "words": {
+   "easy": 419,
+   "normal": 532
+  },
+  "audio": []
+ },
+ {
+  "id": "s02",
+  "ko": "해님 달님",
+  "en": "The Sun and the Moon",
+  "group": "옛이야기",
+  "office": false,
+  "words": {
+   "easy": 430,
+   "normal": 472
+  },
+  "audio": []
+ },
+ {
+  "id": "s03",
+  "ko": "별주부전",
+  "en": "The Rabbit and the Turtle",
+  "group": "옛이야기",
+  "office": false,
+  "words": {
+   "easy": 376,
+   "normal": 460
+  },
+  "audio": []
+ }
+]

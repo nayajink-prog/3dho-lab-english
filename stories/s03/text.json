@@ -1,0 +1,84 @@
+{
+ "id": "s03",
+ "ko": "별주부전",
+ "en": "The Rabbit and the Turtle",
+ "group": "옛이야기",
+ "office": false,
+ "preview": "오늘 들을 이야기는 별주부전입니다. 병든 용왕을 살리려면 토끼의 간이 필요합니다. 거북이는 달콤한 말로 토끼를 바닷속 궁전으로 데려오지만, 토끼는 침착하게 꾀를 냅니다. 침착하다라는 뜻의 stay calm을 잘 들어 보세요.",
+ "easy": [
+  "Long ago, the Dragon King of the sea became very sick. The doctor said, \"Only a rabbit's liver can save you.\"",
+  "But rabbits live on land, not in the sea. Who could bring a rabbit? A turtle stepped forward. \"I will go,\" said the turtle.",
+  "The turtle swam to the land. He looked for a rabbit in the forest. At last, he met one.",
+  "\"Hello, Mr. Rabbit,\" said the turtle. \"I live in the Dragon King's palace under the sea. It is a beautiful place. There is a lot of delicious food, and there are no tigers or hunters. Do you want to come with me?\"",
+  "The rabbit thought about it. Life on land was hard. \"That sounds great,\" he said. He got on the turtle's back, and they went down into the sea.",
+  "At the palace, the guards grabbed the rabbit. The Dragon King said, \"I'm sorry, Rabbit. I am very sick. I need your liver.\"",
+  "The rabbit was shocked, but he stayed calm. He thought fast.",
+  "\"Oh, Your Majesty, what bad luck!\" said the rabbit. \"My liver is very special. Many people want it, so I take it out and hide it in the mountains. I washed it this morning, and I left it on a rock to dry.\"",
+  "\"Really?\" asked the king. \"Yes,\" said the rabbit. \"Let me go back and get it for you.\"",
+  "The king believed him. He told the turtle, \"Take the rabbit back to land. Hurry!\"",
+  "The turtle carried the rabbit back to the beach. The moment the rabbit touched the land, he jumped off and ran.",
+  "\"Wait! Where is your liver?\" shouted the turtle.",
+  "The rabbit laughed. \"You silly turtle! Nobody can take out their liver. You tricked me, so I tricked you!\" And he ran away into the forest.",
+  "The turtle sat on the beach. He was very sad. He could not go back to the king with nothing.",
+  "In one version of the story, a kind mountain god felt sorry for the loyal turtle. He gave the turtle some special medicine. The turtle took it to the palace, and the Dragon King got better.",
+  "People still tell this story today. Don't believe sweet words too quickly. And when you are in trouble, stay calm and think."
+ ],
+ "normal": [
+  "Long ago, deep under the sea, the Dragon King fell seriously ill. Doctors came from every corner of the ocean, but none of their medicine worked. At last, a wise old doctor bowed and said, \"Your Majesty, there is only one cure: the fresh liver of a rabbit from the land.\"",
+  "The palace went quiet. None of the sea creatures had ever seen a rabbit, and none of them could breathe on land. Then a loyal turtle raised his head. \"I can walk on land and swim in the sea. Let me go.\"",
+  "The turtle swam for days until he reached the shore, then wandered through the forest until he spotted a rabbit nibbling grass. \"Good afternoon, sir,\" the turtle said politely. \"Life here must be tough, with hunters and hawks and hungry tigers. Have you ever thought about moving to the Dragon King's palace? The food is amazing, the halls are made of coral, and the king is looking for a bright young official like you.\"",
+  "The rabbit's ears perked up. An important job, a palace, and no tigers? It sounded too good to be true, but he climbed onto the turtle's shell anyway.",
+  "The moment they arrived, guards seized the rabbit and dragged him before the throne. \"Forgive me,\" said the Dragon King weakly. \"I need your liver to live.\"",
+  "The rabbit's heart was pounding, but he forced himself to stay calm and smile. \"Your Majesty, if only you had told me sooner! A rabbit's liver is so valuable that we keep it outside our bodies. I washed mine this morning and left it on a rock in the mountains to dry. If you let me go back, I'll bring it to you right away.\"",
+  "The king, desperate for a cure, believed every word. \"Turtle, take him back at once,\" he ordered.",
+  "So the turtle carried the rabbit all the way back to the shore. As soon as his feet touched the sand, the rabbit leaped off and dashed toward the trees. \"Wait! What about your liver?\" the turtle cried.",
+  "The rabbit turned and laughed from a safe distance. \"Who in the world can take out their own liver? You tricked me with sweet words, so I tricked you right back!\" Then he vanished into the forest.",
+  "The turtle sat on the beach for a long time. He had failed his king, and he was too ashamed to go home. In one version of the story, a mountain spirit was moved by the turtle's loyalty and gave him a special medicine, and the Dragon King made a full recovery.",
+  "Either way, people still tell this story to remind each other of two lessons: don't be fooled by sweet words, and when you're in trouble, stay calm and think."
+ ],
+ "keys": [
+  "Only a rabbit's liver can save you.",
+  "I left it on a rock to dry.",
+  "You tricked me, so I tricked you!"
+ ],
+ "expr": [
+  [
+   "stay calm",
+   "침착하다"
+  ],
+  [
+   "think fast",
+   "재빨리 생각하다"
+  ],
+  [
+   "get on",
+   "(등에) 타다"
+  ],
+  [
+   "trick",
+   "속이다"
+  ],
+  [
+   "Let me ~",
+   "제가 ~할게요"
+  ]
+ ],
+ "scenes": [
+  {
+   "ko": "거북이가 토끼를 바닷속으로 데려가는 장면을 영어 1~2문장으로 말해 보세요.",
+   "model": "The turtle told the rabbit about the beautiful palace. The rabbit got on the turtle's back.",
+   "keys": [
+    "palace",
+    "got on"
+   ]
+  },
+  {
+   "ko": "토끼가 용왕을 속이는 장면을 말해 보세요.",
+   "model": "The rabbit stayed calm and said his liver was on a rock in the mountains. He tricked the king.",
+   "keys": [
+    "stayed calm",
+    "tricked"
+   ]
+  }
+ ]
+}

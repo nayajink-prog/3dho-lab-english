@@ -1,0 +1,88 @@
+{
+ "id": "s01",
+ "ko": "흥부와 놀부",
+ "en": "Heungbu and Nolbu",
+ "group": "옛이야기",
+ "office": false,
+ "preview": "오늘 들을 이야기는 흥부와 놀부입니다. 욕심 많은 형 놀부와 마음 착한 동생 흥부. 흥부는 다리를 다친 제비를 고쳐 주고 박씨 하나를 받습니다. 놀부는 일부러 제비 다리를 부러뜨리는데, 과연 어떻게 될까요? 일부러라는 뜻의 on purpose를 잘 들어 보세요.",
+ "easy": [
+  "Long ago, in a small village in Korea, there lived two brothers. The older brother was Nolbu. The younger brother was Heungbu.",
+  "Nolbu was rich, but he was greedy and mean. Heungbu was poor, but he was kind and honest.",
+  "When their father died, Nolbu took the house, the rice fields, and all the money. He said to Heungbu, \"Get out of my house. Take your family and go.\"",
+  "Heungbu left with his wife and his many children. They built a small house with straw. They had very little food. Heungbu worked hard every day, but his family was often hungry.",
+  "One spring day, a family of swallows made a nest under Heungbu's roof. Heungbu and his children watched the baby birds every day.",
+  "One morning, a big snake came up to the nest. One baby swallow fell to the ground and broke its leg. Heungbu picked up the little bird. He gently wrapped its leg with cloth and thread. \"Get well soon, little one,\" he said. Heungbu took care of the bird until it could fly again.",
+  "In the fall, the swallow flew south with the other birds.",
+  "The next spring, the swallow came back. It dropped a seed in front of Heungbu's house. Heungbu planted the seed. It grew into a big plant with huge gourds.",
+  "In the fall, Heungbu and his wife cut open the first gourd. Rice poured out! The second gourd was full of gold and silver. From the third gourd came carpenters, and they built a beautiful new house.",
+  "Heungbu's family was not hungry anymore. They shared their rice with their poor neighbors.",
+  "Nolbu heard the news, and he was jealous. \"I want gold, too,\" he thought.",
+  "Nolbu waited for a swallow. When one came, he caught it and broke its leg on purpose. Then he wrapped the leg and let the bird go.",
+  "The next spring, the swallow came back and dropped a seed for Nolbu. Nolbu planted it, and big gourds grew.",
+  "Nolbu cut open the first gourd. Out came angry goblins! They hit Nolbu and broke his things. The next gourd was full of dirty water, and it flooded his house. Soon, Nolbu lost everything.",
+  "Nolbu had nowhere to go, so he went to his brother's house. He felt ashamed. \"I am sorry, Heungbu. I was greedy and cruel.\"",
+  "Heungbu opened the door. \"You are my brother,\" he said. \"Come in. We can live together.\"",
+  "From that day, Nolbu changed. He became kind, and the two brothers lived happily together."
+ ],
+ "normal": [
+  "Long ago, in a quiet village surrounded by mountains, there lived two brothers who could not have been more different. Nolbu, the older one, was rich but greedy, and he never shared anything with anyone. Heungbu, the younger one, had very little money, but he had a warm heart.",
+  "When their father passed away, Nolbu kept everything for himself: the big house, the rice fields, and every coin in the family chest. \"You're old enough to take care of yourself,\" he told his brother. \"Pack your things and leave today.\"",
+  "So Heungbu and his wife set out with their children and built a tiny straw hut at the edge of the village. Heungbu worked from morning till night, carrying firewood and helping farmers, but there was never enough rice to go around.",
+  "One spring, a pair of swallows built a nest under the edge of Heungbu's roof, and soon baby birds were chirping inside. One day, a snake slid up the wall toward the nest. In the confusion, one of the chicks tumbled out and broke its leg.",
+  "Heungbu couldn't just walk away. He carefully set the tiny leg, tied it with thread, and kept the bird warm until it could fly again. When autumn came, the swallow left with its family for the warm south.",
+  "The following spring, the swallow returned and dropped a single seed at Heungbu's feet. He planted it by the fence, and before long the vine was covered with enormous gourds.",
+  "When the gourds were ripe, Heungbu and his wife began to saw the first one open. To their amazement, white rice poured out like a river. The second gourd was packed with gold and jewels, and from the third one stepped a team of carpenters, who built them a fine tile-roofed house in a single day.",
+  "Heungbu didn't keep his fortune to himself. He invited his hungry neighbors and shared everything he had.",
+  "News of Heungbu's luck soon reached Nolbu. Instead of being happy for his brother, he burned with jealousy. \"If a swallow made him rich, a swallow can make me even richer,\" he muttered.",
+  "Nolbu couldn't wait for luck to come to him. He grabbed a swallow from its nest, broke its leg on purpose, and bandaged it in a hurry. \"Now go, and bring me my reward,\" he said.",
+  "Sure enough, the next spring the bird returned with a seed. Nolbu's gourds grew even bigger than his brother's. Rubbing his hands together, he cut the first one open. But instead of treasure, a crowd of goblins jumped out, shouting and smashing everything in sight. The second gourd let loose a flood of mud, and the third one was full of people demanding money he owed them. By the end of the week, Nolbu had lost his house, his land, and every last coin.",
+  "With nowhere else to turn, Nolbu walked to his brother's door, his head hanging low. \"I treated you terribly,\" he said. \"I don't deserve your help.\"",
+  "Heungbu took his brother's hands. \"We're family,\" he said. \"What's mine is yours.\"",
+  "Nolbu never forgot that moment. From then on, he lived honestly, and the two of them finally became true brothers."
+ ],
+ "keys": [
+  "Nolbu was rich, but he was greedy and mean.",
+  "He gently wrapped its leg with cloth and thread.",
+  "Come in. We can live together."
+ ],
+ "expr": [
+  [
+   "take care of",
+   "돌보다"
+  ],
+  [
+   "share with",
+   "~와 나누다"
+  ],
+  [
+   "be jealous",
+   "질투하다"
+  ],
+  [
+   "on purpose",
+   "일부러"
+  ],
+  [
+   "I'm sorry",
+   "미안해"
+  ]
+ ],
+ "scenes": [
+  {
+   "ko": "흥부가 다친 제비를 도와주는 장면을 영어 1~2문장으로 말해 보세요.",
+   "model": "A baby swallow broke its leg. Heungbu wrapped its leg and took care of it.",
+   "keys": [
+    "broke its leg",
+    "took care of"
+   ]
+  },
+  {
+   "ko": "놀부가 박을 열었을 때 무슨 일이 있었는지 말해 보세요.",
+   "model": "Nolbu broke a swallow's leg on purpose. When he opened the gourds, goblins came out and he lost everything.",
+   "keys": [
+    "on purpose",
+    "lost everything"
+   ]
+  }
+ ]
+}
