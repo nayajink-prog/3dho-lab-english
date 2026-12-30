@@ -64,6 +64,7 @@ const K=await phone();await go(K,'write.html#backup');await K.fill('textarea',co
 t('학생 기록 한 줄',sheets['학생 기록']&&sheets['학생 기록'].d.length===2&&sheets['학생 기록'].d[1][1]==='문장 쓰기 Day 9');console.log(sheets['학생 기록'].d[1]);await shot(K,'9-write-home');await go(K,'write.html#backup');await shot(K,'10-write-backup');
 /* 코드 교체 */
 env.renew();await K.evaluate(()=>{const s=JSON.parse(localStorage.getItem('eng-write'));s.wrong.x=1;localStorage.setItem('eng-write',JSON.stringify(s))});await go(K,'write.html#home');await K.waitForTimeout(2200);t('막힌 코드 안내',(await main(K)).includes('연결 코드가 바뀌었습니다'));
+await go(K,'write.html#backup');await K.fill('textarea',sheets['연결 코드'].d[2][1]);await K.click('text=연결하기');await K.waitForTimeout(700);t('새 코드로 묻지 않고 이어짐',(await main(K)).includes('모두 저장됨'));
 /* 글 백업 */
 await go(A,'index.html#settings');const tx=await A.inputValue('#backup');const G=await phone();await go(G,'index.html#settings');await G.fill('#backup',tx.slice(0,50));await G.click('text=붙여넣은 백업 불러오기');t('깨진 글 거절',(await main(G)).includes('백업 글이 아니거나'));await G.fill('#backup',tx);await G.click('text=붙여넣은 백업 불러오기');await G.waitForTimeout(1200);t('글 백업 복원',(await G.evaluate(()=>localStorage.getItem('dad-eng'))).includes('yyy'));
 await go(G,'index.html#settings');await G.fill('#backup',wordsA);await G.click('text=붙여넣은 백업 불러오기');await G.waitForTimeout(1200);t('예전 형식 글도 복원',(await G.evaluate(()=>localStorage.getItem('dad-eng')))===wordsA);

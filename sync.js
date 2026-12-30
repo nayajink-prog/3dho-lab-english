@@ -2,7 +2,7 @@
    연결 코드(웹앱 주소+열쇠)는 이 기기 localStorage 'eng-sync'에만 있고 코드·저장소에는 없다. 받는 쪽: sheet/Code.gs
    규칙: 빈 기록은 올리지 않는다 / 시트가 저장됐다고 답해야 「마지막 백업」을 바꾼다 / 다른 폰의 더 새로운 기록이 있으면 멈추고 묻는다. */
 const ENGSYNC = (() => {
-  const K = 'eng-sync', UNDO = 'eng-sync-undo', DATA = ['dad-eng', 'eng-write', 'eng-mid', 'eng-v1', 'eng-fs', 'eng-theme'], MAIN = DATA.slice(0, 4);
+  const K = 'eng-sync', UNDO = 'eng-sync-undo', EDIT = 'eng-sync-edit', DATA = ['dad-eng', 'eng-write', 'eng-mid', 'eng-v1', 'eng-fs', 'eng-theme'], MAIN = DATA.slice(0, 4);
   const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }, del: k => { try { localStorage.removeItem(k); } catch (e) { } } };
   const conf = () => { try { return JSON.parse(ls.get(K) || 'null'); } catch (e) { return null; } };
   const save = c => ls.set(K, JSON.stringify(c));
@@ -60,7 +60,7 @@ const ENGSYNC = (() => {
       const x = conf(); if (!x || x.k !== c.k) return false;
       if (j.ok) Object.assign(x, { st: 'on', why: '', rev: j.rev, at, h: g.h, since: 0, err: '', fresh: false });
       else if (j.error === 'NEWER' || j.error === 'SHRINK') Object.assign(x, { st: 'ask', why: j.error, latest: j.latest });
-      else x.err = j.error === 'KEY' ? '연결 코드가 바뀌었습니다. 새 코드를 넣어 주세요.' : '시트가 저장하지 못했습니다 (' + j.error + ').';
+      else x.bad = j.error === 'KEY', x.err = j.error === 'KEY' ? '연결 코드가 바뀌었습니다. 새 코드를 넣어 주세요.' : '시트가 저장하지 못했습니다 (' + j.error + ').';
       save(x); return !!j.ok;
     } catch (e) { const x = conf(); if (x) { x.err = '시트에 닿지 못했습니다. 다음에 다시 보냅니다.'; save(x); } return false; }
     finally { busy = false; tell(); }
@@ -69,7 +69,7 @@ const ENGSYNC = (() => {
     const o = readCode(text); if (!o) return '연결 코드가 맞지 않습니다. ENG1. 로 시작하는 한 줄을 통째로 붙여 넣어 주세요.';
     let j; try { j = await call(o, { a: 'info' }); } catch (e) { return '시트에 닿지 못했습니다. 인터넷을 확인하고 다시 눌러 주세요.'; }
     if (!j.ok) return j.error === 'KEY' ? '예전 코드입니다. 시트의 「연결 코드」 탭에서 다시 복사해 주세요.' : '시트가 답하지 못했습니다 (' + j.error + ').';
-    const old = conf(), dev = (old && old.dev) || Math.random().toString(36).slice(2, 10), mine = j.latest && j.latest.dev === dev;
+    const old = conf(), dev = (old && old.dev) || Math.random().toString(36).slice(2, 10), mine = j.latest && (j.latest.dev === dev || (old && old.w === j.who && old.st === 'on' && old.rev === j.latest.rev));
     save({ u: o.u, k: o.k, w: j.who, dev, rev: mine ? j.latest.rev : 0, at: mine ? j.latest.at : '', h: '', st: j.latest && !mine ? 'ask' : 'on', why: j.latest && !mine ? 'FIRST' : '', latest: j.latest, since: 0, err: '' });
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { }
     if (conf().st === 'on') await push(); tell(); return '';
@@ -88,7 +88,7 @@ const ENGSYNC = (() => {
   }
   function apply(data) { DATA.forEach(k => { if (data[k] != null) ls.set(k, data[k]); else if (MAIN.includes(k)) ls.del(k); }); }
   function undo() { const u = parse(UNDO), c = conf(); if (!u) return; leavingPage = true; apply(u.data); ls.del(UNDO); if (c) { c.h = ''; save(c); } location.hash = 'home'; location.reload(); }
-  function touch() { const c = conf(); if (!c || c.st !== 'on' || leavingPage) return; clearTimeout(timer); timer = setTimeout(() => push(), 15000); }
+  function touch() { if (!leavingPage) ls.set(EDIT, now()); const c = conf(); if (!c || c.st !== 'on' || leavingPage) return; clearTimeout(timer); timer = setTimeout(() => push(), 15000); }
 
   /* 비상용 글 백업: 문장 쓰기까지 함께. 예전 글(단어 기록만)도 읽는다 */
   const exportText = () => JSON.stringify({ eng: 2, at: now(), data: collect().data });
@@ -122,16 +122,16 @@ const ENGSYNC = (() => {
       const c = conf(), g = collect(), u = parse(UNDO); p.textContent = ''; p.append(E('h3', '', '자동 백업'));
       const m = E('p', 'small', msg); m.setAttribute('role', 'status'); const say = t => { msg = t; m.textContent = t; };
       const act = (b, f, wait) => { const r = b.closest('.panel'); r.querySelectorAll('button').forEach(x => x.disabled = true); say(wait); f().then(t => { msg = t || ''; draw(); }); };
-      if (!c) {
-        p.append(E('p', 'small muted', '연결하면 공부한 기록이 개인 구글 시트에 자동으로 저장됩니다. 폰을 바꿔도 같은 코드로 되살릴 수 있습니다. 녹음은 아직 저장되지 않습니다.'));
+      if (!c || c.bad) {
+        p.append(E('p', 'small muted', c ? '연결 코드가 바뀌었습니다. 새 코드를 넣으면 이어서 저장합니다. 폰의 기록은 그대로 있습니다.' : '연결하면 공부한 기록이 개인 구글 시트에 자동으로 저장됩니다. 폰을 바꿔도 같은 코드로 되살릴 수 있습니다. 녹음은 아직 저장되지 않습니다.'));
         const t = E('textarea'); t.rows = 3; t.placeholder = 'ENG1. 로 시작하는 연결 코드'; t.setAttribute('aria-label', '연결 코드'); t.autocapitalize = 'off'; t.spellcheck = false; t.style.cssText = 'width:100%;font-size:max(17px,calc(16px / var(--zoom,1)));border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface);color:var(--ink)';
         const b = B('연결하기', 'primary', () => act(b, () => connect(t.value), '연결하는 중입니다.')); p.append(t, b);
       } else if (c.st === 'ask') {
         const L = c.latest || {}, why = c.why === 'SHRINK' ? '이 폰의 기록이 시트보다 많이 적습니다.' : c.why === 'NEWER' ? '다른 기기에서 올린 더 새로운 기록이 있습니다.' : '시트에 저장된 기록이 있습니다.';
-        p.append(E('p', 'small', why + ' 어느 쪽을 쓸까요?'), E('p', 'small', `시트: ${short(L.at)} · ${L.sum || ''}`), E('p', 'small', `이 폰: ${g.n ? g.sum : '기록 없음'}`));
+        p.append(E('p', 'small', why + ' 어느 쪽을 쓸까요?'), E('p', 'small', `시트: ${short(L.at)} · ${L.sum || ''}`), E('p', 'small', `이 폰: ${g.n ? (ls.get(EDIT) ? short(ls.get(EDIT)) + ' · ' : '') + g.sum : '기록 없음'}`));
         const a = B('시트 기록으로 되살리기', 'primary', () => act(a, () => restore(L.rev), '되살리는 중입니다.')); p.append(a);
-        if (g.n) { const b = B('이 폰 기록을 쓰기', '', () => act(b, () => push({ force: true }).then(ok => ok ? '이 폰 기록을 올렸습니다. 시트의 예전 기록도 남아 있습니다.' : '올리지 못했습니다. 다시 눌러 주세요.'), '올리는 중입니다.')); p.append(b); }
-        else { const b = B('새로 시작하기', '', () => { const x = conf(); Object.assign(x, { st: 'on', why: '', rev: (x.latest || {}).rev || 0, fresh: true }); save(x); msg = '새로 시작합니다. 시트의 예전 기록도 남아 있습니다.'; draw(); }); p.append(b); }
+        if (g.n) { const b = B('이 폰 기록을 쓰기', '', () => act(b, () => push({ force: true }).then(ok => ok ? '이 폰 기록을 올렸습니다. 시트의 예전 기록도 30일 동안 남습니다.' : '올리지 못했습니다. 다시 눌러 주세요.'), '올리는 중입니다.')); p.append(b); }
+        else { const b = B('새로 시작하기', '', () => { const x = conf(); Object.assign(x, { st: 'on', why: '', rev: (x.latest || {}).rev || 0, fresh: true }); save(x); msg = '새로 시작합니다. 시트의 예전 기록도 30일 동안 남습니다.'; draw(); }); p.append(b); }
       } else {
         const un = g.n && g.h !== c.h; p.append(E('p', 'small', c.at ? `마지막 백업 ${short(c.at)}${un ? ' · 아직 안 보낸 기록이 있어요' : ' · 모두 저장됨'}` : g.n ? '아직 백업 전입니다.' : '연결됐습니다. 공부를 하면 저장됩니다.'), E('p', 'small muted', `${c.w === 'kid' ? '학생' : '차장님'} 기록으로 연결됨 · ${g.sum}`));
         if (c.err) p.append(E('p', 'small', c.err));
