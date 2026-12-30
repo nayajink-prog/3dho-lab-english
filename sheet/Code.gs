@@ -1,0 +1,167 @@
+/**
+ * 3Dho LAB English 기록 백업 (구글 시트 웹앱) v1.0 · 2026-12-30
+ * 쓰는 법: sheet/guide.html 순서표를 따라 개인 구글 시트의 「확장 프로그램 → Apps Script」에 이 파일을 통째로 붙여 넣는다.
+ *
+ * 비밀값(웹앱 주소·열쇠)은 이 코드에 없다. 시트의 「연결 코드」 탭과 스크립트 속성에만 있다. 이 저장소는 공개이므로 적어 넣지 않는다.
+ * 탭: 「연결 코드」 = 폰에 붙여 넣을 코드 / 「백업」 = 압축한 기록(사람이 읽는 용도가 아님) / 「학생 기록」 = 날짜별 공부 한 줄씩 / 녹음 = 드라이브 폴더
+ *
+ * 앱 → doPost (JSON을 text/plain으로 보냄)
+ *   {a:'info', key}                                     → {ok, who, latest:{rev,at,dev,sum}|null, days:[{rev,at,sum}]}
+ *   {a:'put',  key, dev, base, at, day, ver, sum, n, memo, rows, force}
+ *        → {ok, rev, at} / {ok:false, error:'NEWER'|'SHRINK'|'KEY'|'BUSY', latest}
+ *        NEWER  = 다른 폰이 올린 더 새로운 기록이 있음, SHRINK = 기록이 절반 밑으로 줄었음(빈 폰이 덮는 사고 막기). 둘 다 force:true면 새 줄로 남긴다.
+ *   {a:'get',  key, rev}                                → {ok, rev, at, sum, memo}
+ *   {a:'rec',  key, name, mime, b64} / {a:'recs', key} / {a:'recget', key, name}   녹음(앱 쪽은 1/22부터)
+ * 보관: 하루의 마지막 기록 30일 + 기기마다 그 달의 마지막 기록은 계속.
+ */
+var VER = 'v1.0', PEOPLE = { dad: '차장님', kid: '학생' };
+var T_CODE = '연결 코드', T_BACK = '백업', T_LOG = '학생 기록', FOLDER = '3Dho English 녹음';
+var H_BACK = ['사람', '날짜', '번호', '시각', '기기', '앱 버전', '요약', '크기', '조각들'], FIX = 8;
+var H_LOG = ['날짜', '한 것', '맞은 수', '전체', '분', '진도', '받은 시각'];
+var CHUNK = 45000, KEEP_DAYS = 30, MAX_MEMO = 900000;
+
+function props_() { return PropertiesService.getScriptProperties(); }
+function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function tab_(name, head) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(name);
+  if (!sh) { sh = ss.insertSheet(name); sh.getRange(1, 1, 1, head.length).setValues([head]); sh.setFrozenRows(1); }
+  return sh;
+}
+/* 글자 그대로 저장: 날짜로 바뀌거나 = + 로 시작해 수식이 되는 일을 막는다 */
+function write_(sh, row, vals) {
+  var need = vals.length - sh.getMaxColumns(); if (need > 0) sh.insertColumnsAfter(sh.getMaxColumns(), need);
+  if (row > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), 20);
+  var r = sh.getRange(row, 1, 1, vals.length); r.setNumberFormat('@'); r.setValues([vals.map(String)]);
+}
+
+/* ===== 시트 메뉴 (컴퓨터에서만 보임) ===== */
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('영어 백업')
+    .addItem('1. 웹앱 주소 넣고 연결 코드 만들기', 'setup')
+    .addItem('2. 새 코드로 바꾸기 (예전 코드 막기)', 'renew')
+    .addItem('3. 상태 보기', 'status').addToUi();
+}
+function setup() {
+  var ui = SpreadsheetApp.getUi(), a = ui.prompt('웹앱 주소', '배포를 마친 화면의 「웹 앱 URL」을 붙여 넣어 주세요. (https://script.google.com/ 으로 시작하고 /exec 로 끝남)', ui.ButtonSet.OK_CANCEL);
+  if (a.getSelectedButton() !== ui.Button.OK) return;
+  var url = String(a.getResponseText() || '').trim();
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)) { ui.alert('주소가 맞지 않습니다. /exec 로 끝나는 주소를 다시 복사해 주세요.'); return; }
+  props_().setProperty('URL', url);
+  Object.keys(PEOPLE).forEach(function (w) { if (!props_().getProperty('KEY_' + w)) props_().setProperty('KEY_' + w, newKey_()); });
+  codes_(); folder_();
+  ui.alert('연결 코드를 만들었습니다. 「' + T_CODE + '」 탭에서 복사해 폰의 설정에 붙여 넣어 주세요.');
+}
+function renew() {
+  var ui = SpreadsheetApp.getUi();
+  if (!props_().getProperty('URL')) { ui.alert('먼저 1번을 눌러 주세요.'); return; }
+  if (ui.alert('새 코드로 바꾸기', '예전 코드는 바로 막힙니다. 두 폰 모두 새 코드를 다시 넣어야 합니다. 바꿀까요?', ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
+  Object.keys(PEOPLE).forEach(function (w) { props_().setProperty('KEY_' + w, newKey_()); });
+  codes_(); ui.alert('새 코드를 만들었습니다. 기록은 그대로 있습니다.');
+}
+function status() {
+  var t = Object.keys(PEOPLE).map(function (w) { var l = latest_(w); return PEOPLE[w] + ': ' + (l ? '마지막 백업 ' + l.at + ' · ' + l.sum : '아직 백업 없음'); });
+  SpreadsheetApp.getUi().alert('영어 백업 ' + VER + '\n\n' + t.join('\n'));
+}
+function newKey_() { return (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, ''); }
+function codes_() {
+  var sh = tab_(T_CODE, ['누구', '연결 코드 (칸을 눌러 통째로 복사)', '주의']), url = props_().getProperty('URL'), i = 2;
+  Object.keys(PEOPLE).forEach(function (w) {
+    var c = 'ENG1.' + Utilities.base64EncodeWebSafe(JSON.stringify({ u: url, k: props_().getProperty('KEY_' + w), w: w })).replace(/=+$/, '');
+    write_(sh, i++, [PEOPLE[w], c, '비밀번호처럼 다뤄 주세요. 이 시트는 다른 사람과 공유하지 마세요.']);
+  });
+}
+
+/* ===== 앱이 부르는 곳 ===== */
+function doGet() { return json_({ ok: true, app: '3Dho English 백업', ver: VER }); }
+function who_(key) {
+  key = String(key || ''); if (key.length < 32) return null;
+  var w = Object.keys(PEOPLE).filter(function (p) { return props_().getProperty('KEY_' + p) === key; });
+  return w[0] || null;
+}
+function doPost(e) {
+  var b; try { b = JSON.parse(e.postData.contents); } catch (x) { return json_({ ok: false, error: 'JSON' }); }
+  var w = who_(b.key); if (!w) return json_({ ok: false, error: 'KEY' });
+  if (b.a === 'info') return json_({ ok: true, who: w, latest: latest_(w), days: list_(w).map(function (r) { return { rev: r.rev, at: r.at, sum: r.sum }; }).reverse() });
+  if (b.a === 'get') return get_(w, b);
+  if (b.a === 'recs' || b.a === 'recget') return recRead_(w, b);
+  if (b.a !== 'put' && b.a !== 'rec') return json_({ ok: false, error: 'ACTION' });
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return json_({ ok: false, error: 'BUSY' });
+  try { return b.a === 'put' ? put_(w, b) : recPut_(w, b); } finally { lock.releaseLock(); }
+}
+function list_(w) {
+  var sh = tab_(T_BACK, H_BACK), n = sh.getLastRow() - 1; if (n < 1) return [];
+  return sh.getRange(2, 1, n, FIX).getValues().map(function (r, i) {
+    return { row: i + 2, who: String(r[0]), day: String(r[1]), rev: Number(r[2]), at: String(r[3]), dev: String(r[4]), ver: String(r[5]), sum: String(r[6]), n: Number(r[7]) };
+  }).filter(function (r) { return r.who === w; }).sort(function (a, b) { return a.rev - b.rev; });
+}
+function pub_(r) { return r ? { rev: r.rev, at: r.at, dev: r.dev, sum: r.sum } : null; }
+function latest_(w) { var l = list_(w); return pub_(l[l.length - 1]); }
+function put_(w, b) {
+  var memo = String(b.memo || ''), day = String(b.day || ''), n = Number(b.n) || 0;
+  if (!/^[SJ]1:/.test(memo) || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return json_({ ok: false, error: 'FORMAT' });
+  if (memo.length > MAX_MEMO) return json_({ ok: false, error: 'SIZE' });
+  var l = list_(w), last = l[l.length - 1] || null, dev = String(b.dev || '').slice(0, 20);
+  if (last && !b.force) {
+    if (last.dev !== dev && last.rev !== Number(b.base)) return json_({ ok: false, error: 'NEWER', latest: pub_(last) });
+    if (n < last.n * 0.5) return json_({ ok: false, error: 'SHRINK', latest: pub_(last) });
+  }
+  var rev = (last ? last.rev : 0) + 1, sh = tab_(T_BACK, H_BACK), parts = [];
+  for (var i = 0; i < memo.length; i += CHUNK) parts.push('~' + memo.slice(i, i + CHUNK));
+  /* 새 줄을 먼저 쓰고 나서 예전 줄을 지운다(중간에 끊겨도 기록이 남음) */
+  write_(sh, sh.getLastRow() + 1, [w, day, rev, String(b.at || ''), dev, String(b.ver || '').slice(0, 20), String(b.sum || '').slice(0, 200), n].concat(parts));
+  SpreadsheetApp.flush();
+  prune_(w, rev, day, dev, n, !!b.force);
+  if (w === 'kid') log_(b.rows);
+  return json_({ ok: true, rev: rev, at: String(b.at || '') });
+}
+/* 같은 날·같은 기기의 앞 기록은 지우고(기록이 훨씬 많던 줄은 남김), 30일이 지난 것은 기기마다 그 달의 마지막 하나만 */
+function prune_(w, rev, day, dev, n, force) {
+  var l = list_(w), lim = new Date(day + 'T00:00:00Z').getTime() - KEEP_DAYS * 864e5, monthLast = {};
+  l.forEach(function (r) { monthLast[r.day.slice(0, 7) + r.dev] = r.rev; });
+  l.filter(function (r) {
+    if (r.rev === rev) return false;
+    if (r.day === day && r.dev === dev && !force && r.n <= n * 1.5) return true;
+    return new Date(r.day + 'T00:00:00Z').getTime() < lim && monthLast[r.day.slice(0, 7) + r.dev] !== r.rev;
+  }).sort(function (a, b) { return b.row - a.row; }).forEach(function (r) { tab_(T_BACK, H_BACK).deleteRow(r.row); });
+}
+function get_(w, b) {
+  var l = list_(w), r = b.rev ? l.filter(function (x) { return x.rev === Number(b.rev); })[0] : l[l.length - 1];
+  if (!r) return json_({ ok: false, error: 'NONE' });
+  var sh = tab_(T_BACK, H_BACK), c = sh.getLastColumn() - FIX;
+  var memo = sh.getRange(r.row, FIX + 1, 1, c).getValues()[0].map(String).filter(function (x) { return x.charAt(0) === '~'; }).map(function (x) { return x.slice(1); }).join('');
+  return json_({ ok: true, rev: r.rev, at: r.at, sum: r.sum, memo: memo });
+}
+/* 학생 기록: 날짜+한 것이 같으면 그 줄을 고친다(여러 번 보내도 한 줄) */
+function log_(rows) {
+  if (!Array.isArray(rows) || !rows.length) return;
+  var sh = tab_(T_LOG, H_LOG), n = sh.getLastRow() - 1, at = {}, now = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm');
+  if (n > 0) sh.getRange(2, 1, n, 6).getValues().forEach(function (r, i) { at[r[0] + '|' + r[1]] = { row: i + 2, v: r.map(String).join('|') }; });
+  rows.slice(0, 60).forEach(function (r) {
+    var v = [r.date, r.what, r.right, r.total, r.min, r.prog].map(function (x) { return x === undefined || x === null ? '' : String(x).slice(0, 80); });
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v[0]) || !v[1]) return;
+    var o = at[v[0] + '|' + v[1]]; if (o && o.v === v.join('|')) return;
+    var row = o ? o.row : sh.getLastRow() + 1; write_(sh, row, v.concat([now])); at[v[0] + '|' + v[1]] = { row: row, v: v.join('|') };
+  });
+}
+
+/* ===== 녹음 (드라이브의 비공개 폴더) ===== */
+function folder_() {
+  var id = props_().getProperty('FOLDER'); if (id) { try { var f = DriveApp.getFolderById(id); if (!f.isTrashed()) return f; } catch (x) { } }
+  var n = DriveApp.createFolder(FOLDER); props_().setProperty('FOLDER', n.getId()); return n;
+}
+function recName_(w, name) { name = String(name || ''); return /^[a-z0-9][a-z0-9-]{0,40}$/.test(name) ? w + '_' + name : null; }
+function recPut_(w, b) {
+  var name = recName_(w, b.name), b64 = String(b.b64 || ''); if (!name || !b64 || b64.length > 7e6) return json_({ ok: false, error: 'FORMAT' });
+  var f = folder_(), old = f.getFilesByName(name), mime = /^audio\/[\w.+-]+/.exec(String(b.mime || '')), prev = [];
+  while (old.hasNext()) prev.push(old.next());
+  f.createFile(Utilities.newBlob(Utilities.base64Decode(b64), mime ? mime[0] : 'audio/mp4', name));
+  prev.forEach(function (x) { x.setTrashed(true); });
+  return json_({ ok: true });
+}
+function recRead_(w, b) {
+  var f = folder_();
+  if (b.a === 'recs') { var it = f.getFiles(), out = []; while (it.hasNext()) { var x = it.next(), n = x.getName(); if (n.indexOf(w + '_') === 0) out.push({ name: n.slice(w.length + 1), size: x.getSize() }); } return json_({ ok: true, list: out }); }
+  var name = recName_(w, b.name), q = name && f.getFilesByName(name); if (!q || !q.hasNext()) return json_({ ok: false, error: 'NONE' });
+  var bl = q.next().getBlob(); return json_({ ok: true, mime: bl.getContentType(), b64: Utilities.base64Encode(bl.getBytes()) });
+}

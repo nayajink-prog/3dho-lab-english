@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
-/* 영어 문장 쓰기 v1.3 · 남색 한 가지 강조색 · 얇은 선 아이콘 · 글자 최소 11px · 대비 4.5:1 이상 */
+/* 영어 문장 쓰기 v1.4 · 남색 한 가지 강조색 · 얇은 선 아이콘 · 글자 최소 11px · 대비 4.5:1 이상 */
 :root{
   --bg:#f5f7fa; --surface:#ffffff; --sunk:#eef1f5; --ink:#111418; --muted:#4f5763; --line:#dfe3e8;
   --accent:#1e3a6e; --accent-ink:#ffffff; --accent-soft:#e9eef7;
@@ -136,9 +136,10 @@ input.w:focus{border-color:var(--accent);outline:0}
 </div></header>
 <div class="wrap"><main id="view" aria-live="polite"></main></div>
 
+<script src="sync.js"></script>
 <script>
 {
-const VER = 'v1.3';
+const VER = 'v1.4';
 /* ===== 문장 데이터: 표현 4개 × 10문장 [영어, 한국어 뜻] ===== */
 const GROUPS = [
 { id: 'W1', t: '알고 있는지 묻고 답하기', p: 'Do you know about ~? / Yes, I know ~. / No, I don\'t.', s: [
@@ -355,7 +356,8 @@ function mark(n, status) {
   if (status === 'done') S.days[n] = t;
   persist();
 }
-const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } ENGSYNC.touch(); };
+ENGSYNC.ver = '문장 ' + VER;
 const nextDay = () => { const i = DAYS.findIndex((_, k) => !S.days[k + 1]); return i < 0 ? 0 : i + 1; };
 const doneToday = () => Object.entries(S.days).filter(([, d]) => d === today()).map(([k]) => +k);
 
@@ -429,6 +431,7 @@ let cleanup = null;
 function head(v, title, sub) { const h = el('div'); h.innerHTML = `<h2>${esc(title)}</h2>${sub ? `<p class="small muted" style="margin-top:2px">${sub}</p>` : ''}`; v.append(h); }
 
 function viewHome(v) {
+  v.append(ENGSYNC.alertBox('#backup'));
   const nd = nextDay(), dt = doneToday();
   if (dt.length) v.append(el('div', 'banner info', `<span class="chk">${ic('check')}오늘 완료</span> · Day ${dt.join(', ')}`));
   else v.append(el('div', 'banner info', `오늘 할 차례: Day ${nd} · ${esc(DAYS[nd - 1].t)}`));
@@ -456,7 +459,8 @@ function viewHome(v) {
   list.innerHTML = `<a href="#wrong"><span class="chk">${ic('pen')}틀린 문장 다시 쓰기</span><span class="pill info">${nw}문장</span></a>` + [...GROUPS, ...WEEKS].map(g => `<a href="#g-${g.id}"><span class="chk">${ic('book')}${esc(g.t)}</span><span class="muted small">${g.s.length}문장 듣기</span></a>`).join('');
   q.append(list); v.append(q);
   const fs = el('div', 'panel'); fs.innerHTML = '<h3>글자 크기</h3><div class="seg" role="group" aria-label="글자 크기"><button type="button" data-fs="s">작게</button><button type="button" data-fs="m">보통</button><button type="button" data-fs="l">크게</button></div>'; v.append(fs); applyFs();
-  v.append(el('p', 'foot', `기록은 이 기기에만 저장돼요 · ${VER}`));
+  const bk = el('div', 'list panel'); bk.innerHTML = '<a href="#backup"><span>백업·새 폰으로 옮기기</span><span class="muted small">' + esc(ENGSYNC.line()) + '</span></a>'; v.append(bk);
+  v.append(el('p', 'foot', `${esc(ENGSYNC.line())} · ${VER}`));
 }
 
 function viewGroup(v, id) {
@@ -610,11 +614,12 @@ const FSZ = { s: 0.9, m: 1, l: 1.15 };
 function getFs() { try { return localStorage.getItem('eng-fs') || 'm'; } catch (e) { return 'm'; } }
 function applyFs() { const f = getFs(); document.documentElement.style.setProperty('--zoom', FSZ[f] || 1); document.querySelectorAll('[data-fs]').forEach(b => b.setAttribute('aria-pressed', b.dataset.fs === f ? 'true' : 'false')); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-fs]'); if (b) { try { localStorage.setItem('eng-fs', b.dataset.fs); } catch (x) { } applyFs(); } });
-const ROUTES = { home: viewHome, d: viewDay, wrong: viewWrong, g: viewGroup };
+function viewBackup(v) { head(v, '백업', '폰이 바뀌어도 공부 기록이 남아요'); v.append(ENGSYNC.panel(), backHome()); }
+const ROUTES = { backup: viewBackup, home: viewHome, d: viewDay, wrong: viewWrong, g: viewGroup };
 function render() {
   if (cleanup) { try { cleanup(); } catch (e) { } cleanup = null; }
   const h = (location.hash || '#home').slice(1); let r = 'home', arg = '';
-  if (/^d\d{1,2}$/.test(h)) { r = 'd'; arg = h.slice(1); } else if (h === 'wrong') r = 'wrong'; else if (/^g-[WM]\d$/.test(h)) { r = 'g'; arg = h.slice(2); }
+  if (/^d\d{1,2}$/.test(h)) { r = 'd'; arg = h.slice(1); } else if (h === 'wrong' || h === 'backup') r = h; else if (/^g-[WM]\d$/.test(h)) { r = 'g'; arg = h.slice(2); }
   badge();
   const v = $('#view'); v.innerHTML = ''; ROUTES[r](v, arg);
 }
