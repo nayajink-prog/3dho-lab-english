@@ -8,7 +8,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
-const VER = 'Rev1.0', MODEL = 'gemini-3.8-flash-tts', VOICE = 'Kira';
+const VER = 'Rev1.1', MODEL = 'gemini-3.8-flash-tts', VOICE = 'Kira';
 const API = 'https://generativelanguage.googleapis.com/v1beta/';
 const H = { 'Content-Type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY || 'proxy-injects' };
 const JOBF = 'stories/_tts/job.json', PARTS = 'stories/_parts';
@@ -39,6 +39,18 @@ async function submit() {
   console.log(`맡김 ${d.name} · 조각 ${list.length}개 · 글자 ${list.reduce((a, x) => a + x.s.length, 0)}`);
 }
 
+/* Rev1.1: Gemini TTS는 raw PCM이 아니라 WAV(머리말 44바이트 + data + 꼬리말 C2PA 약 7.7KB)를 준다.
+   통째로 s16le로 읽으면 머리말·꼬리말이 '지지직' 소리가 되므로 data 부분만 꺼낸다. */
+function wavData(b) {
+  if (b.toString('latin1', 0, 4) !== 'RIFF') return b;
+  for (let p = 12; p + 8 <= b.length;) {
+    const id = b.toString('latin1', p, p + 4), n = b.readUInt32LE(p + 4);
+    if (id === 'data') return b.subarray(p + 8, p + 8 + n);
+    p += 8 + n + (n & 1);
+  }
+  throw new Error('WAV에 data 부분이 없음');
+}
+
 async function fetchJob() {
   const job = JSON.parse(readFileSync(JOBF, 'utf8'));
   for (let i = 0; i < 600; i++) {
@@ -52,7 +64,7 @@ async function fetchJob() {
         tok += x.response?.usageMetadata?.candidatesTokenCount || 0;
         if (!k || !p) { miss.push(k || '?'); continue; }
         const f = `${PARTS}/${k}`; mkdirSync(f.slice(0, f.lastIndexOf('/')), { recursive: true });
-        writeFileSync(f + '.pcm', Buffer.from(p.inlineData.data, 'base64'));
+        writeFileSync(f + '.pcm', wavData(Buffer.from(p.inlineData.data, 'base64')));
         sh('ffmpeg', ['-y', '-v', 'error', '-f', 's16le', '-ar', '24000', '-ac', '1', '-i', f + '.pcm', '-ar', '24000', '-ac', '1', '-b:a', '64k', f + '.mp3']);
         execFileSync('rm', ['-f', f + '.pcm']); n++;
       }
@@ -73,12 +85,12 @@ function build() {
     sh('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', l, '-af', 'loudnorm=I=-19:TP=-1.5:LRA=11', '-ar', '24000', '-ac', '1', '-b:a', '64k', out]); };
   for (const id of ids) {
     const t = text(id), m = idx.find(x => x.id === id), P = k => `${PARTS}/${id}/${k}.mp3`, audio = [], drill = {};
-    if (existsSync(P('preview'))) { cat([wav(P('preview'))], `stories/${id}/preview-ko.mp3`); audio.push('preview'); }
+    if (existsSync(P('preview'))) { cat([sil(0.3), wav(P('preview')), sil(0.8)], `stories/${id}/preview-ko.mp3`); audio.push('preview'); }  // Rev1.1: 앞뒤 무음(파일 전환 때 튐 방지)
     const keys = t.keys.map((_, i) => P(`key-${i}`));
     for (const lv of ['easy', 'normal']) {
       const parts = t[lv].map((_, i) => P(`${lv}-${i}`));
       if (!parts.every(existsSync)) { console.log(`${id} ${lv}: 조각 빠짐 → 건너뜀`); continue; }
-      const story = parts.flatMap((p, i) => i ? [sil(0.4), wav(p)] : [wav(p)]);
+      const story = [sil(0.3), ...parts.flatMap((p, i) => i ? [sil(0.4), wav(p)] : [wav(p)])];  // Rev1.1: 시작 0.3초 무음
       const storySec = story.reduce((a, f) => a + dur(f), 0);
       const dr = keys.every(existsSync) ? [sil(1.5), ...[0, 1].flatMap(() => keys.flatMap(k => [wav(k, 0.85), sil(4)]))] : [];
       cat([...story, ...dr], `stories/${id}/${lv}.mp3`);
