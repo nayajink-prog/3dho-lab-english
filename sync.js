@@ -27,7 +27,7 @@ const ENGSYNC = (() => {
     const w = parse('eng-write') || {}, d = parse('dad-eng') || {}, m = parse('eng-mid') || {}, out = [], from = new Date(Date.now() - 14 * 864e5), f = `${from.getFullYear()}-${p2(from.getMonth() + 1)}-${p2(from.getDate())}`;
     Object.values(w.log || {}).forEach(x => { if (x.date >= f && x.day) out.push({ date: x.date, what: `문장 쓰기 Day ${x.day}`, prog: x.status === 'done' ? `${len(w.days)}/43일` : '하다 멈춤' }); });
     Object.entries(d.daily || {}).forEach(([k, x]) => { if (k >= f && x && x.story) out.push({ date: k, what: '이야기 듣기', prog: `들은 이야기 ${len((d.stories || {}).ep)}편` }); });
-    (m.rows || []).forEach(x => { if (x.date >= f) out.push(x); });
+    (m.rows || []).forEach(x => { if (x.date >= f) out.push(x); });   /* mid.html 오늘 10분 */
     return out;
   }
   const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };

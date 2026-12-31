@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
-/* 영어 문장 쓰기 v1.4 · 남색 한 가지 강조색 · 얇은 선 아이콘 · 글자 최소 11px · 대비 4.5:1 이상 */
+/* 영어 문장 쓰기 v1.5 · 남색 한 가지 강조색 · 얇은 선 아이콘 · 글자 최소 11px · 대비 4.5:1 이상 */
 :root{
   --bg:#f5f7fa; --surface:#ffffff; --sunk:#eef1f5; --ink:#111418; --muted:#4f5763; --line:#dfe3e8;
   --accent:#1e3a6e; --accent-ink:#ffffff; --accent-soft:#e9eef7;
@@ -131,7 +131,7 @@ input.w:focus{border-color:var(--accent);outline:0}
 </style>
 </head><body>
 <header class="top"><div class="wrap">
-  <a class="back" id="hubLink" href="../3dho-lab-math/"><svg class="ic" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>오늘 할 일로</a>
+  <a class="back" id="hubLink" href="../3dho-lab-math/"><svg class="ic" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>오늘 코스로</a>
   <h1><a href="#home">영어 문장 쓰기</a></h1><span class="ver" id="ver"></span><span class="today" id="todayBadge"></span>
 </div></header>
 <div class="wrap"><main id="view" aria-live="polite"></main></div>
@@ -139,7 +139,7 @@ input.w:focus{border-color:var(--accent);outline:0}
 <script src="sync.js"></script>
 <script>
 {
-const VER = 'v1.4';
+const VER = 'v1.5';
 /* ===== 문장 데이터: 표현 4개 × 10문장 [영어, 한국어 뜻] ===== */
 const GROUPS = [
 { id: 'W1', t: '알고 있는지 묻고 답하기', p: 'Do you know about ~? / Yes, I know ~. / No, I don\'t.', s: [
@@ -358,6 +358,8 @@ function mark(n, status) {
 }
 const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } ENGSYNC.touch(); };
 ENGSYNC.ver = '문장 ' + VER;
+/* 돌아갈 곳: mid.html(오늘 10분)에서 왔으면 거기로 */
+const HUB = /[?&]from=mid/.test(location.search) ? ['오늘 10분으로', 'mid.html'] : ['오늘 코스로', '../3dho-lab-math/'];
 const nextDay = () => { const i = DAYS.findIndex((_, k) => !S.days[k + 1]); return i < 0 ? 0 : i + 1; };
 const doneToday = () => Object.entries(S.days).filter(([, d]) => d === today()).map(([k]) => +k);
 
@@ -594,7 +596,7 @@ function viewDay(v, n) {
     box.append(el('div', 'banner info', `<span class="chk">${ic('check')}Day ${n} 완료</span> · 5문장을 직접 써 봤어요.`));
     const nav = el('div', 'navrow'); nav.append(backHome());
     if (n < DAYS.length) { const a = el('a', 'btn', `Day ${n + 1} 하기` + ic('next')); a.href = '#d' + (n + 1); nav.append(a); }
-    const hub = el('a', 'btn primary', ic('back') + '오늘 할 일로'); hub.href = '../3dho-lab-math/'; hub.style.width = '100%';
+    const hub = el('a', 'btn primary', ic('back') + HUB[0]); hub.href = HUB[1]; hub.style.width = '100%';
     box.append(hub, nav);
   }, d.stage === 2 ? { rule: d.g.rule, tip: d.tip } : null);
 }
@@ -623,7 +625,7 @@ function render() {
   badge();
   const v = $('#view'); v.innerHTML = ''; ROUTES[r](v, arg);
 }
-$('#ver').textContent = VER;
+$('#ver').textContent = VER; $('#hubLink').lastChild.textContent = HUB[0]; $('#hubLink').href = HUB[1];
 window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
 render();
 /* 자가 점검용(?selftest): 내부 함수 노출 */
