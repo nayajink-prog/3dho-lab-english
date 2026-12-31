@@ -9,10 +9,13 @@
   "It was a hot summer day. A grasshopper sat on a leaf with his little guitar. He was singing a happy song.",
   "A line of ants walked by. Each ant carried something heavy. One small ant carried a piece of corn. It was bigger than her head.",
   "\"Hello, Ant!\" said the grasshopper. \"It's a beautiful day. Come and sing with me!\"",
-  "\"I can't,\" said the ant. \"I'm getting ready for winter. We need a lot of food.\" \"Winter?\" The grasshopper laughed. \"Winter is far away. There is food everywhere!\"",
-  "\"It is here now,\" said the ant. \"But it won't be here in the snow. You should get ready, too.\" \"Maybe tomorrow,\" said the grasshopper. And he played another song.",
+  "\"I can't,\" said the ant. \"I'm getting ready for winter. We need a lot of food.\"",
+  "\"Winter?\" The grasshopper laughed. \"Winter is far away. There is food everywhere!\"",
+  "\"The food is here now,\" said the ant. \"It won't be here in the snow. You should get ready, too.\"",
+  "\"Maybe tomorrow,\" said the grasshopper. And he played another song.",
   "The ant worked every day. Sometimes she was very tired. But she could hear the grasshopper's music in the field. It was a good song for walking. She did not tell him that.",
-  "Summer ended. The leaves turned red and yellow. \"Are you ready for winter?\" asked the ant. \"Maybe tomorrow,\" said the grasshopper.",
+  "Summer ended. The leaves turned red and yellow. \"Are you ready for winter?\" asked the ant.",
+  "\"Maybe tomorrow,\" said the grasshopper.",
   "Then one morning, everything was white. The snow covered the grass and the flowers. The grasshopper looked for food, but he could not find any.",
   "He was cold and hungry. His fingers were too cold to play the guitar. \"The ant was right,\" he thought.",
   "That night, he saw a small light. It was the ant's house. He stood at the door for a long time. He was ashamed. At last, he knocked.",
@@ -20,9 +23,11 @@
   "\"I'm sorry,\" said the grasshopper. \"You told me to get ready, and I didn't listen. Can I have a little food?\"",
   "The ant looked at him. She was a little angry. She worked all summer, and he only sang. But he was shaking in the snow.",
   "\"Come in,\" she said. \"The soup is hot.\" The grasshopper ate two bowls. Slowly, he stopped shaking.",
-  "\"What can I do for you?\" he asked. \"I have no money.\" \"You have a guitar,\" said the ant. \"We have food, but the winter nights are long and quiet.\"",
+  "\"What can I do for you?\" he asked. \"I have no money.\"",
+  "\"You have a guitar,\" said the ant. \"We have food, but the winter nights are long and quiet.\"",
   "So the grasshopper played for the ants. The little ants danced around the fire. It was their best winter.",
-  "When spring came, the ant said, \"You can sing this summer. But you have to work, too. Can you promise?\" \"I promise,\" said the grasshopper.",
+  "When spring came, the ant said, \"You can sing this summer. But you have to work, too. Can you promise?\"",
+  "\"I promise,\" said the grasshopper.",
   "That summer, the ants walked in a line again. At the end of the line, there was one tall, green worker. He carried a big piece of corn, and he sang all the way home."
  ],
  "normal": [],
@@ -70,5 +75,27 @@
     "Come in"
    ]
   }
+ ],
+ "words": [
+  [
+   "grasshopper",
+   "베짱이"
+  ],
+  [
+   "heavy",
+   "무거운"
+  ],
+  [
+   "knock",
+   "문을 두드리다"
+  ],
+  [
+   "ashamed",
+   "부끄러운"
+  ],
+  [
+   "promise",
+   "약속하다"
+  ]
  ]
 }

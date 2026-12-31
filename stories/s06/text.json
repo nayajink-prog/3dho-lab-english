@@ -4,7 +4,7 @@
  "en": "Two Team Leaders",
  "group": "회사 이야기",
  "office": true,
- "preview": "오늘 들을 이야기는 두 팀장입니다. 흥부와 놀부를 회사로 옮긴 이야기입니다. 한 팀장은 남의 공을 가로채고, 다른 팀장은 실수한 신입 사원을 도와줍니다. 1년 뒤, 그 신입 사원에게서 전화 한 통이 옵니다. 실수하다라는 뜻의 make a mistake를 잘 들어 보세요.",
+ "preview": "오늘 들을 이야기는 두 팀장입니다. 흥부와 놀부를 회사로 옮긴 이야기입니다. 한 팀장은 남의 공을 가로채고, 다른 팀장은 실수한 신입 사원을 도와줍니다. 3년 뒤, 그 신입 사원에게서 전화 한 통이 옵니다. 실수하다라는 뜻의 make a mistake를 잘 들어 보세요.",
  "easy": [
   "Two men worked at the same company. Their names were Brian and Henry. They were both team leaders.",
   "Brian's team was big. Brian was smart, but he had a bad habit. When his team did good work, he said, \"I did it.\" When something went wrong, he said, \"They did it.\"",
@@ -20,8 +20,9 @@
   "Amy smiled for the first time that day. \"Thank you, Henry. I will never forget this.\"",
   "\"Good job today,\" said Henry. \"Now go home and get some rest.\"",
   "In summer, Amy left the company. She found a new job at a very big hotel group. Brian did not even say goodbye.",
-  "One year later, the company was in trouble. They needed a big customer. Brian visited many offices, but everyone said no.",
-  "Then Henry's phone rang. \"Hello, Henry. This is Amy. Do you remember me?\" \"Of course!\" said Henry. \"How are you?\"",
+  "Three years later, the company was in trouble. They needed a big customer. Brian visited many offices, but everyone said no.",
+  "Then Henry's phone rang. \"Hello, Henry. This is Amy. Do you remember me?\"",
+  "\"Of course!\" said Henry. \"How are you?\"",
   "\"I'm great. I choose new partners for my company now,\" she said. \"We need a team that we can trust. I thought of you first.\"",
   "The next week, Amy came to the office. Brian ran to the door with a big smile. \"Amy! I taught you everything!\" he said.",
   "Amy was polite. \"Hello, Brian,\" she said. Then she walked to the small room next to the kitchen.",
@@ -66,12 +67,34 @@
    ]
   },
   {
-   "ko": "1년 뒤에 무슨 일이 있었는지 말해 보세요.",
-   "model": "Amy called Henry one year later. She gave his team a big order.",
+   "ko": "3년 뒤에 무슨 일이 있었는지 말해 보세요.",
+   "model": "Amy called Henry three years later. She gave his team a big order.",
    "keys": [
     "called",
     "big order"
    ]
   }
+ ],
+ "words": [
+  [
+   "habit",
+   "버릇"
+  ],
+  [
+   "price",
+   "가격"
+  ],
+  [
+   "customer",
+   "고객, 거래처"
+  ],
+  [
+   "fix",
+   "바로잡다"
+  ],
+  [
+   "trust",
+   "믿다"
+  ]
  ]
 }

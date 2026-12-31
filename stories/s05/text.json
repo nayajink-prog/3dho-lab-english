@@ -16,7 +16,7 @@
   "The next morning, all the animals came to watch. The fox stood by the big tree. \"Ready? Go!\"",
   "The hare ran like the wind. In one minute, nobody could see him. The tortoise took one step, and then another step.",
   "Soon, the hare was near the bridge. He looked back. The road was empty. \"He is still at the tree,\" he thought. \"This is too easy. I have a lot of time.\"",
-  "It was a warm day. The grass was soft, and there was a cool shadow under a tree. \"I will take a short nap,\" said the hare. He lay down and closed his eyes.",
+  "It was a warm day. The grass was soft, and it was cool under a tree. \"I will take a short nap,\" said the hare. He lay down and closed his eyes.",
   "The tortoise kept walking. The sun was hot, and his legs were tired. He wanted to rest, but he did not stop. One step, and then another step.",
   "After a long time, he saw something under a tree. It was the hare! He was sleeping with his mouth open. The tortoise said nothing. He walked past him very quietly.",
   "The sun began to go down. The hare opened his eyes and stretched. \"What a nice nap! Now I will finish the race.\"",
@@ -72,5 +72,27 @@
     "won"
    ]
   }
+ ],
+ "words": [
+  [
+   "hare",
+   "산토끼"
+  ],
+  [
+   "tortoise",
+   "거북이"
+  ],
+  [
+   "beat",
+   "이기다"
+  ],
+  [
+   "race",
+   "경주"
+  ],
+  [
+   "stretch",
+   "기지개를 켜다"
+  ]
  ]
 }

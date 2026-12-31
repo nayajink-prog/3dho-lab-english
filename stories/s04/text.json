@@ -7,22 +7,25 @@
  "preview": "오늘 들을 이야기는 금도끼 은도끼입니다. 가난한 나무꾼이 하나뿐인 도끼를 연못에 빠뜨립니다. 그때 물속에서 산신령이 나타나 금도끼를 보여 주는데, 나무꾼은 뭐라고 대답할까요? 진실을 말하다라는 뜻의 tell the truth를 잘 들어 보세요.",
  "easy": [
   "Long ago, a poor woodcutter lived near a mountain. He had an old mother, a small house, and one iron axe.",
-  "Every day, he went up the mountain and cut wood. Then he sold the wood in the village. The money was small, but he never complained.",
+  "Every day, he went up the mountain and cut wood. Then he sold the wood in the village. He did not make much money, but he was never angry about it.",
   "One hot day, he was cutting a tree next to a deep pond. His hands were wet. The axe slipped, flew through the air, and fell into the water. Splash!",
   "\"Oh, no!\" he cried. \"That is my only axe. I can't work without it.\" He sat down by the pond and put his head in his hands.",
   "Suddenly, the water began to move. An old man with a long white beard came up from the pond. He was the spirit of the mountain.",
-  "\"Why are you so sad?\" asked the old man. \"I dropped my axe in the water,\" said the woodcutter.",
+  "\"Why are you so sad?\" asked the old man.",
+  "\"I dropped my axe in the water,\" said the woodcutter.",
   "The old man went down into the pond. When he came back, he had a gold axe in his hand. It was as bright as the sun. \"Is this yours?\" he asked.",
   "The woodcutter looked at it. With that axe, he could buy a big house. But he shook his head. \"No, sir. That's not mine.\"",
-  "The old man went down again. This time, he came back with a silver axe. \"Then is this yours?\" \"No, sir. That's not mine, either. My axe is old, and it is made of iron.\"",
+  "The old man went down again. This time, he came back with a silver axe. \"Then is this yours?\" he asked.",
+  "\"No, sir,\" said the woodcutter. \"That's not mine, either. My axe is old, and it is made of iron.\"",
   "The old man went down one more time. He came back with the old iron axe. \"Yes!\" said the woodcutter. \"That one is mine. Thank you so much!\"",
   "The old man smiled. \"You told the truth. That is hard to do when you are poor. Take all three axes home.\"",
   "The woodcutter sold the gold axe and the silver axe. He bought rice for his mother and warm clothes for the winter. But he kept the old iron axe, and he still worked every day.",
   "His neighbor heard the story. This man was greedy. The next morning, he took his iron axe to the same pond. He looked around. Nobody was there. He threw the axe into the water.",
   "\"Oh, no! My axe!\" he shouted in a loud voice.",
-  "The old man came up with a gold axe. \"Is this yours?\" \"Yes! Yes, it is!\" said the neighbor. \"Give it to me!\"",
+  "The old man came up with a gold axe. \"Is this yours?\" he asked.",
+  "\"Yes! Yes, it is!\" said the neighbor. \"Give it to me!\"",
   "The old man stopped smiling. \"You are lying,\" he said. He went down into the pond, and he never came back.",
-  "The neighbor waited until night. He lost the gold axe, and he lost his own axe, too.",
+  "The neighbor waited until night. He got no gold axe, and he lost his own axe, too.",
   "He walked home in the dark with nothing in his hands."
  ],
  "normal": [],
@@ -70,5 +73,27 @@
     "lost"
    ]
   }
+ ],
+ "words": [
+  [
+   "axe",
+   "도끼"
+  ],
+  [
+   "iron",
+   "쇠, 철"
+  ],
+  [
+   "pond",
+   "연못"
+  ],
+  [
+   "spirit",
+   "신령"
+  ],
+  [
+   "greedy",
+   "욕심 많은"
+  ]
  ]
 }

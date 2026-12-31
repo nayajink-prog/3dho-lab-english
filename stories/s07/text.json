@@ -6,24 +6,27 @@
  "office": false,
  "preview": "오늘 들을 이야기는 혹부리 영감입니다. 턱에 커다란 혹이 달린 노래 잘하는 영감이 산속 빈집에서 도깨비들을 만납니다. 도깨비들은 노래가 혹에서 나온다고 믿고 혹을 사겠다고 하는데요. 얼마인지 묻는 말 How much is it?을 잘 들어 보세요.",
  "easy": [
-  "Long ago, an old man lived in a quiet village. He had a big lump on his face. It was as big as an apple.",
-  "Children looked at it and laughed. But the old man was not angry. He was cheerful, and he had a beautiful voice. He loved to sing.",
+  "Long ago, an old man lived in a quiet village. He had a big lump on his chin. It was as big as an apple.",
+  "Everyone looked at it, but the old man did not mind. He was cheerful, and he had a beautiful voice. He loved to sing.",
   "One day, he went to the mountain to get wood. It got dark, and it started to rain. He found an empty old house and went inside.",
   "The house was dark, and the wind made strange sounds. The old man was afraid. So he began to sing. He sang one song, and then another song.",
   "Suddenly, the door opened. A group of goblins came in! They had horns on their heads and big clubs in their hands.",
   "The old man stopped singing. His legs were shaking. But the biggest goblin sat down on the floor. \"Don't stop,\" he said. \"That was wonderful. Please sing again.\"",
   "So the old man sang all night. The goblins danced and clapped their hands. Some of them even cried.",
-  "\"Where does that beautiful voice come from?\" asked the big goblin. He looked at the old man's face. \"I know! It comes from that lump!\"",
+  "\"Where does that beautiful voice come from?\" asked the big goblin. He looked at the old man's chin. \"I know! It comes from that lump!\"",
   "\"No, no,\" said the old man. \"It is just a lump.\" But the goblins did not listen.",
-  "\"We want to buy it,\" said the big goblin. \"How much is it?\" \"It's not for sale,\" said the old man.",
-  "The goblins put a big bag of gold on the floor. \"We'll take it!\" they shouted. The big goblin touched the old man's face. Pop! The lump came off. It did not hurt at all.",
-  "In the morning, the goblins were gone. The old man touched his face. It was smooth! He took the gold and went home singing.",
+  "\"We want to buy it,\" said the big goblin. \"How much is it?\"",
+  "\"It's not for sale,\" said the old man. \"Nobody buys a lump!\"",
+  "The goblins put a big bag of gold on the floor. The old man looked at the gold. He thought for a moment. \"Well... all right,\" he said.",
+  "\"We'll take it!\" shouted the goblins. The big goblin touched the old man's chin. Pop! The lump came off. It did not hurt at all.",
+  "In the morning, the goblins were gone. The old man touched his chin. It was smooth! He took the gold and went home singing.",
   "Another old man lived in the same village. He had a lump, too. But he was greedy, and he had a terrible voice.",
-  "\"Tell me everything,\" he said. That night, he went to the empty house. He sat down and sang as loudly as he could.",
+  "He went to the first old man and said, \"Tell me everything.\" That night, he went to the empty house. He sat down and sang as loudly as he could.",
   "The goblins came in. \"Good evening!\" said the greedy man. \"Do you want to buy my lump? It is full of songs.\"",
   "The big goblin did not smile. \"We bought a lump yesterday,\" he said. \"We put it on, and we sang all day. Nothing happened. It was just a lump!\"",
-  "\"This one is different!\" said the greedy man. \"Then sing,\" said the goblin. The man sang. The goblins covered their ears.",
-  "\"You are lying, too,\" said the big goblin. \"We don't need this. You can have it back!\" Pop! He put the first lump on the other side of the man's face.",
+  "\"This one is different!\" said the greedy man.",
+  "\"Then sing,\" said the goblin. The man sang. The goblins covered their ears.",
+  "\"You are lying!\" said the big goblin. \"Your voice is terrible. We don't want your lump. Here, take this one, too!\" Pop! He put the first lump on the other side of the man's chin.",
   "The greedy man went home with no gold and two lumps."
  ],
  "normal": [],
@@ -71,5 +74,27 @@
     "two lumps"
    ]
   }
+ ],
+ "words": [
+  [
+   "lump",
+   "혹"
+  ],
+  [
+   "chin",
+   "턱"
+  ],
+  [
+   "goblin",
+   "도깨비"
+  ],
+  [
+   "club",
+   "방망이"
+  ],
+  [
+   "greedy",
+   "욕심 많은"
+  ]
  ]
 }

@@ -4,7 +4,7 @@
  "en": "The Missed Flight",
  "group": "출장 이야기",
  "office": true,
- "preview": "오늘 들을 이야기는 놓친 환승편입니다. 첫 해외 출장을 떠난 대니얼는 비행기가 늦어져 갈아탈 비행기를 놓칩니다. 내일 아침에는 중요한 회의가 있습니다. 낯선 공항에서 대니얼는 어떻게 했을까요? 비행기를 놓치다라는 뜻의 miss my flight를 잘 들어 보세요.",
+ "preview": "오늘 들을 이야기는 놓친 환승편입니다. 첫 해외 출장을 떠난 대니얼은 비행기가 늦어져 갈아탈 비행기를 놓칩니다. 내일 아침에는 중요한 회의가 있습니다. 낯선 공항에서 대니얼은 어떻게 했을까요? 비행기를 놓치다라는 뜻의 miss my flight를 잘 들어 보세요.",
  "easy": [
   "Daniel looked at his watch again. It was his first business trip, and his plane was late.",
   "He was flying to Sydney. But first, he had to change planes in Singapore. He had only one hour between the two flights.",
@@ -13,18 +13,22 @@
   "When he got there, the door was closed. He looked out the window. His plane was moving away.",
   "Daniel sat down on the floor. He had a meeting in Sydney at nine the next morning. His phone battery was at eight percent. \"What am I going to do?\" he thought.",
   "He took a deep breath. \"One thing at a time,\" he said to himself. He stood up and looked for the airline desk.",
-  "A woman in a blue jacket was standing there. \"Hello. How can I help you?\" \"I missed my flight,\" said Daniel. \"My first plane was late.\"",
-  "\"I'm sorry about that,\" she said. \"May I see your passport?\" She looked at her computer for a long time. Daniel waited. His hands were wet.",
+  "A woman in a blue jacket was standing there. \"Hello. How can I help you?\" she asked.",
+  "\"I missed my flight,\" said Daniel. \"My first plane was late.\"",
+  "\"I'm sorry about that,\" she said. \"May I see your passport?\" She looked at her computer for a long time. Daniel waited. His heart was beating fast.",
   "\"There is another flight at eleven tonight,\" she said. \"It gets to Sydney at nine thirty in the morning. Is that okay?\"",
-  "Nine thirty! His meeting was at nine. \"Is there an earlier one?\" he asked. \"I'm afraid not,\" she said. \"That is the first one.\"",
-  "\"Okay, I'll take it,\" said Daniel. \"What about my bag?\" \"Don't worry. Your bag will be on the same plane. And here is a ticket for dinner. It's free.\"",
+  "Nine thirty! His meeting was at nine. \"Is there an earlier one?\" he asked.",
+  "\"I'm afraid not,\" she said. \"That is the first one.\"",
+  "\"Okay, I'll take it,\" said Daniel. \"What about my bag?\"",
+  "\"Don't worry,\" she said. \"Your bag will be on the same plane. And here is a ticket for dinner. It's free.\"",
   "\"Thank you so much,\" said Daniel. \"One more question. Where can I charge my phone?\" She smiled and pointed to a table near the coffee shop.",
-  "Now came the hard part. He had to call Ms. Taylor in Sydney. He never talked to a customer in English on the phone before. He wrote three sentences on a piece of paper. Then he called.",
+  "Now came the hard part. He had to call Ms. Taylor in Sydney. This was his first phone call in English. He wrote three sentences on a piece of paper. Then he called.",
   "\"Hello, Ms. Taylor. This is Daniel. I'm sorry, but I missed my flight. I'll be late tomorrow. Can we meet in the afternoon?\"",
-  "He waited. His heart beat fast. \"Oh, that happens to everyone!\" said Ms. Taylor. \"How about two o'clock? And please get some sleep on the plane.\"",
+  "He waited. It was quiet for a second.",
+  "\"Oh, that happens to everyone!\" said Ms. Taylor. \"How about two o'clock? And please get some sleep on the plane.\"",
   "\"Two o'clock is great,\" said Daniel. \"Thank you. See you tomorrow.\"",
-  "He put down the phone and laughed. It took only one minute. He bought nothing, but he felt rich.",
-  "Then he ate a big bowl of noodles with his free ticket. It was the best dinner of his life.",
+  "He put down the phone and laughed. It took only one minute. He felt great.",
+  "Then he used his free ticket and got a big bowl of noodles. It was the best dinner of his life.",
   "The next day, at two o'clock, he walked into the office in Sydney. Ms. Taylor shook his hand. \"So, how was your trip?\"",
   "\"It was long,\" said Daniel. \"But I learned a lot of English.\""
  ],
@@ -73,5 +77,27 @@
     "two o'clock"
    ]
   }
+ ],
+ "words": [
+  [
+   "business trip",
+   "출장"
+  ],
+  [
+   "land",
+   "착륙하다"
+  ],
+  [
+   "airline",
+   "항공사"
+  ],
+  [
+   "charge",
+   "충전하다"
+  ],
+  [
+   "earlier",
+   "더 이른"
+  ]
  ]
 }
