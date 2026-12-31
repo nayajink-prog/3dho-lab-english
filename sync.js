@@ -19,7 +19,7 @@ const ENGSYNC = (() => {
     const d = parse('dad-eng') || {}, w = parse('eng-write') || {}, m = parse('eng-mid') || {}, b = parse('eng-v1') || {};
     const words = len(d.words) + len(m.words), days = new Set([...Object.keys(d.daily || {}), ...Object.keys(w.log || {}), ...Object.keys(m.daily || {})]).size;
     const biz = Object.values(b).reduce((a, x) => a + len(x), 0);
-    const n = words + days + len(d.tests) + len(d.roles) + len(d.books) + (d.diag ? 1 : 0) + len(w.days) + biz;
+    const n = words + days + len(d.tests) + len(d.roles) + len(d.books) + len(d.talks) + len(d.ttests) + (d.diag ? 1 : 0) + len(w.days) + biz;
     return { data, n, sum: `단어 ${words}개 · 공부한 날 ${days}일` + (len(w.days) ? ` · 문장 쓰기 ${len(w.days)}일` : ''), h: hash(MAIN.map(k => data[k] || '').join('\n')) };
   }
   /* 학생 기록 줄: 최근 14일 (같은 날·같은 것은 시트에서 한 줄로 합침) */
