@@ -1,0 +1,74 @@
+{
+ "id": "s08",
+ "ko": "개미와 베짱이",
+ "en": "The Ant and the Grasshopper",
+ "group": "세계 명작",
+ "office": false,
+ "preview": "오늘 들을 이야기는 개미와 베짱이입니다. 여름 내내 개미는 먹을 것을 모으고, 베짱이는 기타를 치며 노래합니다. 눈이 내리는 겨울밤, 누군가 개미의 집 문을 두드립니다. 이 이야기는 결말이 조금 다릅니다. 준비하다라는 뜻의 get ready for를 잘 들어 보세요.",
+ "easy": [
+  "It was a hot summer day. A grasshopper sat on a leaf with his little guitar. He was singing a happy song.",
+  "A line of ants walked by. Each ant carried something heavy. One small ant carried a piece of corn. It was bigger than her head.",
+  "\"Hello, Ant!\" said the grasshopper. \"It's a beautiful day. Come and sing with me!\"",
+  "\"I can't,\" said the ant. \"I'm getting ready for winter. We need a lot of food.\" \"Winter?\" The grasshopper laughed. \"Winter is far away. There is food everywhere!\"",
+  "\"It is here now,\" said the ant. \"But it won't be here in the snow. You should get ready, too.\" \"Maybe tomorrow,\" said the grasshopper. And he played another song.",
+  "The ant worked every day. Sometimes she was very tired. But she could hear the grasshopper's music in the field. It was a good song for walking. She did not tell him that.",
+  "Summer ended. The leaves turned red and yellow. \"Are you ready for winter?\" asked the ant. \"Maybe tomorrow,\" said the grasshopper.",
+  "Then one morning, everything was white. The snow covered the grass and the flowers. The grasshopper looked for food, but he could not find any.",
+  "He was cold and hungry. His fingers were too cold to play the guitar. \"The ant was right,\" he thought.",
+  "That night, he saw a small light. It was the ant's house. He stood at the door for a long time. He was ashamed. At last, he knocked.",
+  "The ant opened the door. Behind her, there was a warm fire and a big pot of soup.",
+  "\"I'm sorry,\" said the grasshopper. \"You told me to get ready, and I didn't listen. Can I have a little food?\"",
+  "The ant looked at him. She was a little angry. She worked all summer, and he only sang. But he was shaking in the snow.",
+  "\"Come in,\" she said. \"The soup is hot.\" The grasshopper ate two bowls. Slowly, he stopped shaking.",
+  "\"What can I do for you?\" he asked. \"I have no money.\" \"You have a guitar,\" said the ant. \"We have food, but the winter nights are long and quiet.\"",
+  "So the grasshopper played for the ants. The little ants danced around the fire. It was their best winter.",
+  "When spring came, the ant said, \"You can sing this summer. But you have to work, too. Can you promise?\" \"I promise,\" said the grasshopper.",
+  "That summer, the ants walked in a line again. At the end of the line, there was one tall, green worker. He carried a big piece of corn, and he sang all the way home."
+ ],
+ "normal": [],
+ "keys": [
+  "I'm getting ready for winter.",
+  "You should get ready, too.",
+  "Come in. The soup is hot."
+ ],
+ "expr": [
+  [
+   "get ready for",
+   "~을 준비하다"
+  ],
+  [
+   "You should ~",
+   "~하는 게 좋아요"
+  ],
+  [
+   "Maybe tomorrow.",
+   "내일쯤 할게요."
+  ],
+  [
+   "too cold to",
+   "너무 추워서 ~할 수 없는"
+  ],
+  [
+   "What can I do for you?",
+   "무엇을 해 드릴까요?"
+  ]
+ ],
+ "scenes": [
+  {
+   "ko": "여름에 개미와 베짱이가 무엇을 했는지 영어 1~2문장으로 말해 보세요.",
+   "model": "The ant got ready for winter. The grasshopper sang all summer.",
+   "keys": [
+    "ready for winter",
+    "sang"
+   ]
+  },
+  {
+   "ko": "겨울밤에 베짱이가 찾아온 장면을 말해 보세요.",
+   "model": "The grasshopper was cold and hungry. The ant said, \"Come in,\" and gave him soup.",
+   "keys": [
+    "hungry",
+    "Come in"
+   ]
+  }
+ ]
+}

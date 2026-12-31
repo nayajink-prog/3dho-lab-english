@@ -1,0 +1,76 @@
+{
+ "id": "s05",
+ "ko": "토끼와 거북이",
+ "en": "The Tortoise and the Hare",
+ "group": "세계 명작",
+ "office": false,
+ "preview": "오늘 들을 이야기는 토끼와 거북이입니다. 숲에서 가장 빠른 토끼가 느린 거북이를 놀리다가 달리기 시합을 하게 됩니다. 이길 게 뻔한 토끼는 경주 중에 낮잠을 자는데, 결과는 어떻게 될까요? 놀리다라는 뜻의 make fun of를 잘 들어 보세요.",
+ "easy": [
+  "A hare lived in a green forest. He was the fastest animal there, and he told everyone about it.",
+  "\"Look at me!\" he said every morning. \"I can run to the river before you finish your breakfast.\"",
+  "A tortoise lived in the same forest. He was old and slow. He walked to the river every day, one step at a time.",
+  "One day, the hare saw him on the road. \"Good morning, Tortoise,\" he said. \"Are you going to the river? Will you get there this year?\" The hare laughed and laughed.",
+  "The other animals did not laugh. The hare always made fun of them, too.",
+  "The tortoise stopped and looked up. \"You are fast,\" he said. \"But I can beat you in a race.\"",
+  "\"You? Beat me?\" The hare almost fell over. \"All right! Let's race tomorrow. We will run from this tree to the bridge.\"",
+  "The next morning, all the animals came to watch. The fox stood by the big tree. \"Ready? Go!\"",
+  "The hare ran like the wind. In one minute, nobody could see him. The tortoise took one step, and then another step.",
+  "Soon, the hare was near the bridge. He looked back. The road was empty. \"He is still at the tree,\" he thought. \"This is too easy. I have a lot of time.\"",
+  "It was a warm day. The grass was soft, and there was a cool shadow under a tree. \"I will take a short nap,\" said the hare. He lay down and closed his eyes.",
+  "The tortoise kept walking. The sun was hot, and his legs were tired. He wanted to rest, but he did not stop. One step, and then another step.",
+  "After a long time, he saw something under a tree. It was the hare! He was sleeping with his mouth open. The tortoise said nothing. He walked past him very quietly.",
+  "The sun began to go down. The hare opened his eyes and stretched. \"What a nice nap! Now I will finish the race.\"",
+  "Then he heard a noise. The animals were shouting and clapping. He looked at the bridge. The tortoise was only a few steps away from it!",
+  "The hare jumped up and ran as fast as he could. He ran faster than ever before. But it was too late. The tortoise put one foot on the bridge.",
+  "\"The winner is the tortoise!\" shouted the fox.",
+  "The hare could not believe it. \"How did you win?\" he asked. \"You are so slow.\"",
+  "\"Yes, I am slow,\" said the tortoise. \"But I didn't stop.\"",
+  "After that day, the hare still ran fast. But he never made fun of the tortoise again."
+ ],
+ "normal": [],
+ "keys": [
+  "I can beat you in a race.",
+  "He wanted to rest, but he did not stop.",
+  "It was too late."
+ ],
+ "expr": [
+  [
+   "make fun of",
+   "~을 놀리다"
+  ],
+  [
+   "take a nap",
+   "낮잠 자다"
+  ],
+  [
+   "keep walking",
+   "계속 걷다"
+  ],
+  [
+   "as fast as he could",
+   "할 수 있는 한 빨리"
+  ],
+  [
+   "It was too late.",
+   "너무 늦었다."
+  ]
+ ],
+ "scenes": [
+  {
+   "ko": "토끼가 경주 중에 낮잠을 자는 장면을 영어 1~2문장으로 말해 보세요.",
+   "model": "The hare thought the race was too easy. He took a nap under a tree.",
+   "keys": [
+    "too easy",
+    "took a nap"
+   ]
+  },
+  {
+   "ko": "거북이가 어떻게 이겼는지 말해 보세요.",
+   "model": "The tortoise was slow, but he kept walking. He won the race.",
+   "keys": [
+    "kept walking",
+    "won"
+   ]
+  }
+ ]
+}

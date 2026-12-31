@@ -1,0 +1,77 @@
+{
+ "id": "s12",
+ "ko": "놓친 환승편",
+ "en": "The Missed Flight",
+ "group": "출장 이야기",
+ "office": true,
+ "preview": "오늘 들을 이야기는 놓친 환승편입니다. 첫 해외 출장을 떠난 대니얼는 비행기가 늦어져 갈아탈 비행기를 놓칩니다. 내일 아침에는 중요한 회의가 있습니다. 낯선 공항에서 대니얼는 어떻게 했을까요? 비행기를 놓치다라는 뜻의 miss my flight를 잘 들어 보세요.",
+ "easy": [
+  "Daniel looked at his watch again. It was his first business trip, and his plane was late.",
+  "He was flying to Sydney. But first, he had to change planes in Singapore. He had only one hour between the two flights.",
+  "The plane landed at ten minutes to six. His next flight was at six. Daniel took his bag and ran.",
+  "\"Excuse me! Excuse me!\" he said. He ran past the shops and the restaurants. Gate 20, gate 25, gate 30. His gate was number 42.",
+  "When he got there, the door was closed. He looked out the window. His plane was moving away.",
+  "Daniel sat down on the floor. He had a meeting in Sydney at nine the next morning. His phone battery was at eight percent. \"What am I going to do?\" he thought.",
+  "He took a deep breath. \"One thing at a time,\" he said to himself. He stood up and looked for the airline desk.",
+  "A woman in a blue jacket was standing there. \"Hello. How can I help you?\" \"I missed my flight,\" said Daniel. \"My first plane was late.\"",
+  "\"I'm sorry about that,\" she said. \"May I see your passport?\" She looked at her computer for a long time. Daniel waited. His hands were wet.",
+  "\"There is another flight at eleven tonight,\" she said. \"It gets to Sydney at nine thirty in the morning. Is that okay?\"",
+  "Nine thirty! His meeting was at nine. \"Is there an earlier one?\" he asked. \"I'm afraid not,\" she said. \"That is the first one.\"",
+  "\"Okay, I'll take it,\" said Daniel. \"What about my bag?\" \"Don't worry. Your bag will be on the same plane. And here is a ticket for dinner. It's free.\"",
+  "\"Thank you so much,\" said Daniel. \"One more question. Where can I charge my phone?\" She smiled and pointed to a table near the coffee shop.",
+  "Now came the hard part. He had to call Ms. Taylor in Sydney. He never talked to a customer in English on the phone before. He wrote three sentences on a piece of paper. Then he called.",
+  "\"Hello, Ms. Taylor. This is Daniel. I'm sorry, but I missed my flight. I'll be late tomorrow. Can we meet in the afternoon?\"",
+  "He waited. His heart beat fast. \"Oh, that happens to everyone!\" said Ms. Taylor. \"How about two o'clock? And please get some sleep on the plane.\"",
+  "\"Two o'clock is great,\" said Daniel. \"Thank you. See you tomorrow.\"",
+  "He put down the phone and laughed. It took only one minute. He bought nothing, but he felt rich.",
+  "Then he ate a big bowl of noodles with his free ticket. It was the best dinner of his life.",
+  "The next day, at two o'clock, he walked into the office in Sydney. Ms. Taylor shook his hand. \"So, how was your trip?\"",
+  "\"It was long,\" said Daniel. \"But I learned a lot of English.\""
+ ],
+ "normal": [],
+ "keys": [
+  "I missed my flight.",
+  "Is there an earlier one?",
+  "I'll be late tomorrow."
+ ],
+ "expr": [
+  [
+   "miss my flight",
+   "비행기를 놓치다"
+  ],
+  [
+   "change planes",
+   "비행기를 갈아타다"
+  ],
+  [
+   "Is there an earlier one?",
+   "더 이른 것이 있나요?"
+  ],
+  [
+   "I'll be late.",
+   "늦을 것 같아요."
+  ],
+  [
+   "How about two o'clock?",
+   "두 시는 어때요?"
+  ]
+ ],
+ "scenes": [
+  {
+   "ko": "대니얼이 항공사 직원에게 말하는 장면을 영어 1~2문장으로 말해 보세요.",
+   "model": "Daniel said, \"I missed my flight.\" The woman found another flight at eleven.",
+   "keys": [
+    "missed my flight",
+    "another flight"
+   ]
+  },
+  {
+   "ko": "대니얼이 거래처에 전화하는 장면을 말해 보세요.",
+   "model": "He called Ms. Taylor and said, \"I'll be late tomorrow.\" They changed the meeting to two o'clock.",
+   "keys": [
+    "I'll be late",
+    "two o'clock"
+   ]
+  }
+ ]
+}

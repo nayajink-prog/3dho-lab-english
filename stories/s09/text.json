@@ -1,0 +1,77 @@
+{
+ "id": "s09",
+ "ko": "협상 테이블",
+ "en": "The Meeting Table",
+ "group": "회사 이야기",
+ "office": true,
+ "preview": "오늘 들을 이야기는 협상 테이블입니다. 별주부전의 토끼처럼, 위기에서 시간을 버는 사람의 이야기입니다. 거래처가 오늘 안에 가격을 크게 깎아 달라고 합니다. 줄리는 그 자리에서 뭐라고 했을까요? 확인해 보겠습니다라는 뜻의 Let me check를 잘 들어 보세요.",
+ "easy": [
+  "Julie works for a small company. Her company makes chairs. They are strong and comfortable, but the company is not famous.",
+  "One morning, she got an email from a big hotel. \"We want to buy five hundred chairs,\" it said. \"Please come to our office on Tuesday.\"",
+  "Julie was excited. It was the biggest order of the year. She got ready for three days.",
+  "On Tuesday, she sat down at a long table. On the other side, there were four people in dark suits. The man in the middle was Mr. Stone.",
+  "\"Your chairs are good,\" said Mr. Stone. \"But your price is too high. We want thirty percent off.\"",
+  "Thirty percent! Julie's heart beat fast. With that price, her company could not make any money.",
+  "\"And we need your answer today,\" he said. \"Another company is waiting outside.\"",
+  "The room was very quiet. Four people looked at her. Julie wanted to say yes. She wanted to say no. Both answers were bad.",
+  "Then she remembered an old story. A rabbit was in the Dragon King's palace. He was in big trouble. But he did not cry, and he did not fight. He stayed calm, and he asked for time.",
+  "Julie drank some water. She smiled. \"Thank you for telling me,\" she said. \"It's a big order, so I want to give you a good answer. Let me check with my team. Can we talk tomorrow at ten?\"",
+  "Mr. Stone looked at his watch. He was not happy. \"Tomorrow at ten,\" he said. \"Not later.\"",
+  "Julie walked out of the building. There was nobody outside. No other company was waiting.",
+  "She went back to the office and talked to her team. \"We can't give them thirty percent off,\" she said. \"But why do they need a low price? What do they really want?\"",
+  "They looked at the hotel's website. The hotel was opening in May. \"They don't have much time,\" said her boss. \"Maybe they need the chairs fast.\"",
+  "They worked until late at night. They found a better plan.",
+  "At ten the next morning, Julie sat at the long table again. \"We can't do thirty percent,\" she said. \"But I have another idea. We can give you ten percent off, and we can bring all the chairs by April. If a chair breaks, we will fix it for free for three years.\"",
+  "Mr. Stone read the paper slowly. He talked to the woman next to him. Then he looked up.",
+  "\"By April?\" he asked. \"Yes,\" said Julie. \"All five hundred.\"",
+  "For the first time, Mr. Stone smiled. \"The other company needs six months,\" he said. \"We have a deal.\"",
+  "That evening, her boss asked, \"Were you afraid yesterday?\"",
+  "\"Very,\" said Julie. \"So I asked for one more day.\""
+ ],
+ "normal": [],
+ "keys": [
+  "Let me check with my team.",
+  "Can we talk tomorrow at ten?",
+  "We have a deal."
+ ],
+ "expr": [
+  [
+   "Let me check.",
+   "확인해 보겠습니다."
+  ],
+  [
+   "Can we talk tomorrow?",
+   "내일 이야기할 수 있을까요?"
+  ],
+  [
+   "ten percent off",
+   "10퍼센트 할인"
+  ],
+  [
+   "for free",
+   "무료로"
+  ],
+  [
+   "We have a deal.",
+   "그렇게 합시다."
+  ]
+ ],
+ "scenes": [
+  {
+   "ko": "줄리가 시간을 버는 장면을 영어 1~2문장으로 말해 보세요.",
+   "model": "Mr. Stone wanted an answer that day. Julie said, \"Let me check with my team.\"",
+   "keys": [
+    "Let me check",
+    "my team"
+   ]
+  },
+  {
+   "ko": "다음 날 줄리가 무엇을 제안했는지 말해 보세요.",
+   "model": "Julie gave them ten percent off. She said they could bring the chairs by April.",
+   "keys": [
+    "ten percent",
+    "by April"
+   ]
+  }
+ ]
+}

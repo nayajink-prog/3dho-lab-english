@@ -1,0 +1,76 @@
+{
+ "id": "s11",
+ "ko": "은혜 갚은 까치",
+ "en": "The Thankful Magpies",
+ "group": "옛이야기",
+ "office": false,
+ "preview": "오늘 들을 이야기는 은혜 갚은 까치입니다. 과거를 보러 가던 선비가 구렁이에게 잡아먹힐 뻔한 새끼 까치를 구해 줍니다. 그날 밤, 이번에는 선비가 위험에 빠집니다. 종이 세 번 울려야 살 수 있는데요. 목숨을 구하다라는 뜻의 save a life를 잘 들어 보세요.",
+ "easy": [
+  "Long ago, a young man was walking to the capital city. He wanted to take a big test there. It was a long way, and he walked for many days.",
+  "One afternoon, he was walking in a deep forest. He heard a loud noise. Two magpies were flying around a tree. They were crying.",
+  "He looked up. There was a nest in the tree, and there were baby birds in it. A huge snake was going up to the nest!",
+  "\"Oh, no!\" said the young man. He had a bow on his back. He took it and shot an arrow. The snake fell to the ground and died.",
+  "The two magpies flew around his head three times. \"Take care of your babies,\" he said. He smiled and walked on.",
+  "Soon it got dark. The young man was lost. Then he saw a light far away. It was a small house. He knocked on the door.",
+  "A woman in white clothes opened it. \"I'm lost,\" he said. \"Can I stay here tonight?\" \"Come in,\" said the woman. Her voice was cold.",
+  "He was very tired, and he fell asleep right away.",
+  "In the middle of the night, he woke up. He could not move his arms. He could not move his legs. A big snake was around his body!",
+  "\"You killed my husband today,\" said the snake. It was the woman's voice. \"Now I will kill you.\"",
+  "The young man was afraid, but he spoke slowly. \"I'm sorry about your husband. But he was going to eat the baby birds. I had to save their lives.\"",
+  "The snake was quiet for a moment. \"There is an old temple on the mountain,\" she said. \"It has a big bell. Nobody lives there now. If the bell rings three times before morning, I will let you go.\"",
+  "The young man closed his eyes. Nobody was there. Who could ring the bell? He thought about his mother and father. The sky began to turn gray.",
+  "Then he heard it. Dong!",
+  "The snake lifted her head. The young man opened his eyes. Dong!",
+  "It was a small sound, but it was clear. They both waited. The night was very quiet. Dong!",
+  "\"Three times,\" said the snake. \"Someone wants you to live.\" Slowly, she let him go. She went out into the dark forest, and he never saw her again.",
+  "When the sun came up, the young man ran to the temple. Two magpies were sitting under the big bell. They were very tired, and their heads were hurt. They hit the bell with their heads to save him.",
+  "\"It was you!\" said the young man. \"You saved my life.\" He washed their heads with clean water. He gave them his rice, and he stayed with them all day.",
+  "The next morning, the magpies stood up. They flew around his head three times. Then they flew home to their babies."
+ ],
+ "normal": [],
+ "keys": [
+  "Can I stay here tonight?",
+  "I had to save their lives.",
+  "You saved my life."
+ ],
+ "expr": [
+  [
+   "save a life",
+   "목숨을 구하다"
+  ],
+  [
+   "be lost",
+   "길을 잃다"
+  ],
+  [
+   "fall asleep",
+   "잠들다"
+  ],
+  [
+   "let me go",
+   "나를 놓아주다"
+  ],
+  [
+   "ring the bell",
+   "종을 울리다"
+  ]
+ ],
+ "scenes": [
+  {
+   "ko": "젊은이가 새끼 까치를 구하는 장면을 영어 1~2문장으로 말해 보세요.",
+   "model": "A snake was going up to the nest. The young man saved the baby birds.",
+   "keys": [
+    "snake",
+    "saved"
+   ]
+  },
+  {
+   "ko": "까치가 은혜를 갚는 장면을 말해 보세요.",
+   "model": "The magpies rang the bell three times. They saved his life.",
+   "keys": [
+    "three times",
+    "saved his life"
+   ]
+  }
+ ]
+}

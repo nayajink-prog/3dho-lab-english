@@ -1,0 +1,77 @@
+{
+ "id": "s06",
+ "ko": "두 팀장",
+ "en": "Two Team Leaders",
+ "group": "회사 이야기",
+ "office": true,
+ "preview": "오늘 들을 이야기는 두 팀장입니다. 흥부와 놀부를 회사로 옮긴 이야기입니다. 한 팀장은 남의 공을 가로채고, 다른 팀장은 실수한 신입 사원을 도와줍니다. 1년 뒤, 그 신입 사원에게서 전화 한 통이 옵니다. 실수하다라는 뜻의 make a mistake를 잘 들어 보세요.",
+ "easy": [
+  "Two men worked at the same company. Their names were Brian and Henry. They were both team leaders.",
+  "Brian's team was big. Brian was smart, but he had a bad habit. When his team did good work, he said, \"I did it.\" When something went wrong, he said, \"They did it.\"",
+  "Henry's team was small. They had old computers and a small room next to the kitchen. But his team liked him. Every morning, he asked, \"Can I help you with anything?\"",
+  "In spring, a new worker came to the company. Her name was Amy. It was her first job, and she worked for Brian.",
+  "One Friday, Amy made a mistake. She sent the wrong price to a customer. The customer was angry.",
+  "Brian was angry, too. \"This is your problem,\" he said in front of everyone. \"Don't ask me for help.\" Then he went home.",
+  "Amy sat at her desk. It was eight o'clock, and the office was dark. She wanted to cry.",
+  "Henry was still there. He saw the light on her desk. \"Are you okay?\" he asked. Amy told him everything.",
+  "\"Everyone makes mistakes,\" said Henry. \"I made a bigger one in my first year. Let's fix it together.\"",
+  "They wrote a new letter to the customer. They checked every number twice. Then Henry called the customer and said, \"We are very sorry. Here is the right price.\"",
+  "The customer was quiet for a moment. \"Thank you for calling,\" he said. \"All right. Let's try again.\"",
+  "Amy smiled for the first time that day. \"Thank you, Henry. I will never forget this.\"",
+  "\"Good job today,\" said Henry. \"Now go home and get some rest.\"",
+  "In summer, Amy left the company. She found a new job at a very big hotel group. Brian did not even say goodbye.",
+  "One year later, the company was in trouble. They needed a big customer. Brian visited many offices, but everyone said no.",
+  "Then Henry's phone rang. \"Hello, Henry. This is Amy. Do you remember me?\" \"Of course!\" said Henry. \"How are you?\"",
+  "\"I'm great. I choose new partners for my company now,\" she said. \"We need a team that we can trust. I thought of you first.\"",
+  "The next week, Amy came to the office. Brian ran to the door with a big smile. \"Amy! I taught you everything!\" he said.",
+  "Amy was polite. \"Hello, Brian,\" she said. Then she walked to the small room next to the kitchen.",
+  "Henry's team got the biggest order of the year. At the party, the boss said, \"Henry, how did you do it?\"",
+  "Henry pointed to his team. \"We did it,\" he said."
+ ],
+ "normal": [],
+ "keys": [
+  "Can I help you with anything?",
+  "Everyone makes mistakes.",
+  "Let's fix it together."
+ ],
+ "expr": [
+  [
+   "Can I help you with anything?",
+   "도와드릴 일 있어요?"
+  ],
+  [
+   "make a mistake",
+   "실수하다"
+  ],
+  [
+   "Good job today.",
+   "오늘 수고했어요."
+  ],
+  [
+   "go wrong",
+   "잘못되다"
+  ],
+  [
+   "get some rest",
+   "좀 쉬다"
+  ]
+ ],
+ "scenes": [
+  {
+   "ko": "헨리가 에이미를 도와주는 장면을 영어 1~2문장으로 말해 보세요.",
+   "model": "Amy made a mistake, and Henry helped her. They fixed it together.",
+   "keys": [
+    "made a mistake",
+    "fixed it"
+   ]
+  },
+  {
+   "ko": "1년 뒤에 무슨 일이 있었는지 말해 보세요.",
+   "model": "Amy called Henry one year later. She gave his team a big order.",
+   "keys": [
+    "called",
+    "big order"
+   ]
+  }
+ ]
+}
