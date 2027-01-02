@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
-/* 3Dho LAB English v2.9 · 남색 한 가지 강조색 · 얇은 선 아이콘 · 이모지 없음 · 글자 최소 11px */
+/* 3Dho LAB English v2.10 · 남색 한 가지 강조색 · 얇은 선 아이콘 · 이모지 없음 · 글자 최소 11px */
 :root{
   --bg:#f5f7fa; --surface:#ffffff; --sunk:#eef1f5; --ink:#111418; --muted:#4f5763; --line:#dfe3e8;
   --accent:#1e3a6e; --accent-ink:#ffffff; --accent-soft:#e9eef7; --bad:#3a3f47; --bad-soft:#eceef1;
@@ -103,6 +103,9 @@ button:disabled{opacity:.45;cursor:default}
 .bub.me{justify-self:end;background:var(--accent-soft);border-bottom-right-radius:4px}
 .bub .en{font-size:16px}.bub .ko{font-size:12px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600;font-family:var(--f-en)}
+.sb>div:empty{display:none}
+.pws{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.pw{font-family:var(--f-en);font-size:17px;padding:6px 10px;flex-direction:column;gap:0;line-height:1.3}.pw small{font-size:12px;font-weight:600}.pw.ok{color:var(--accent)}.pw.mid{border-style:dashed;border-color:var(--ink)}.pw.bad{color:var(--bad);background:var(--bad-soft);border-color:var(--bad)}.pw[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px}
+.coach{display:grid;gap:8px;border:1px solid var(--line);border-radius:12px;padding:12px}.coach .row{justify-content:center;flex-wrap:wrap}
 .diff{font-family:var(--f-en);font-size:17px;line-height:1.8}
 .diff .ok{color:var(--accent);font-weight:600}.diff .miss{color:var(--bad);font-weight:600;background:var(--bad-soft);border-radius:4px;padding:0 3px;text-decoration:underline dashed;text-underline-offset:5px}
 input.w{font-family:var(--f-en);width:100%;padding:11px 12px;min-height:52px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
@@ -153,7 +156,7 @@ audio{width:100%;height:36px}
 <script src="sync.js"></script>
 <script>
 {
-const VER = 'v2.9';
+const VER = 'v2.10';
 /* ===== 데이터 ===== */
 /* 1단계 기초 단어 800 [주제, 단어, 뜻] */
 const WORDS = [["숫자·시간·날짜","one","1"],["숫자·시간·날짜","two","2"],["숫자·시간·날짜","three","3"],["숫자·시간·날짜","four","4"],["숫자·시간·날짜","five","5"],["숫자·시간·날짜","six","6"],["숫자·시간·날짜","seven","7"],["숫자·시간·날짜","eight","8"],["숫자·시간·날짜","nine","9"],["숫자·시간·날짜","ten","10"],["숫자·시간·날짜","eleven","11"],["숫자·시간·날짜","twelve","12"],["숫자·시간·날짜","thirteen","13"],["숫자·시간·날짜","fifteen","15"],["숫자·시간·날짜","twenty","20"],["숫자·시간·날짜","thirty","30"],["숫자·시간·날짜","fifty","50"],["숫자·시간·날짜","hundred","100"],["숫자·시간·날짜","thousand","1,000"],["숫자·시간·날짜","first","첫째"],["숫자·시간·날짜","second","둘째·초"],["숫자·시간·날짜","third","셋째"],["숫자·시간·날짜","half","절반"],["숫자·시간·날짜","quarter","15분·4분의 1"],["숫자·시간·날짜","time","시간·때"],["숫자·시간·날짜","hour","시간(60분)"],["숫자·시간·날짜","minute","분"],["숫자·시간·날짜","o'clock","~시 정각"],["숫자·시간·날짜","morning","아침"],["숫자·시간·날짜","afternoon","오후"],["숫자·시간·날짜","evening","저녁"],["숫자·시간·날짜","night","밤"],["숫자·시간·날짜","today","오늘"],["숫자·시간·날짜","tomorrow","내일"],["숫자·시간·날짜","yesterday","어제"],["숫자·시간·날짜","week","주"],["숫자·시간·날짜","month","달"],["숫자·시간·날짜","year","해·년"],["숫자·시간·날짜","weekend","주말"],["숫자·시간·날짜","Monday","월요일"],["숫자·시간·날짜","Friday","금요일"],["숫자·시간·날짜","Sunday","일요일"],["숫자·시간·날짜","January","1월"],["숫자·시간·날짜","July","7월"],["숫자·시간·날짜","December","12월"],["숫자·시간·날짜","early","이른·일찍"],["숫자·시간·날짜","late","늦은·늦게"],["숫자·시간·날짜","date","날짜"],["숫자·시간·날짜","calendar","달력"],["사람·가족·관계","man","남자"],["사람·가족·관계","woman","여자"],["사람·가족·관계","child","아이"],["사람·가족·관계","children","아이들"],["사람·가족·관계","boy","소년"],["사람·가족·관계","girl","소녀"],["사람·가족·관계","baby","아기"],["사람·가족·관계","family","가족"],["사람·가족·관계","father","아버지"],["사람·가족·관계","mother","어머니"],["사람·가족·관계","dad","아빠"],["사람·가족·관계","mom","엄마"],["사람·가족·관계","parents","부모"],["사람·가족·관계","son","아들"],["사람·가족·관계","daughter","딸"],["사람·가족·관계","brother","형제"],["사람·가족·관계","sister","자매"],["사람·가족·관계","husband","남편"],["사람·가족·관계","wife","아내"],["사람·가족·관계","grandfather","할아버지"],["사람·가족·관계","grandmother","할머니"],["사람·가족·관계","uncle","삼촌"],["사람·가족·관계","aunt","이모·고모"],["사람·가족·관계","friend","친구"],["사람·가족·관계","people","사람들"],["사람·가족·관계","person","사람"],["사람·가족·관계","guest","손님"],["사람·가족·관계","customer","고객"],["사람·가족·관계","staff","직원"],["사람·가족·관계","manager","관리자"],["사람·가족·관계","driver","운전사"],["사람·가족·관계","doctor","의사"],["사람·가족·관계","nurse","간호사"],["사람·가족·관계","teacher","선생님"],["사람·가족·관계","student","학생"],["사람·가족·관계","police","경찰"],["사람·가족·관계","waiter","종업원"],["사람·가족·관계","tourist","관광객"],["사람·가족·관계","name","이름"],["사람·가족·관계","age","나이"],["사람·가족·관계","birthday","생일"],["사람·가족·관계","together","함께"],["사람·가족·관계","alone","혼자"],["사람·가족·관계","everyone","모두"],["사람·가족·관계","someone","누군가"],["사람·가족·관계","nobody","아무도 ~않다"],["몸·건강·약국","head","머리"],["몸·건강·약국","face","얼굴"],["몸·건강·약국","eye","눈"],["몸·건강·약국","ear","귀"],["몸·건강·약국","nose","코"],["몸·건강·약국","mouth","입"],["몸·건강·약국","tooth","이"],["몸·건강·약국","hair","머리카락"],["몸·건강·약국","arm","팔"],["몸·건강·약국","hand","손"],["몸·건강·약국","back","등"],["몸·건강·약국","stomach","배"],["몸·건강·약국","leg","다리"],["몸·건강·약국","foot","발"],["몸·건강·약국","body","몸"],["몸·건강·약국","health","건강"],["몸·건강·약국","sick","아픈"],["몸·건강·약국","ill","병든"],["몸·건강·약국","pain","통증"],["몸·건강·약국","hurt","아프다"],["몸·건강·약국","headache","두통"],["몸·건강·약국","fever","열"],["몸·건강·약국","cold","감기·추운"],["몸·건강·약국","cough","기침"],["몸·건강·약국","allergy","알레르기"],["몸·건강·약국","medicine","약"],["몸·건강·약국","pill","알약"],["몸·건강·약국","pharmacy","약국"],["몸·건강·약국","hospital","병원"],["몸·건강·약국","clinic","의원"],["몸·건강·약국","emergency","응급"],["몸·건강·약국","ambulance","구급차"],["몸·건강·약국","tired","피곤한"],["몸·건강·약국","sleep","자다"],["몸·건강·약국","rest","쉬다"],["몸·건강·약국","dizzy","어지러운"],["몸·건강·약국","bandage","붕대"],["몸·건강·약국","prescription","처방전"],["몸·건강·약국","insurance","보험"],["몸·건강·약국","temperature","체온·온도"],["몸·건강·약국","better","더 나은"],["몸·건강·약국","worse","더 나쁜"],["몸·건강·약국","careful","조심하는"],["몸·건강·약국","safe","안전한"],["몸·건강·약국","danger","위험"],["몸·건강·약국","help","도움·돕다"],["음식·음료","food","음식"],["음식·음료","water","물"],["음식·음료","coffee","커피"],["음식·음료","tea","차"],["음식·음료","milk","우유"],["음식·음료","juice","주스"],["음식·음료","beer","맥주"],["음식·음료","wine","와인"],["음식·음료","bread","빵"],["음식·음료","rice","밥·쌀"],["음식·음료","noodle","국수"],["음식·음료","soup","수프"],["음식·음료","salad","샐러드"],["음식·음료","meat","고기"],["음식·음료","beef","소고기"],["음식·음료","pork","돼지고기"],["음식·음료","chicken","닭고기"],["음식·음료","fish","생선"],["음식·음료","seafood","해산물"],["음식·음료","egg","달걀"],["음식·음료","cheese","치즈"],["음식·음료","butter","버터"],["음식·음료","sugar","설탕"],["음식·음료","salt","소금"],["음식·음료","pepper","후추"],["음식·음료","sauce","소스"],["음식·음료","fruit","과일"],["음식·음료","apple","사과"],["음식·음료","banana","바나나"],["음식·음료","orange","오렌지"],["음식·음료","vegetable","채소"],["음식·음료","potato","감자"],["음식·음료","tomato","토마토"],["음식·음료","onion","양파"],["음식·음료","cake","케이크"],["음식·음료","ice cream","아이스크림"],["음식·음료","sandwich","샌드위치"],["음식·음료","pizza","피자"],["음식·음료","steak","스테이크"],["음식·음료","breakfast","아침 식사"],["음식·음료","lunch","점심"],["음식·음료","dinner","저녁 식사"],["음식·음료","snack","간식"],["음식·음료","dessert","디저트"],["음식·음료","spicy","매운"],["음식·음료","sweet","단"],["음식·음료","hot","뜨거운·매운"],["음식·음료","delicious","맛있는"],["음식·음료","hungry","배고픈"],["음식·음료","thirsty","목마른"],["식당·카페","restaurant","식당"],["식당·카페","cafe","카페"],["식당·카페","menu","메뉴"],["식당·카페","order","주문하다"],["식당·카페","table","테이블"],["식당·카페","seat","자리"],["식당·카페","reservation","예약"],["식당·카페","bill","계산서"],["식당·카페","check","계산서·확인"],["식당·카페","tip","팁"],["식당·카페","cash","현금"],["식당·카페","card","카드"],["식당·카페","receipt","영수증"],["식당·카페","cup","컵"],["식당·카페","glass","유리잔"],["식당·카페","bottle","병"],["식당·카페","plate","접시"],["식당·카페","bowl","그릇"],["식당·카페","spoon","숟가락"],["식당·카페","fork","포크"],["식당·카페","knife","칼"],["식당·카페","chopsticks","젓가락"],["식당·카페","napkin","냅킨"],["식당·카페","straw","빨대"],["식당·카페","ice","얼음"],["식당·카페","small","작은"],["식당·카페","medium","중간"],["식당·카페","large","큰"],["식당·카페","regular","보통"],["식당·카페","extra","추가의"],["식당·카페","without","~없이"],["식당·카페","with","~와 함께"],["식당·카페","more","더"],["식당·카페","less","덜"],["식당·카페","enough","충분한"],["식당·카페","to go","포장"],["식당·카페","for here","여기서 먹음"],["식당·카페","take out","포장하다"],["식당·카페","share","나누다"],["식당·카페","recommend","추천하다"],["식당·카페","special","특별한·특선"],["식당·카페","vegetarian","채식주의자"],["식당·카페","allergic","알레르기가 있는"],["식당·카페","ready","준비된"],["식당·카페","wait","기다리다"],["식당·카페","full","배부른·가득 찬"],["식당·카페","empty","빈"],["식당·카페","refill","리필"],["식당·카페","dish","요리·접시"],["식당·카페","taste","맛·맛보다"],["여행·공항","airport","공항"],["여행·공항","flight","항공편"],["여행·공항","plane","비행기"],["여행·공항","ticket","표"],["여행·공항","passport","여권"],["여행·공항","visa","비자"],["여행·공항","boarding pass","탑승권"],["여행·공항","gate","탑승구"],["여행·공항","terminal","터미널"],["여행·공항","check in","체크인하다"],["여행·공항","luggage","짐"],["여행·공항","baggage","수하물"],["여행·공항","suitcase","여행 가방"],["여행·공항","bag","가방"],["여행·공항","carry-on","기내 반입 짐"],["여행·공항","window","창문·창가"],["여행·공항","aisle","통로"],["여행·공항","departure","출발"],["여행·공항","arrival","도착"],["여행·공항","delay","지연"],["여행·공항","cancel","취소하다"],["여행·공항","customs","세관"],["여행·공항","immigration","입국 심사"],["여행·공항","declare","신고하다"],["여행·공항","purpose","목적"],["여행·공항","sightseeing","관광"],["여행·공항","business","사업·출장"],["여행·공항","stay","머무르다"],["여행·공항","trip","여행"],["여행·공항","travel","여행하다"],["여행·공항","tour","관광·투어"],["여행·공항","guide","안내원"],["여행·공항","map","지도"],["여행·공항","information","안내"],["여행·공항","lost","잃어버린·길 잃은"],["여행·공항","found","찾은"],["여행·공항","transfer","환승"],["여행·공항","connecting","연결편의"],["여행·공항","seat belt","안전벨트"],["여행·공항","crew","승무원"],["여행·공항","pilot","조종사"],["여행·공항","land","착륙하다"],["여행·공항","take off","이륙하다"],["여행·공항","on time","정시에"],["여행·공항","abroad","해외로"],["여행·공항","foreign","외국의"],["여행·공항","country","나라"],["여행·공항","city","도시"],["여행·공항","local","현지의"],["여행·공항","souvenir","기념품"],["호텔·숙소","hotel","호텔"],["호텔·숙소","room","방"],["호텔·숙소","key","열쇠"],["호텔·숙소","key card","카드 키"],["호텔·숙소","floor","층·바닥"],["호텔·숙소","elevator","엘리베이터"],["호텔·숙소","stairs","계단"],["호텔·숙소","lobby","로비"],["호텔·숙소","front desk","프런트"],["호텔·숙소","check out","체크아웃하다"],["호텔·숙소","single room","1인실"],["호텔·숙소","double room","2인실"],["호텔·숙소","bed","침대"],["호텔·숙소","pillow","베개"],["호텔·숙소","blanket","담요"],["호텔·숙소","towel","수건"],["호텔·숙소","shower","샤워"],["호텔·숙소","bath","목욕"],["호텔·숙소","bathroom","욕실"],["호텔·숙소","toilet","화장실·변기"],["호텔·숙소","toilet paper","화장지"],["호텔·숙소","soap","비누"],["호텔·숙소","shampoo","샴푸"],["호텔·숙소","hair dryer","헤어드라이어"],["호텔·숙소","air conditioner","에어컨"],["호텔·숙소","heater","난방기"],["호텔·숙소","light","불·가벼운"],["호텔·숙소","switch","스위치"],["호텔·숙소","broken","고장 난"],["호텔·숙소","work","작동하다·일하다"],["호텔·숙소","noisy","시끄러운"],["호텔·숙소","quiet","조용한"],["호텔·숙소","clean","깨끗한·청소하다"],["호텔·숙소","dirty","더러운"],["호텔·숙소","Wi-Fi","와이파이"],["호텔·숙소","password","비밀번호"],["호텔·숙소","breakfast included","조식 포함"],["호텔·숙소","wake-up call","모닝콜"],["호텔·숙소","safe box","금고"],["호텔·숙소","view","전망"],["호텔·숙소","balcony","발코니"],["호텔·숙소","extra bed","보조 침대"],["호텔·숙소","deposit","보증금"],["호텔·숙소","parking","주차"],["호텔·숙소","laundry","세탁"],["호텔·숙소","change","바꾸다·잔돈"],["호텔·숙소","problem","문제"],["호텔·숙소","fix","고치다"],["교통·길 찾기","bus","버스"],["교통·길 찾기","train","기차"],["교통·길 찾기","subway","지하철"],["교통·길 찾기","taxi","택시"],["교통·길 찾기","car","자동차"],["교통·길 찾기","bike","자전거"],["교통·길 찾기","walk","걷다"],["교통·길 찾기","station","역"],["교통·길 찾기","stop","정류장·멈추다"],["교통·길 찾기","platform","승강장"],["교통·길 찾기","line","노선·줄"],["교통·길 찾기","ticket machine","발매기"],["교통·길 찾기","fare","요금"],["교통·길 찾기","card reader","단말기"],["교통·길 찾기","address","주소"],["교통·길 찾기","street","거리"],["교통·길 찾기","road","도로"],["교통·길 찾기","corner","모퉁이"],["교통·길 찾기","block","블록"],["교통·길 찾기","crosswalk","횡단보도"],["교통·길 찾기","traffic light","신호등"],["교통·길 찾기","bridge","다리"],["교통·길 찾기","left","왼쪽"],["교통·길 찾기","right","오른쪽·맞는"],["교통·길 찾기","straight","곧장"],["교통·길 찾기","turn","돌다"],["교통·길 찾기","go","가다"],["교통·길 찾기","come","오다"],["교통·길 찾기","get on","타다"],["교통·길 찾기","get off","내리다"],["교통·길 찾기","next","다음"],["교통·길 찾기","last","마지막"],["교통·길 찾기","here","여기"],["교통·길 찾기","there","거기"],["교통·길 찾기","near","가까운"],["교통·길 찾기","far","먼"],["교통·길 찾기","nearby","근처에"],["교통·길 찾기","across","건너편에"],["교통·길 찾기","between","사이에"],["교통·길 찾기","next to","옆에"],["교통·길 찾기","in front of","앞에"],["교통·길 찾기","behind","뒤에"],["교통·길 찾기","north","북쪽"],["교통·길 찾기","south","남쪽"],["교통·길 찾기","east","동쪽"],["교통·길 찾기","west","서쪽"],["교통·길 찾기","direction","방향"],["교통·길 찾기","how long","얼마나 오래"],["교통·길 찾기","how far","얼마나 먼"],["교통·길 찾기","minutes away","~분 거리"],["교통·길 찾기","rental car","렌터카"],["쇼핑·돈·가격","shop","가게"],["쇼핑·돈·가격","store","상점"],["쇼핑·돈·가격","market","시장"],["쇼핑·돈·가격","mall","쇼핑몰"],["쇼핑·돈·가격","supermarket","슈퍼마켓"],["쇼핑·돈·가격","price","가격"],["쇼핑·돈·가격","cost","비용이 들다"],["쇼핑·돈·가격","cheap","싼"],["쇼핑·돈·가격","expensive","비싼"],["쇼핑·돈·가격","discount","할인"],["쇼핑·돈·가격","sale","세일"],["쇼핑·돈·가격","free","무료의·자유로운"],["쇼핑·돈·가격","pay","지불하다"],["쇼핑·돈·가격","buy","사다"],["쇼핑·돈·가격","sell","팔다"],["쇼핑·돈·가격","money","돈"],["쇼핑·돈·가격","dollar","달러"],["쇼핑·돈·가격","cent","센트"],["쇼핑·돈·가격","won","원"],["쇼핑·돈·가격","exchange","환전하다"],["쇼핑·돈·가격","credit card","신용카드"],["쇼핑·돈·가격","coin","동전"],["쇼핑·돈·가격","wallet","지갑"],["쇼핑·돈·가격","tax","세금"],["쇼핑·돈·가격","tax free","면세"],["쇼핑·돈·가격","size","크기·사이즈"],["쇼핑·돈·가격","color","색"],["쇼핑·돈·가격","try on","입어 보다"],["쇼핑·돈·가격","fitting room","탈의실"],["쇼핑·돈·가격","fit","맞다"],["쇼핑·돈·가격","too","너무"],["쇼핑·돈·가격","big","큰"],["쇼핑·돈·가격","loose","헐렁한"],["쇼핑·돈·가격","tight","꽉 끼는"],["쇼핑·돈·가격","long","긴"],["쇼핑·돈·가격","short","짧은"],["쇼핑·돈·가격","refund","환불"],["쇼핑·돈·가격","return","반품하다·돌아오다"],["쇼핑·돈·가격","gift","선물"],["쇼핑·돈·가격","wrap","포장하다"],["쇼핑·돈·가격","brand","상표"],["쇼핑·돈·가격","quality","품질"],["쇼핑·돈·가격","one more","하나 더"],["쇼핑·돈·가격","how much","얼마"],["쇼핑·돈·가격","total","합계"],["쇼핑·돈·가격","open","열다·열린"],["쇼핑·돈·가격","closed","닫힌"],["쇼핑·돈·가격","sold out","매진된"],["쇼핑·돈·가격","look for","찾다"],["장소·도시","home","집"],["장소·도시","house","주택"],["장소·도시","apartment","아파트"],["장소·도시","school","학교"],["장소·도시","office","사무실"],["장소·도시","company","회사"],["장소·도시","factory","공장"],["장소·도시","bank","은행"],["장소·도시","post office","우체국"],["장소·도시","library","도서관"],["장소·도시","park","공원"],["장소·도시","museum","박물관"],["장소·도시","beach","해변"],["장소·도시","mountain","산"],["장소·도시","river","강"],["장소·도시","lake","호수"],["장소·도시","sea","바다"],["장소·도시","island","섬"],["장소·도시","village","마을"],["장소·도시","town","소도시"],["장소·도시","center","중심"],["장소·도시","downtown","시내"],["장소·도시","building","건물"],["장소·도시","tower","탑"],["장소·도시","zoo","동물원"],["장소·도시","theater","극장"],["장소·도시","cinema","영화관"],["장소·도시","gym","체육관"],["장소·도시","pool","수영장"],["장소·도시","police station","경찰서"],["장소·도시","gas station","주유소"],["장소·도시","parking lot","주차장"],["장소·도시","restroom","화장실"],["장소·도시","entrance","입구"],["장소·도시","exit","출구"],["장소·도시","place","장소"],["장소·도시","area","지역"],["장소·도시","world","세계"],["장소·도시","inside","안에"],["장소·도시","outside","밖에"],["장소·도시","upstairs","위층"],["장소·도시","downstairs","아래층"],["장소·도시","ticket office","매표소"],["장소·도시","tourist office","관광 안내소"],["날씨·자연·계절","weather","날씨"],["날씨·자연·계절","sun","해"],["날씨·자연·계절","sunny","맑은"],["날씨·자연·계절","rain","비"],["날씨·자연·계절","rainy","비 오는"],["날씨·자연·계절","snow","눈"],["날씨·자연·계절","cloud","구름"],["날씨·자연·계절","cloudy","흐린"],["날씨·자연·계절","wind","바람"],["날씨·자연·계절","windy","바람 부는"],["날씨·자연·계절","storm","폭풍"],["날씨·자연·계절","warm","따뜻한"],["날씨·자연·계절","cool","시원한"],["날씨·자연·계절","freezing","몹시 추운"],["날씨·자연·계절","humid","습한"],["날씨·자연·계절","dry","건조한"],["날씨·자연·계절","degree","도(온도)"],["날씨·자연·계절","forecast","일기 예보"],["날씨·자연·계절","umbrella","우산"],["날씨·자연·계절","season","계절"],["날씨·자연·계절","spring","봄"],["날씨·자연·계절","summer","여름"],["날씨·자연·계절","fall","가을"],["날씨·자연·계절","winter","겨울"],["날씨·자연·계절","sky","하늘"],["날씨·자연·계절","tree","나무"],["날씨·자연·계절","flower","꽃"],["날씨·자연·계절","grass","풀"],["날씨·자연·계절","forest","숲"],["날씨·자연·계절","sand","모래"],["날씨·자연·계절","wave","파도"],["날씨·자연·계절","animal","동물"],["날씨·자연·계절","dog","개"],["날씨·자연·계절","cat","고양이"],["날씨·자연·계절","bird","새"],["날씨·자연·계절","horse","말"],["날씨·자연·계절","air","공기"],["날씨·자연·계절","fire","불"],["날씨·자연·계절","nature","자연"],["날씨·자연·계절","sunset","해 질 녘"],["날씨·자연·계절","sunrise","해돋이"],["기본 동사 1","be","~이다·있다"],["기본 동사 1","have","가지다"],["기본 동사 1","do","하다"],["기본 동사 1","make","만들다"],["기본 동사 1","get","얻다"],["기본 동사 1","take","가져가다·타다"],["기본 동사 1","give","주다"],["기본 동사 1","put","놓다"],["기본 동사 1","bring","가져오다"],["기본 동사 1","keep","유지하다"],["기본 동사 1","find","찾다"],["기본 동사 1","lose","잃다"],["기본 동사 1","use","사용하다"],["기본 동사 1","need","필요하다"],["기본 동사 1","want","원하다"],["기본 동사 1","like","좋아하다"],["기본 동사 1","love","사랑하다"],["기본 동사 1","know","알다"],["기본 동사 1","think","생각하다"],["기본 동사 1","understand","이해하다"],["기본 동사 1","remember","기억하다"],["기본 동사 1","forget","잊다"],["기본 동사 1","learn","배우다"],["기본 동사 1","study","공부하다"],["기본 동사 1","teach","가르치다"],["기본 동사 1","read","읽다"],["기본 동사 1","write","쓰다"],["기본 동사 1","speak","말하다"],["기본 동사 1","say","말하다"],["기본 동사 1","tell","알려 주다"],["기본 동사 1","talk","이야기하다"],["기본 동사 1","ask","묻다"],["기본 동사 1","answer","대답하다"],["기본 동사 1","call","전화하다·부르다"],["기본 동사 1","listen","듣다"],["기본 동사 1","hear","들리다"],["기본 동사 1","see","보다"],["기본 동사 1","look","보다"],["기본 동사 1","watch","지켜보다"],["기본 동사 1","show","보여 주다"],["기본 동사 1","try","시도하다"],["기본 동사 1","start","시작하다"],["기본 동사 1","finish","끝내다"],["기본 동사 1","close","닫다"],["기본 동사 1","begin","시작하다"],["기본 동사 1","end","끝나다"],["기본 동사 1","let","~하게 하다"],["기본 동사 1","mean","의미하다"],["기본 동사 1","spell","철자를 말하다"],["기본 동사 2","eat","먹다"],["기본 동사 2","drink","마시다"],["기본 동사 2","cook","요리하다"],["기본 동사 2","wash","씻다"],["기본 동사 2","wear","입다"],["기본 동사 2","sit","앉다"],["기본 동사 2","stand","서다"],["기본 동사 2","run","달리다"],["기본 동사 2","swim","수영하다"],["기본 동사 2","drive","운전하다"],["기본 동사 2","ride","타다"],["기본 동사 2","fly","날다"],["기본 동사 2","leave","떠나다"],["기본 동사 2","arrive","도착하다"],["기본 동사 2","visit","방문하다"],["기본 동사 2","meet","만나다"],["기본 동사 2","enjoy","즐기다"],["기본 동사 2","play","놀다·하다"],["기본 동사 2","sing","노래하다"],["기본 동사 2","dance","춤추다"],["기본 동사 2","laugh","웃다"],["기본 동사 2","cry","울다"],["기본 동사 2","smile","미소 짓다"],["기본 동사 2","feel","느끼다"],["기본 동사 2","hope","바라다"],["기본 동사 2","worry","걱정하다"],["기본 동사 2","agree","동의하다"],["기본 동사 2","decide","결정하다"],["기본 동사 2","choose","고르다"],["기본 동사 2","send","보내다"],["기본 동사 2","receive","받다"],["기본 동사 2","carry","나르다"],["기본 동사 2","hold","잡다"],["기본 동사 2","move","옮기다"],["기본 동사 2","live","살다"],["기본 동사 2","wake up","깨다"],["기본 동사 2","get up","일어나다"],["기본 동사 2","borrow","빌리다"],["기본 동사 2","lend","빌려주다"],["기본 동사 2","sign","서명하다"],["기본 동사 2","fill out","작성하다"],["기본 동사 2","print","인쇄하다"],["기본 동사 2","book","예약하다·책"],["기본 형용사","good","좋은"],["기본 형용사","bad","나쁜"],["기본 형용사","new","새로운"],["기본 형용사","old","오래된·늙은"],["기본 형용사","young","젊은"],["기본 형용사","little","작은·조금"],["기본 형용사","tall","키 큰"],["기본 형용사","high","높은"],["기본 형용사","low","낮은"],["기본 형용사","fast","빠른"],["기본 형용사","slow","느린"],["기본 형용사","easy","쉬운"],["기본 형용사","difficult","어려운"],["기본 형용사","hard","어려운·단단한"],["기본 형용사","soft","부드러운"],["기본 형용사","heavy","무거운"],["기본 형용사","wrong","틀린"],["기본 형용사","same","같은"],["기본 형용사","different","다른"],["기본 형용사","important","중요한"],["기본 형용사","possible","가능한"],["기본 형용사","busy","바쁜"],["기본 형용사","happy","행복한"],["기본 형용사","sad","슬픈"],["기본 형용사","angry","화난"],["기본 형용사","afraid","무서워하는"],["기본 형용사","sorry","미안한"],["기본 형용사","glad","기쁜"],["기본 형용사","nice","좋은·친절한"],["기본 형용사","kind","친절한"],["기본 형용사","friendly","다정한"],["기본 형용사","beautiful","아름다운"],["기본 형용사","pretty","예쁜"],["기본 형용사","great","훌륭한"],["기본 형용사","wonderful","멋진"],["기본 형용사","interesting","흥미로운"],["기본 형용사","boring","지루한"],["기본 형용사","funny","재미있는"],["기본 형용사","famous","유명한"],["기본 형용사","popular","인기 있는"],["기본 형용사","real","진짜의"],["기본 형용사","sure","확실한"],["기본 형용사","available","이용 가능한"],["기본 형용사","necessary","필요한"],["기본 형용사","comfortable","편안한"],["기본 형용사","crowded","붐비는"],["기본 형용사","convenient","편리한"],["기능어·질문·연결","I","나"],["기능어·질문·연결","you","너·당신"],["기능어·질문·연결","he","그"],["기능어·질문·연결","she","그녀"],["기능어·질문·연결","we","우리"],["기능어·질문·연결","they","그들"],["기능어·질문·연결","it","그것"],["기능어·질문·연결","this","이것"],["기능어·질문·연결","that","저것"],["기능어·질문·연결","these","이것들"],["기능어·질문·연결","those","저것들"],["기능어·질문·연결","my","나의"],["기능어·질문·연결","your","너의"],["기능어·질문·연결","our","우리의"],["기능어·질문·연결","what","무엇"],["기능어·질문·연결","where","어디"],["기능어·질문·연결","when","언제"],["기능어·질문·연결","who","누구"],["기능어·질문·연결","why","왜"],["기능어·질문·연결","how","어떻게"],["기능어·질문·연결","which","어느"],["기능어·질문·연결","and","그리고"],["기능어·질문·연결","but","그러나"],["기능어·질문·연결","or","또는"],["기능어·질문·연결","so","그래서"],["기능어·질문·연결","because","왜냐하면"],["기능어·질문·연결","if","만약"],["기능어·질문·연결","then","그때·그러면"],["기능어·질문·연결","also","또한"],["기능어·질문·연결","only","오직"],["기능어·질문·연결","very","매우"],["기능어·질문·연결","really","정말"],["기능어·질문·연결","just","그냥·방금"],["기능어·질문·연결","already","이미"],["기능어·질문·연결","still","아직"],["기능어·질문·연결","again","다시"],["기능어·질문·연결","always","항상"],["기능어·질문·연결","usually","보통"],["기능어·질문·연결","often","자주"],["기능어·질문·연결","sometimes","가끔"],["기능어·질문·연결","never","절대 ~않다"],["기능어·질문·연결","about","~에 대해·약"],["기능어·질문·연결","for","~을 위해"],["기능어·질문·연결","from","~에서"],["기능어·질문·연결","to","~로"],["기능어·질문·연결","at","~에"],["기능어·질문·연결","in","~안에"],["기능어·질문·연결","on","~위에"],["기능어·질문·연결","of","~의"],["기능어·질문·연결","after","~후에"],["일·회사·비즈니스 기초","job","직업"],["일·회사·비즈니스 기초","work hard","열심히 일하다"],["일·회사·비즈니스 기초","meeting","회의"],["일·회사·비즈니스 기초","schedule","일정"],["일·회사·비즈니스 기초","plan","계획"],["일·회사·비즈니스 기초","project","프로젝트"],["일·회사·비즈니스 기초","report","보고서"],["일·회사·비즈니스 기초","email","이메일"],["일·회사·비즈니스 기초","phone","전화"],["일·회사·비즈니스 기초","number","번호"],["일·회사·비즈니스 기초","team","팀"],["일·회사·비즈니스 기초","boss","상사"],["일·회사·비즈니스 기초","colleague","동료"],["일·회사·비즈니스 기초","client","고객사"],["일·회사·비즈니스 기초","buyer","바이어"],["일·회사·비즈니스 기초","product","제품"],["일·회사·비즈니스 기초","service","서비스"],["일·회사·비즈니스 기초","sample","샘플"],["일·회사·비즈니스 기초","deal","거래"],["일·회사·비즈니스 기초","delivery","배송"],["일·회사·비즈니스 기초","order number","주문 번호"],["일·회사·비즈니스 기초","quality check","품질 검사"],["일·회사·비즈니스 기초","discuss","논의하다"],["일·회사·비즈니스 기초","confirm","확인하다"],["일·회사·비즈니스 기초","update","최신 정보"],["일·회사·비즈니스 기초","attach","첨부하다"],["일·회사·비즈니스 기초","arrange","준비하다·잡다"],["일·회사·비즈니스 기초","available time","가능한 시간"],["일·회사·비즈니스 기초","business card","명함"],["일·회사·비즈니스 기초","introduce","소개하다"],["일·회사·비즈니스 기초","welcome","환영하다"],["일·회사·비즈니스 기초","thank","감사하다"],["일·회사·비즈니스 기초","please","부디·제발"],["일·회사·비즈니스 기초","excuse me","실례합니다"],["일·회사·비즈니스 기초","pardon","다시 말씀해 주세요"],["일·회사·비즈니스 기초","of course","물론"],["일·회사·비즈니스 기초","no problem","문제없어요"],["일·회사·비즈니스 기초","let me","제가 ~할게요"],["일·회사·비즈니스 기초","I see","알겠어요"],["일·회사·비즈니스 기초","nice to meet you","만나서 반가워요"],["일·회사·비즈니스 기초","see you","또 봐요"],["생활·물건·그림책","story","이야기"],["생활·물건·그림책","page","쪽"],["생활·물건·그림책","picture","그림"],["생활·물건·그림책","word","단어"],["생활·물건·그림책","sentence","문장"],["생활·물건·그림책","letter","편지·글자"],["생활·물건·그림책","pen","펜"],["생활·물건·그림책","pencil","연필"],["생활·물건·그림책","paper","종이"],["생활·물건·그림책","desk","책상"],["생활·물건·그림책","chair","의자"],["생활·물건·그림책","door","문"],["생활·물건·그림책","clock","시계"],["생활·물건·그림책","computer","컴퓨터"],["생활·물건·그림책","TV","텔레비전"],["생활·물건·그림책","camera","카메라"],["생활·물건·그림책","photo","사진"],["생활·물건·그림책","music","음악"],["생활·물건·그림책","song","노래"],["생활·물건·그림책","game","게임"],["생활·물건·그림책","toy","장난감"],["생활·물건·그림책","ball","공"],["생활·물건·그림책","box","상자"],["생활·물건·그림책","clothes","옷"],["생활·물건·그림책","shirt","셔츠"],["생활·물건·그림책","pants","바지"],["생활·물건·그림책","shoes","신발"],["생활·물건·그림책","hat","모자"],["생활·물건·그림책","coat","외투"],["생활·물건·그림책","glasses","안경"],["생활·물건·그림책","kitchen","부엌"],["생활·물건·그림책","living room","거실"],["생활·물건·그림책","bedroom","침실"],["생활·물건·그림책","garden","정원"],["생활·물건·그림책","king","왕"],["생활·물건·그림책","queen","여왕"],["생활·물건·그림책","prince","왕자"],["생활·물건·그림책","princess","공주"],["생활·물건·그림책","monster","괴물"],["생활·물건·그림책","bear","곰"],["생활·물건·그림책","rabbit","토끼"],["생활·물건·그림책","fox","여우"],["생활·물건·그림책","wolf","늑대"],["생활·물건·그림책","once upon a time","옛날 옛적에"],["생활·물건·그림책","happily ever after","오래오래 행복하게"],["생활·물건·그림책","the end","끝"]];
@@ -362,7 +365,7 @@ function score(ref, said) {
 const best = (ref, alts) => alts.map(a => Object.assign(score(ref, a), { said: a })).sort((x, y) => y.n - x.n)[0] || { n: 0, html: esc(ref), said: '', gaps: [], ok: 0, all: toks(ref).length };
 /* 말하기 + 글자로 쓰기 칸. onPass(점수) */
 function speakBox(ref, onDone) {
-  const box = el('div', ''); box.style.display = 'grid'; box.style.gap = '8px';
+  const box = el('div', 'sb'); box.style.display = 'grid'; box.style.gap = '8px';
   const res = el('div', 'diff'), m = el('div', 'msg'), heard = el('div', 'small muted'), tip = el('div', 'small tip'); m.setAttribute('role', 'status'); let miss = 0, on = false;
   const check = (alts, typed) => {
     const r = best(ref, alts); res.innerHTML = r.html; heard.textContent = r.said ? (typed ? '쓴 말: ' : '들린 말: ') + r.said : '';
@@ -370,9 +373,10 @@ function speakBox(ref, onDone) {
     else {
       miss++; m.className = 'msg bad'; m.textContent = `${r.all}단어 중 ${r.ok}개 맞았어요 · ${Math.ceil(r.all * 0.695)}개부터 통과`; tip.innerHTML = '';
       const d = r.gaps.filter(g => g.heard.length), x = r.gaps.filter(g => !g.heard.length).flatMap(g => g.want);
-      d.forEach(g => tip.append(el('div', '', typed ? `<b class="en">${esc(g.want.join(' '))}</b> 자리에 「${esc(g.heard.join(' '))}」라고 썼어요.` : `<b class="en">${esc(g.want.join(' '))}</b>: 폰에는 「${esc(g.heard.join(' '))}」로 들렸어요. 이 소리를 다시 들어 보세요.`)));
+      d.forEach(g => tip.append(el('div', '', typed ? `<b class="en">${esc(g.want.join(' '))}</b> 자리에 「${esc(g.heard.join(' '))}」라고 썼어요.` : `<b class="en">${esc(g.want.join(' '))}</b>: 폰에는 「${esc(g.heard.join(' '))}」로 들렸어요. `)));
       if (x.length) tip.append(el('div', '', typed ? `빠진 단어: <b class="en">${esc(x.join(', '))}</b>` : `안 들린 단어: <b class="en">${esc(x.join(', '))}</b>. 너무 빠르거나 작게 말했을 수도, 중간에 2초 넘게 쉬어 듣기가 끝났을 수도 있어요.`));
-      if (!typed) { const q = btn(ic('play') + '천천히 듣기', 'sm', () => speak(ref, true)); q.style.marginTop = '6px'; tip.append(q); if (miss >= 2) tip.append(el('div', 'muted', SKIP)); }
+      if (!typed) { const ms = [...new Set(r.gaps.flatMap(g => g.want))].slice(0, 4); if (ms.length) { const w = el('div', 'row'); w.style.flexWrap = 'wrap'; ms.forEach(t => w.append(btn(ic('play') + esc(t), 'sm', () => speak(t, true)))); tip.append(el('div', 'small muted', '놓친 단어를 눌러 듣고, 문장을 다시 말해 보세요.'), w); }   /* 놓친 단어마다 듣기 단추 */
+        const q = btn(ic('play') + '문장 천천히 듣기', 'sm', () => speak(ref, true)); q.style.marginTop = '6px'; tip.append(q); if (miss >= 2) tip.append(el('div', 'muted', SKIP)); }
     }
   };
   const row = el('div', 'row'); row.style.justifyContent = 'center';
@@ -391,9 +395,36 @@ function speakBox(ref, onDone) {
   return box;
 }
 
-/* ===== 발음 점수(시험용): 자기소개 8문장. pron/worker.mjs가 폰 안에서 채점하고 녹음은 남기지 않음. 통과·완료 기록과 무관 ===== */
-const PRON_MAX = 10000, PRON_FAST = 7;   /* 녹음 최대 10초 · 1초에 7음절부터 빠름(영어 기계 음성은 4~7) */
-const PRON_TIP = { f: '윗니를 아랫입술에 살짝 대고 「f」 바람 소리를 내요.', v: '윗니를 아랫입술에 대고 목소리를 울려요.', 'θ': '혀끝을 이 사이에 살짝 대고 바람을 내보내요.', 'ð': '혀끝을 이 사이에 살짝 대고 목소리를 울려요.', 'ɹ': '혀끝을 어디에도 대지 않고 뒤로 당겨요.', l: '혀끝을 윗니 뒤에 대요.', z: '「s」 자리에서 목소리를 울려요.' };
+/* ===== 발음 확인(시험용): 자기소개 8문장. pron/worker.mjs가 폰 안에서 채점하고 녹음은 남기지 않음. 통과·완료 기록과 무관
+   흐름: 문장 말하기 → 단어마다 판정 → 약한 단어 하나를 듣기·비교·그 단어만 말하기 → 문장 다시 말하기 ===== */
+const PRON_MAX = 10000, PRON_WORD = 3000, PRON_FAST = 7, PRON_SLOW = 2;   /* 녹음 최대: 문장 10초, 단어 3초 · 1초에 7음절부터 빠름(영어 기계 음성은 4~7) */
+/* 소리마다 [부르는 이름, 입 모양]. 자기소개 8문장에 나오는 소리 전부 */
+const PRON_TIP = {
+  f: ['f', '윗니를 아랫입술에 살짝 대고 바람을 내보내요. 「ㅍ」처럼 입술을 붙이지 않아요.'], v: ['v', '윗니를 아랫입술에 대고 목소리를 울려요. 「ㅂ」처럼 입술을 붙이지 않아요.'],
+  'θ': ['th', '혀끝을 윗니와 아랫니 사이에 살짝 대고 바람만 내보내요.'], 'ð': ['th', '혀끝을 윗니와 아랫니 사이에 살짝 대고 목소리를 울려요. 「ㄷ」보다 부드러워요.'],
+  'ɹ': ['r', '혀끝을 어디에도 대지 않고 뒤로 당겨요. 입술은 살짝 오므려요.'], l: ['l(엘)', '혀끝을 윗니 바로 뒤에 꾹 대요.'], z: ['z(s)', '「s」 입 모양 그대로 목소리를 울려요. 목에 손을 대면 떨려요.'],
+  'ɜ˞': ['er', '입을 조금만 벌리고 혀를 뒤로 당긴 채 「어」를 길게 내요. 혀끝은 어디에도 대지 않아요.'],
+  'æ': ['a(애)', '「애」보다 입을 더 크게 옆으로 벌려요.'], 'ɑ': ['o(아)', '입을 크게 벌리고 「아」에 가깝게 내요.'], 'ɔ': ['o(오)', '입술을 둥글게 하고 「오」와 「어」 사이 소리를 내요.'], 'ə': ['약한 어', '힘을 빼고 짧게 「어」라고 해요. 또렷하게 읽지 않아요.'],
+  i: ['ee(이)', '입술을 옆으로 당기고 「이」를 또렷하게 내요.'], 'ɪ': ['짧은 이', '힘을 빼고 짧게, 「이」와 「에」 사이로 내요.'], u: ['oo(우)', '입술을 동그랗게 내밀고 「우」라고 해요.'],
+  'aɪ': ['아이', '「아」를 길게, 「이」는 짧게 붙여요.'], 'aʊ': ['아우', '「아」에서 시작해 입술을 둥글게 모아요.'], 'eɪ': ['에이', '「에」를 길게, 「이」는 짧게 붙여요.'], 'oʊ': ['오우', '「오」에서 「우」로 입술을 더 모아요.'],
+  p: ['p', '입술을 붙였다가 바람을 터뜨려요. 끝소리라면 입술만 붙이고 「프」라고 하지 않아요.'], t: ['t', '혀끝을 윗잇몸에 댔다가 바람을 터뜨려요. 끝소리라면 「트」라고 늘이지 않아요.'], k: ['k', '목 안쪽에서 바람을 터뜨려요. 끝소리라면 「크」로 늘이지 않아요.'], d: ['d', '혀끝을 윗잇몸에 대고 목소리를 울려요.'], g: ['g', '목 안쪽을 막았다가 목소리를 울려요.'],
+  s: ['s', '이를 살짝 다물고 바람을 길게 내보내요. 끝에 「으」를 붙이지 않아요.'], 'ʃ': ['sh', '입술을 앞으로 내밀고 「쉬」 하고 바람을 내요.'], h: ['h', '목에서 바람을 내보내며 시작해요.'],
+  m: ['m', '입술을 꼭 붙이고 콧소리를 내요.'], n: ['n', '혀끝을 윗잇몸에 붙이고 콧소리를 내요.'], 'ŋ': ['ng', '「강」의 받침처럼 끝내요. 「그」를 붙이지 않아요.'], j: ['y', '「이」에서 시작해 다음 소리로 빨리 넘어가요.'], w: ['w', '입술을 동그랗게 모았다가 풀어요.']
+};
+/* 단어 점수는 소리 하나만 달라도 크게 깎이므로 숫자 대신 세 단계로. 기계 음성 46개로 맞춤: 바른 발음은 0.9 이상, 소리 하나를 바꾸면 0~0.8 */
+const pronLv = x => x.omitted ? 'no' : x.prob < .3 ? 'bad' : x.prob < .7 || Math.min(1, ...(x.phones || []).map(p => p.prob)) < .5 ? 'mid' : 'ok';
+const PRON_LV = { ok: '좋아요', mid: '조금 달라요', bad: '다시', no: '안 들림' };
+/* 단어 속 어느 글자의 소리인지(글자와 소리가 다른 것만). 없으면 소리 이름으로 */
+const PRON_AT = { learning: { 'ɜ˞': 'ear' }, work: { 'ɜ˞': 'or' }, first: { 'ɜ˞': 'ir' }, these: { i: 'e', z: 's' }, meet: { i: 'ee' }, Korea: { i: 'e', 'ɔ': 'o', 'ə': 'a' }, family: { i: 'y', 'æ': 'a' }, coffee: { i: 'ee', 'ɑ': 'o' }, here: { i: 'e' }, to: { u: 'o' }, you: { u: 'ou' }, talking: { 'ɔ': 'al', 'ɪ': 'i' }, days: { z: 's', 'eɪ': 'ay' }, is: { z: 's', 'ɪ': 'i' }, Hello: { 'oʊ': 'o', 'ə': 'e' }, nice: { 'aɪ': 'i', s: 'c' }, Nice: { 'aɪ': 'i', s: 'c' }, like: { 'aɪ': 'i' }, hiking: { 'aɪ': 'i' }, my: { 'aɪ': 'y' }, from: { 'ə': 'o' }, South: { 'aʊ': 'ou' }, traveling: { 'æ': 'a' }, and: { 'ə': 'a' } };
+/* 소리 점수가 0.8보다 낮을 때만 그 소리를 짚는다. 기계 음성에서 바뀐 소리는 0.8 아래였음 */
+const pronWeak = x => { const p = (x.phones || []).filter(p => p.prob < .8 && PRON_TIP[p.ipa]).sort((a, b) => a.prob - b.prob)[0]; return p && [(PRON_AT[x.text] || {})[p.ipa] || PRON_TIP[p.ipa][0], PRON_TIP[p.ipa][1]]; };
+const pronSay = x => { if (x.text === 'a') return '「에이」가 아니라 짧고 약하게 「어」라고 해요. 뒤 단어에 붙여 말해요.'; if (x.omitted) return '들리지 않았어요. 이 단어만 따로 말해 보세요.'; const k = pronWeak(x); return k ? `「${k[0]}」 소리가 다르게 들렸어요. ${k[1]}` : '어느 소리인지는 폰이 정확히 짚지 못했어요. 듣고 내 소리와 비교해 보세요.'; };
+/* 16kHz 소리 조각을 바로 틀 수 있는 WAV로 */
+function pronWav(a) {
+  const d = new DataView(new ArrayBuffer(44 + a.length * 2)), w = (o, t) => [...t].forEach((c, i) => d.setUint8(o + i, c.charCodeAt(0)));
+  w(0, 'RIFF'); d.setUint32(4, 36 + a.length * 2, true); w(8, 'WAVEfmt '); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true); d.setUint32(24, 16000, true); d.setUint32(28, 32000, true); d.setUint16(32, 2, true); d.setUint16(34, 16, true); w(36, 'data'); d.setUint32(40, a.length * 2, true);
+  for (let i = 0; i < a.length; i++) d.setInt16(44 + i * 2, Math.max(-1, Math.min(1, a[i])) * 32767, true); return new Blob([d.buffer], { type: 'audio/wav' });
+}
 function pronKit() {
   const P = { on: false, list: [] }; let w = null, T = null, lib = null, seq = 0, rec = null, busy = false; const wait = {};
   const fail = m => { Object.keys(wait).forEach(k => { wait[k](null, m); delete wait[k]; }); };
@@ -402,7 +433,7 @@ function pronKit() {
     try {
       const base = new URL('pron/', location.href).href; let ready, tm; const up = new Promise(r => { ready = r; }), alive = () => { clearTimeout(tm); tm = setTimeout(() => rej(new Error('1분 동안 반응 없음')), 60000); }; alive();
       w = new Worker(base + 'worker.mjs', { type: 'module' });
-      w.onerror = e => { const m = e.message || '채점 프로그램이 멈췄어요'; rej(new Error(m)); fail(m); };
+      w.onerror = e => { const m = e.message || '프로그램이 멈췄어요'; rej(new Error(m)); fail(m); };
       w.onmessage = e => {
         const m = e.data; if (!P.on) alive();
         if (m.t === 'load') onLoad(m.p); else if (m.t === 'ready1') onLoad(101);
@@ -414,64 +445,95 @@ function pronKit() {
       const a = await Promise.all([fetch(base + 'targets.json').then(r => r.json()), import(base + '2.1.1/index.mjs')]); T = a[0]; lib = a[1]; await up; clearTimeout(tm); P.on = true; res();
     } catch (e) { rej(e); }
   });
-  const grade = async (blob, en) => {
+  const grade = async (blob, target) => {
     const buf = await blob.arrayBuffer(), ac = new OfflineAudioContext(1, 1, 44100);
     const audio = await new Promise((r, j) => { const q = ac.decodeAudioData(buf, r, j); if (q && q.catch) q.catch(j); });
     const a = await lib.to16k(audio); let top = 0; for (let i = 0; i < a.length; i++) { const x = Math.abs(a[i]); if (x > top) top = x; }
-    if (top < 0.01) return { quiet: true };
-    return new Promise((r, j) => { const id = ++seq; wait[id] = (x, m) => x ? r(x) : j(new Error(m)); setTimeout(() => { if (wait[id]) { delete wait[id]; j(new Error('stuck')); } }, 30000); w.postMessage({ t: 'score', id, a, target: T[en] }, [a.buffer]); });
+    if (top < 0.01) return { quiet: true }; const keep = a.slice();
+    return new Promise((r, j) => { const id = ++seq; wait[id] = (x, m) => x ? r(Object.assign(x, { a: keep })) : j(new Error(m)); setTimeout(() => { if (wait[id]) { delete wait[id]; j(new Error('stuck')); } }, 30000); w.postMessage({ t: 'score', id, a, target }, [a.buffer]); });
   };
-  const show = (box, en, r) => {
-    box.innerHTML = '';
-    if (r.quiet) { box.append(el('div', 'msg bad', '소리가 거의 안 들렸어요'), el('div', 'small', '폰을 입에서 한 뼘 거리에 두고 다시 말해 보세요.')); return; }
-    const W = r.words.map(x => ({ t: x.text, n: Math.round(x.prob * 100), no: !!x.omitted, x })), said = W.filter(x => !x.no);
-    if (said.length * 2 < W.length) { box.append(el('div', 'msg bad', '점수를 내지 못했어요'), el('div', 'small', '단어가 절반도 안 들렸어요. 주변이 시끄러웠거나 일찍 끝났을 수 있어요. 문장을 듣고 다시 말해 보세요.')); return; }
-    const far = W.filter(x => x.n >= 50).length * 3 < W.length;   /* 단어 2/3 이상이 낮으면 평균 대신 단어별 점수만 */
-    const avg = Math.round(W.reduce((n, x) => n + (x.no ? 0 : x.n), 0) / W.length), syl = r.words.reduce((n, x, i) => n + (x.omitted ? 0 : (T[en].words[i].syllables || [0]).length), 0), sec = said.length ? said[said.length - 1].x.end - said[0].x.start : 0, rate = sec > 0 ? syl / sec : 0;
-    const low = W.filter(x => x.no || x.n < 50), d = el('div', 'diff', W.map(x => `<span class="${x.no || x.n < 50 ? 'miss' : 'ok'}">${esc(x.t)}</span> <span class="small muted">${x.no ? '안 들림' : x.n}</span>`).join(' &nbsp;'));
-    box.append(el('div', 'msg' + (low.length ? '' : ' good'), far ? '많이 다르게 들렸어요' : `발음 ${avg}점`), d);
-    const tip = el('div', 'small tip');
-    if (far) tip.append(el('div', '', '문장을 천천히 듣고 다시 말해 보세요. 단어 점수는 참고만 하세요.')); else low.forEach(x => { if (x.no) { tip.append(el('div', '', `<b class="en">${esc(x.t)}</b>: 들리지 않았어요.`)); return; } const ph = (x.x.phones || []).filter(p => p.prob < .5).sort((a, b) => a.prob - b.prob).find(p => PRON_TIP[p.ipa]); tip.append(el('div', '', `<b class="en">${esc(x.t)}</b>: ${ph ? PRON_TIP[ph.ipa] : '이 단어만 천천히 듣고 다시 말해 보세요.'}`)); });
-    tip.append(el('div', '', rate >= PRON_FAST ? `빠르기: 1초에 ${rate.toFixed(1)}음절. 조금 빨라요. 천천히 말해 보세요.` : `빠르기: 1초에 ${rate.toFixed(1)}음절`)); box.append(tip);
+  const one = (en, i) => { const w = T[en].words[i]; return { ...T[en], text: w.text, words: [{ ...w, char_span: [0, w.text.length] }] }; };
+  const slowBtn = en => btn(ic('play') + '문장 천천히 듣기', 'sm', () => speak(en, true));
+  /* 녹음 한 번. 그만두면 null */
+  const record = async (b, out, max, say) => {
+    let stream = null;
+    try {
+      stopSpeak(); if (activeRec) try { activeRec.abort(); } catch (e) { }
+      if (!navigator.mediaDevices || !window.MediaRecorder) throw new Error('norec');
+      try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { throw new Error('mic'); }
+      if (!P.on || !b.isConnected) return null;
+      const other = e => { const x = e.target.closest && e.target.closest('button,a'); if (x && x !== b && rec) rec(true); }; document.addEventListener('click', other, true);   /* 녹음 중 다른 단추를 누르면 녹음을 버림 */
+      const ch = [], mr = new MediaRecorder(stream); mr.ondataavailable = e => ch.push(e.data);
+      const drop = await new Promise(r => { let x = false; mr.onstop = () => r(x); mr.onerror = () => r(true); const tm = setTimeout(() => rec && rec(), max); rec = no => { x = !!no; clearTimeout(tm); rec = null; setTimeout(() => { try { mr.stop(); } catch (e) { r(true); } }, no ? 0 : 400); };   /* 끝말이 잘리지 않게 0.4초 더 */ rec.b = b; mr.start(); b.innerHTML = ic('stop') + '다 말했어요'; out.innerHTML = ''; out.append(el('div', 'msg', say)); });
+      document.removeEventListener('click', other, true); if (drop || !P.on) { out.innerHTML = ''; return null; }
+      b.innerHTML = '듣는 중'; out.innerHTML = ''; out.append(el('div', 'msg', '폰 안에서 확인하고 있어요.'));
+      return new Blob(ch, { type: mr.mimeType || '' });
+    } finally { if (stream) stream.getTracks().forEach(t => t.stop()); }
+  };
+  /* 단추 하나로 녹음 → 채점. 오류 안내까지 */
+  const take = async (b, out, max, say, target, label, done) => {
+    if (rec) { if (rec.b === b) rec(); return; } if (busy || !P.on) return; busy = true;
+    try { const blob = await record(b, out, max, say); if (blob) { const r = await grade(blob, target); out.innerHTML = ''; done(r, blob); } }
+    catch (e) {
+      if (e.message === 'closed') return; out.innerHTML = '';
+      if (e.message === 'stuck') { P.close(); P.off(); return; }
+      out.append(el('div', 'msg bad', e.message === 'mic' ? '마이크를 쓸 수 없어요' : e.message === 'norec' ? '이 브라우저는 녹음이 안 돼요' : '확인하지 못했어요'), el('div', 'small', e.message === 'mic' ? '아이폰 설정에서 마이크를 허용해 주세요.' : '다시 눌러 보고, 계속 안 되면 이 화면을 캡처해 주세요: ' + esc(e.message)));
+    } finally { busy = false; b.innerHTML = label; }
+  };
+  const QUIET = ['소리가 거의 안 들렸어요', '폰을 입에서 한 뼘 거리에 두고 다시 말해 보세요.'];
+  /* 단어 하나 연습: 듣기 → 비교 듣기 → 이 단어만 말하기 → 문장 다시 말하기 */
+  const coach = (c, en, r, i, again, chip) => {
+    const x = r.words[i], w = x.text, L = ic('mic') + '이 단어만 말하기'; let miss = 0, mine = x.omitted ? null : r.a.slice(Math.max(0, (x.start - .1) * 16000 | 0), (x.end + .15) * 16000 | 0);
+    c.innerHTML = ''; c.hidden = false; const tip = el('div', 'small', pronLv(x) === 'ok' ? '잘 들렸어요. 더 연습하고 싶으면 듣고 따라 해 보세요.' : pronSay(x)), out = el('div', ''); out.style.display = 'grid'; out.style.gap = '8px'; out.setAttribute('role', 'status');
+    const cmp = btn(ic('play') + '본보기 → 내 소리', 'sm', async () => { if (await speak(w) === false || !mine) return; const u = URL.createObjectURL(pronWav(mine)); await playMp3(u, 1); URL.revokeObjectURL(u); }); cmp.hidden = !mine;
+    const b = btn(L, 'primary', () => take(b, out, PRON_WORD, '지금 말하세요. 3초 뒤에 저절로 끝나요.', one(en, i), L, q => {
+      if (q.quiet) { out.append(el('div', 'msg bad', QUIET[0]), el('div', 'small', QUIET[1])); return; }
+      const y = q.words[0], lv = pronLv(y); if (!y.omitted) { mine = q.a; cmp.hidden = false; }
+      const go = btn(ic('mic') + '문장 다시 말하기', lv === 'ok' ? 'primary' : '', again);
+      if (lv === 'ok') { tip.textContent = ''; chip.className = 'pw ok'; chip.lastChild.textContent = '연습 성공'; out.append(el('div', 'msg good', '좋아요! 이제 문장에 넣어 말해 보세요.'), go); }
+      else { miss++; tip.textContent = ''; out.append(el('div', 'msg', PRON_LV[lv]), el('div', 'small', pronSay(y))); if (miss >= 2) out.append(el('div', 'small muted', '여러 번 해도 같으면 넘어가도 돼요. 폰이 잘못 들을 때도 있어요.'), go); }
+      go.style.justifySelf = 'center';
+    })); b.style.justifySelf = 'center';
+    const head = el('div', '', `<b class="en" style="font-size:19px">${esc(w)}</b> <span class="small muted">이 단어만 연습</span>`), row = el('div', 'row');
+    if (w === 'a') { const go = btn(ic('mic') + '문장 다시 말하기', 'primary', again); go.style.justifySelf = 'center'; row.append(slowBtn(en)); c.append(head, tip, row, go); return; }   /* a는 혼자 읽으면 「에이」가 되므로 문장으로 */
+    row.append(btn(ic('play') + '듣기', 'sm', () => speak(w)), btn(ic('play') + '천천히', 'sm', () => speak(w, true)), cmp);
+    c.append(head, tip, el('div', 'small muted', '① 듣고 ② 말하고 ③ 내 소리와 비교해요.'), row, b, out);
+  };
+  const show = (box, en, r, again) => {
+    if (r.quiet) { box.append(el('div', 'msg bad', QUIET[0]), el('div', 'small', QUIET[1])); return; }
+    const W = r.words, LV = W.map(pronLv), said = W.filter(x => !x.omitted), no = LV.filter(x => x !== 'ok').length;
+    if (said.length * 2 < W.length) { box.append(el('div', 'msg bad', '단어가 절반도 안 들렸어요'), el('div', 'small', '주변이 시끄러웠거나 일찍 끝났을 수 있어요. 문장을 듣고 다시 말해 보세요.'), slowBtn(en)); return; }
+    const far = W.filter(x => !x.omitted && x.prob >= .5).length * 3 < W.length;   /* 단어 2/3 이상이 낮으면 문장부터 다시 */
+    const syl = W.reduce((n, x, i) => n + (x.omitted ? 0 : (T[en].words[i].syllables || [0]).length), 0), sec = said[said.length - 1].end - said[0].start, rate = sec > 0 ? syl / sec : 0;
+    const ws = el('div', 'pws'), c = el('div', 'coach'); c.hidden = true;
+    const open = i => { [...ws.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i)); coach(c, en, r, i, again, ws.children[i]); };
+    W.forEach((x, i) => { const b = btn(`${esc(x.text)}<small>${PRON_LV[LV[i]]}</small>`, 'pw ' + (LV[i] === 'no' ? 'bad' : LV[i]), () => open(i)); b.setAttribute('aria-pressed', 'false'); ws.append(b); });
+    box.append(el('div', 'msg' + (no ? '' : ' good'), far ? '많이 다르게 들렸어요' : no ? `${W.length}단어 중 ${W.length - no}개 좋아요` : '모두 좋아요'), ws);
+    box.append(el('div', 'small', '빠르기: ' + (rate >= PRON_FAST ? '조금 빨라요. 천천히 말해 보세요.' : rate < PRON_SLOW ? '조금 느려요. 단어를 이어서 말해 보세요.' : '알맞아요.')));
+    if (far) box.append(el('div', 'small', '단어보다 문장을 먼저 천천히 듣고 다시 말해 보세요.'), slowBtn(en));
+    else if (no) box.append(el('div', 'small muted', '가장 약한 단어부터 연습해요. 다른 단어를 눌러도 돼요.'));
+    else box.append(el('div', 'small muted', '더 연습할 단어가 있으면 누르세요.'));
+    box.append(c); if (!far && no) open(W.map((x, i) => [LV[i] === 'ok' ? 2 : x.omitted ? -1 : x.prob, i]).sort((a, b) => a[0] - b[0])[0][1]);
   };
   /* 문장마다 붙는 단추와 결과 칸 */
   P.row = en => {
-    const box = el('div', ''), out = el('div', ''), au = el('audio'); box.style.display = out.style.display = 'grid'; box.style.gap = out.style.gap = '6px'; out.setAttribute('role', 'status'); au.controls = true; au.hidden = true; box.hidden = true; let url = '';
-    const idle = () => { b.innerHTML = ic('mic') + '발음 점수'; }, b = btn('', '', async () => {
-      if (rec) { if (rec.b === b) rec(); return; } if (busy || !P.on) return; busy = true; out.innerHTML = ''; au.hidden = true;
-      let stream = null;
-      try {
-        stopSpeak(); if (activeRec) try { activeRec.abort(); } catch (e) { }
-        if (!navigator.mediaDevices || !window.MediaRecorder) throw new Error('norec');
-        try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { throw new Error('mic'); }
-        if (!P.on || !box.isConnected) return;
-        const other = e => { const x = e.target.closest && e.target.closest('button,a'); if (x && x !== b && rec) rec(true); }; document.addEventListener('click', other, true);   /* 녹음 중 다른 단추를 누르면 녹음을 버림 */
-        const ch = [], mr = new MediaRecorder(stream); mr.ondataavailable = e => ch.push(e.data);
-        const drop = await new Promise(r => { let x = false; mr.onstop = () => r(x); mr.onerror = () => r(true); const tm = setTimeout(() => rec && rec(), PRON_MAX); rec = no => { x = !!no; clearTimeout(tm); rec = null; setTimeout(() => { try { mr.stop(); } catch (e) { r(true); } }, no ? 0 : 400); };   /* 끝말이 잘리지 않게 0.4초 더 */ rec.b = b; mr.start(); b.innerHTML = ic('stop') + '다 말했어요'; out.append(el('div', 'msg', '녹음하고 있어요. 지금 말하세요. 10초까지예요.')); });
-        document.removeEventListener('click', other, true); stream.getTracks().forEach(t => t.stop()); stream = null; if (drop || !P.on) { out.innerHTML = ''; return; }
-        b.innerHTML = '채점 중'; out.innerHTML = ''; out.append(el('div', 'msg', '폰 안에서 채점하고 있어요.'));
-        const blob = new Blob(ch, { type: mr.mimeType || '' }); if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(blob); au.src = url; au.hidden = false;
-        show(out, en, await grade(blob, en));
-      } catch (e) {
-        if (e.message === 'closed') return; out.innerHTML = '';
-        if (e.message === 'stuck') { P.close(); P.off(); return; }
-        out.append(el('div', 'msg bad', e.message === 'mic' ? '마이크를 쓸 수 없어요' : e.message === 'norec' ? '이 브라우저는 녹음이 안 돼요' : '채점하지 못했어요'), el('div', 'small', e.message === 'mic' ? '아이폰 설정에서 마이크를 허용해 주세요.' : '다시 눌러 보고, 계속 안 되면 이 화면을 캡처해 주세요: ' + esc(e.message)));
-      } finally { if (stream) stream.getTracks().forEach(t => t.stop()); busy = false; idle(); }
-    }); idle(); b.style.justifySelf = 'center'; cleanupFns.push(() => { if (url) URL.revokeObjectURL(url); });
+    const box = el('div', ''), out = el('div', ''), au = el('audio'), L = ic('mic') + '발음 확인'; box.style.display = out.style.display = 'grid'; box.style.gap = out.style.gap = '8px'; out.setAttribute('role', 'status'); au.controls = true; au.hidden = true; box.hidden = true; let url = '';
+    const b = btn(L, '', () => { if (!rec && !busy) au.hidden = true; take(b, out, PRON_MAX, '녹음하고 있어요. 지금 말하세요. 10초까지예요.', T && T[en], L, (r, blob) => { if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(blob); au.src = url; au.hidden = false; show(out, en, r, () => { b.scrollIntoView({ block: 'center' }); b.click(); }); }); });
+    b.style.justifySelf = 'center'; cleanupFns.push(() => { if (url) URL.revokeObjectURL(url); });
     box.append(b, out, au); P.list.push(box); return box;
   };
   /* 맨 위 켜기 칸 */
   P.off = () => { };
   P.panel = () => {
-    const p = el('div', 'panel'), m = el('div', 'small', '단어마다 발음 점수와 말 빠르기를 보여 줘요. 약 58MB를 받으니 와이파이에서 켜 주세요. 다음부터는 보통 다시 받지 않아요. 녹음은 폰 안에서만 채점하고 저장하지 않아요. 통과는 「말하기」로 해요.'); m.setAttribute('role', 'status');
-    const b = btn('발음 점수 켜기', '', async () => {
+    const p = el('div', 'panel'), m = el('div', 'small', '단어마다 발음이 어떤지 알려 주고, 약한 단어는 따로 연습해요. 약 58MB를 받으니 와이파이에서 켜 주세요. 다음부터는 보통 다시 받지 않아요. 녹음은 폰 안에서만 확인하고 저장하지 않아요. 통과는 「말하기」로 해요.'); m.setAttribute('role', 'status');
+    const b = btn('발음 확인 켜기', '', async () => {
       b.disabled = true; m.textContent = '준비하고 있어요.';
-      try { await P.open(n => { m.textContent = n > 100 ? '거의 다 됐어요. 채점 프로그램을 여는 중이에요.' : `받는 중 ${n}%. 이 화면을 그대로 두세요.`; }); P.list.forEach(x => { x.hidden = false; }); b.hidden = true; m.textContent = '켜졌어요. 문장마다 있는 「발음 점수」를 누르고 말하세요. 점수는 참고용이고, 실제보다 높거나 낮게 나올 때도 있어요.'; }
+      try { await P.open(n => { m.textContent = n > 100 ? '거의 다 됐어요. 프로그램을 여는 중이에요.' : `받는 중 ${n}%. 이 화면을 그대로 두세요.`; }); P.list.forEach(x => { x.hidden = false; }); b.hidden = true; m.textContent = '켜졌어요. 문장마다 있는 「발음 확인」을 누르고 말하세요. 참고용이에요. 폰이 잘못 들을 때도 있어요.'; }
       catch (e) { if (e.message === 'closed' || !p.isConnected) return; P.close(); b.disabled = false; m.textContent = '켜지 못했어요. 와이파이를 확인하고 다시 눌러 주세요. 계속 안 되면 이 화면을 캡처해 주세요: ' + e.message; }
     });
-    P.off = () => { b.hidden = b.disabled = false; m.textContent = '채점이 멈춰서 껐어요. 다시 켜 주세요. 두 번 멈추면 이 폰에서는 안 되는 것이니 알려 주세요.'; window.scrollTo(0, 0); };
-    if (!window.Worker || !window.WebAssembly || !window.OfflineAudioContext) { b.disabled = true; m.textContent = '이 브라우저에서는 발음 점수를 쓸 수 없어요.'; }
-    p.append(el('h3', '', '발음 점수 보기 <span class="pill">시험용</span>'), m, b); cleanupFns.push(P.close); return p;
+    P.off = () => { b.hidden = b.disabled = false; m.textContent = '프로그램이 멈춰서 껐어요. 다시 켜 주세요. 두 번 멈추면 이 폰에서는 안 되는 것이니 알려 주세요.'; window.scrollTo(0, 0); };
+    if (!window.Worker || !window.WebAssembly || !window.OfflineAudioContext) { b.disabled = true; m.textContent = '이 브라우저에서는 발음 확인을 쓸 수 없어요.'; }
+    p.append(el('h3', '', '발음 확인 <span class="pill">시험용</span>'), m, b); cleanupFns.push(P.close); return p;
   };
   return P;
 }
