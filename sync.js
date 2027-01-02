@@ -79,9 +79,9 @@ const ENGSYNC = (() => {
   }
   async function connect(text) {
     const o = readCode(text); if (!o) return '연결 코드가 맞지 않습니다. ENG1. 로 시작하는 한 줄을 통째로 붙여 넣어 주세요.';
-    if (!WHO.includes(o.w)) return `이 코드는 「${NAMES[o.w]}」용입니다. 시트의 「연결 코드」 탭에서 「${WHO.map(w => NAMES[w]).join('」나 「')}」 줄을 복사해 주세요.`;
+    if (!WHO.includes(o.w)) return `이 코드는 「${NAMES[o.w]}」용입니다. 「3Dho 연결 코드」 시트에서 「${WHO.map(w => NAMES[w]).join('」나 「')}」 줄을 복사해 주세요.`;
     let j; try { j = await call(o, { a: 'info' }); } catch (e) { return '시트에 닿지 못했습니다. 인터넷을 확인하고 다시 눌러 주세요.'; }
-    if (!j.ok) return j.error === 'KEY' ? '예전 코드입니다. 시트의 「연결 코드」 탭에서 다시 복사해 주세요.' : '시트가 답하지 못했습니다 (' + j.error + ').';
+    if (!j.ok) return j.error === 'KEY' ? '예전 코드입니다. 「3Dho 연결 코드」 시트에서 다시 복사해 주세요.' : '시트가 답하지 못했습니다 (' + j.error + ').';
     const old = conf(), dev = (old && old.dev) || Math.random().toString(36).slice(2, 10), mine = j.latest && (j.latest.dev === dev || (old && old.w === j.who && old.st === 'on' && old.rev === j.latest.rev));
     save({ u: o.u, k: o.k, w: j.who, dev, rev: mine ? j.latest.rev : 0, at: mine ? j.latest.at : '', h: '', st: j.latest && !mine ? 'ask' : 'on', why: j.latest && !mine ? 'FIRST' : '', latest: j.latest, since: 0, err: '' });
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { }
