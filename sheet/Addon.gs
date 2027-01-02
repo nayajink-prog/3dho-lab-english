@@ -1,10 +1,11 @@
 /**
- * 기존 「3Dho 수학 기록」 시트에 더하는 백업 기능 v1.2 · 2027-01-02
+ * 기존 「3Dho 수학 기록」 시트에 더하는 백업 기능 v1.3 · 2027-01-02
  * 원래 스크립트는 그대로 두고 이 파일만 새로 추가한다. 원래 doPost의 첫 줄에 아래 한 줄을 넣는다.
  *   var eng = ENGB.post(arguments[0]); if (eng) return eng;
  * sheet/Code.gs에서 만든 파일(같은 기능). 비밀값은 여기에 없다: 스크립트 속성과 나만 보는 「3Dho 연결 코드」 시트에만 있다.
  * 새 탭: 「백업」(숨김) · 「영어 기록」. 「기록」 등 원래 탭은 건드리지 않는다.
  */
+var ENG_SHEET_ID = '', ENG_APP_URL = '';   // 「3Dho 수학 기록」 시트 번호와 웹 앱 주소. 공개 저장소에는 빈칸으로 둔다
 var ENGB = (function () {
 var VER = 'v1.2', PEOPLE = { dad: '차장님', kid: '학생', tus: '투자자산운용사' };
 var T_CODE = '3Dho 연결 코드 (나만 보기)', T_BACK = '백업', T_LOG = '영어 기록', FOLDER = '3Dho English 녹음';
@@ -19,7 +20,7 @@ function props_() {
 }
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function tab_(name, head) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(name);
+  var ss = book_(), sh = ss.getSheetByName(name);
   if (!sh) { sh = ss.insertSheet(name); sh.getRange(1, 1, 1, head.length).setValues([head]); sh.setFrozenRows(1); if (name === T_BACK) sh.hideSheet(); }
   return sh;
 }
@@ -30,26 +31,22 @@ function write_(sh, row, vals) {
   var r = sh.getRange(row, 1, 1, vals.length); r.setNumberFormat('@'); r.setValues([vals.map(String)]);
 }
 
+/* 시트에 붙은 스크립트면 그 시트, 따로 만든 스크립트면 ENG_SHEET_ID로 연다 */
+function book_() { return SpreadsheetApp.getActiveSpreadsheet() || SpreadsheetApp.openById(ENG_SHEET_ID); }
 function setup() {
-  var ui = SpreadsheetApp.getUi(), a = ui.prompt('웹앱 주소', '「배포 관리」에서 복사한 웹 앱 URL을 붙여 넣어 주세요. (https://script.google.com/ 으로 시작하고 /exec 로 끝남)', ui.ButtonSet.OK_CANCEL);
-  if (a.getSelectedButton() !== ui.Button.OK) return;
-  var url = String(a.getResponseText() || '').trim();
-  if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)) { ui.alert('주소가 맞지 않습니다. /exec 로 끝나는 주소를 복사하고 engSetup을 다시 실행해 주세요.'); return; }
-  props_().setProperty('URL', url);
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(ENG_APP_URL)) throw new Error('맨 위 ENG_APP_URL에 웹 앱 주소가 없습니다.');
+  book_().getName(); props_().setProperty('URL', ENG_APP_URL);
   Object.keys(PEOPLE).forEach(function (w) { if (!props_().getProperty('KEY_' + w)) props_().setProperty('KEY_' + w, newKey_()); });
   codes_(); folder_();
-  ui.alert('연결 코드가 준비됐습니다. 「' + T_CODE + '」 시트가 드라이브에 있습니다. 열어서 복사해 폰의 설정에 붙여 넣어 주세요.');
+  console.log('연결 코드가 준비됐습니다. 구글 드라이브에서 「' + T_CODE + '」 시트를 열어 주세요.');
 }
 function renew() {
-  var ui = SpreadsheetApp.getUi();
-  if (!props_().getProperty('URL')) { ui.alert('먼저 engSetup을 실행해 주세요.'); return; }
-  if (ui.alert('새 코드로 바꾸기', '예전 코드는 바로 막힙니다. 폰마다 새 코드를 다시 넣어야 합니다. 바꿀까요?', ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
+  if (!props_().getProperty('URL')) throw new Error('먼저 engSetup을 실행해 주세요.');
   Object.keys(PEOPLE).forEach(function (w) { props_().setProperty('KEY_' + w, newKey_()); });
-  codes_(); ui.alert('새 코드를 만들었습니다. 기록은 그대로 있습니다.');
+  codes_(); console.log('새 코드를 만들었습니다. 예전 코드는 막혔습니다. 기록은 그대로 있습니다.');
 }
 function status() {
-  var t = Object.keys(PEOPLE).map(function (w) { var l = latest_(w); return PEOPLE[w] + ': ' + (l ? '마지막 백업 ' + l.at + ' · ' + l.sum : '아직 백업 없음'); });
-  SpreadsheetApp.getUi().alert('영어 백업 ' + VER + '\n\n' + t.join('\n'));
+  console.log(Object.keys(PEOPLE).map(function (w) { var l = latest_(w); return PEOPLE[w] + ': ' + (l ? '마지막 백업 ' + l.at + ' · ' + l.sum : '아직 백업 없음'); }).join(' / '));
 }
 function newKey_() { return (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, ''); }
 /* 기록 시트는 가족과 공유돼 있으므로 코드는 나만 보는 새 시트에 따로 둔다 */
@@ -88,7 +85,7 @@ function post(e) {
 }
 /* 관리 앱: 관리자 코드가 맞으면 보호자 코드를 알려 준다(둘 다 이 시트의 숨긴 탭 B1에 있다. 바꾸지는 않는다) */
 function gcode_(b) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet(), at = function (n) { var s = ss.getSheetByName(n); return s ? String(s.getRange(1, 2, 1, 1).getValues()[0][0] || '').trim() : ''; };
+  var ss = book_(), at = function (n) { var s = ss.getSheetByName(n); return s ? String(s.getRange(1, 2, 1, 1).getValues()[0][0] || '').trim() : ''; };
   var norm = function (x) { return String(x || '').toUpperCase().replace(/[^0-9A-Z]/g, ''); }, adm = norm(at('관리자')), g = at('보호자');
   if (adm.length < 6 || norm(b.admin) !== adm) return json_({ ok: false, error: 'CODE' });
   return norm(g).length < 6 ? json_({ ok: false, error: 'NONE' }) : json_({ ok: true, code: g });
