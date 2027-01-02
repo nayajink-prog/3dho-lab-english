@@ -145,7 +145,7 @@ audio{width:100%}#selftest{white-space:pre-wrap;font-size:12px}
 <script src="sync.js"></script>
 <script>
 {
-const VER = 'v1.0';
+const VER = 'v1.1';
 /* ===== 공통 도구 ===== */
 const $ = s => document.querySelector(s);
 /* 얇은 선 아이콘 (이모지 대신) */
@@ -173,7 +173,7 @@ const diffDays = (a, b) => Math.round((new Date(b + 'T00:00:00') - new Date(a + 
    단어 목록 mid-words.json = [["영어","뜻"], …] (초등 권장 800). 파일이 없으면 단어 칸을 감추고 뒤 6분만 한다.
    기록 localStorage 'eng-mid' v1: { v:1, sort:{단어:1 앎|0 모름}, words:{단어:{box,due,seen}}, daily:{날짜:{w,m,newN}}, st:{이야기id:{n,last}}, rows:[시트에 보낼 줄] }
    수학 앱이 읽는 'eng-write' log[날짜]에도 끝낸 날을 남긴다(v2 형식 그대로, 이야기 날은 day가 빈 값). */
-const START = '2027-01-04', MOVE = { from: '2027-07-08', to: '2027-08-11' }, NEW = 8, SORT = 80, INTERVALS = [0, 1, 3, 7, 14], LAST_DAY = 43;
+const FIRST = '2027-01-02', /* 첫날(토): 단어 고르기만 */ START = '2027-01-04', MOVE = { from: '2027-07-08', to: '2027-08-11' }, NEW = 8, SORT = 80, INTERVALS = [0, 1, 3, 7, 14], LAST_DAY = 43;
 const KEY = 'eng-mid', blank = () => ({ v: 1, sort: {}, words: {}, daily: {}, st: {}, rows: [] });
 let S = blank(); try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j && j.v === 1) S = Object.assign(blank(), j); } catch (e) { }
 const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } ENGSYNC.touch(); };
@@ -184,7 +184,7 @@ function addRow(r) { r.date = today(); S.rows = S.rows.filter(x => !(x.date === 
 
 let WORDS = [], WMAP = {}, STORIES = [];
 const moving = (d = today()) => d >= MOVE.from && d <= MOVE.to;
-const kind = (d = today()) => { const w = dow(d); return w === 0 || w === 6 ? 'rest' : w === 5 ? 'scene' : (w === 2 || w === 4) && !moving(d) && nextWrite() ? 'write' : 'story'; };
+const kind = (d = today()) => { const w = dow(d); return d === FIRST ? 'first' : w === 0 || w === 6 ? 'rest' : w === 5 ? 'scene' : (w === 2 || w === 4) && !moving(d) && nextWrite() ? 'write' : 'story'; };
 const nextWrite = () => { const w = readW(); const t = w.log[today()]; if (t && t.day >= 9) return +t.day; for (let n = 9; n <= LAST_DAY; n++) if (!w.days[n]) return n; return 0; };
 /* 이야기는 한 주에 한 편. 그 주에 고른 편은 S.wk[월요일]에 남긴다. 안 들은 것부터(첫 주에 「이야기 듣기」 메뉴에서 들은 것도 셈), 없으면 들은 것을 보통 빠르기로 다시 */
 const heard = id => { if (S.st[id]) return true; try { return !!(((JSON.parse(localStorage.getItem('dad-eng') || '{}').stories || {}).ep || {})[id]); } catch (e) { return false; } };
@@ -205,13 +205,15 @@ function wordJob(d = today()) {
   return nn + r ? { t: `단어 ${nn + r}개`, n: nn + r, id: 'learn', sub: moving(d) ? `복습 ${r}개` : `새 단어 ${nn} · 복습 ${r}` } : null;
 }
 const wDone = (d = today()) => !!(S.daily[d] || {}).w || !wordJob(d);
-const mDone = (d = today()) => { if ((S.daily[d] || {}).m) return true; const t = readW().log[d]; return !!(t && t.day && (t.status === 'done' || readW().days[t.day] === d)); };
+const mDone = (d = today()) => { if ((S.daily[d] || {}).m || kind(d) === 'first') return true; const t = readW().log[d]; return !!(t && t.day && (t.status === 'done' || readW().days[t.day] === d)); };
 function mark() {   /* 수학 앱 「오늘 코스」가 읽는 기록. 문장 쓰기를 한 날은 write.html이 남긴 줄에서 끝남 표시만 맞춘다 */
-  const d = today(), w = readW(), c = w.log[d]; if (c && c.day) { const st = mDone() ? (wDone() ? 'done' : 'partial') : c.status; if (st !== c.status) { c.status = st; try { localStorage.setItem('eng-write', JSON.stringify(w)); } catch (e) { } } return; }   /* 단어가 남으면 '하는 중'으로 */
-  const all = wDone() && mDone(), n = new Date();
+  const d = today(), w = readW(), c = w.log[d], put = o => { const n = new Date(); w.log[d] = Object.assign({ date: d, day: '' }, c, o, { at: `${d}T${pad(n.getHours())}:${pad(n.getMinutes())}:${pad(n.getSeconds())}+09:00` }); try { localStorage.setItem('eng-write', JSON.stringify(w)); } catch (e) { } };
+  if (kind(d) === 'first') { if (day(d).w && !(c && c.status === 'done')) put({ status: 'done' }); return; }
+  if (kind(d) === 'rest' && dow(d) === 6) { if (!c) put({ status: 'done' }); return; }   /* 토요일은 쉬지만 수학 앱 코스에는 영어 칸이 있어, 열어 보면 끝난 것으로 표시 */
+  if (c && c.day) { const st = mDone() ? (wDone() ? 'done' : 'partial') : c.status; if (st !== c.status) { c.status = st; try { localStorage.setItem('eng-write', JSON.stringify(w)); } catch (e) { } } return; }   /* 단어가 남으면 '하는 중'으로 */
+  const all = wDone() && mDone();
   if (kind(d) === 'rest' || (!all && !day(d).w && !mDone())) return; if (c && c.status === 'done') return;
-  w.log[d] = { date: d, day: '', status: all ? 'done' : 'partial', at: `${d}T${pad(n.getHours())}:${pad(n.getMinutes())}:${pad(n.getSeconds())}+09:00` };
-  try { localStorage.setItem('eng-write', JSON.stringify(w)); } catch (e) { }
+  put({ status: all ? 'done' : 'partial' });
 }
 const finish = f => { day()[f] = true; persist(); mark(); };
 
@@ -264,11 +266,11 @@ function viewHome(v) {
   if (k === 'rest') v.append(el('div', 'panel', '<h3>오늘은 쉬는 날이에요</h3><p class="small muted">월요일에 이어서 하면 돼요. 밀린 것은 없어요.</p>'));
   else {
     const wd = wDone(d), md = mDone(d);
-    if (wd && md) { const p = el('div', 'panel on'); p.append(el('h2', '', '오늘 끝!'), el('p', 'small', '오늘 할 영어를 다 했어요.'), link('../3dho-lab-math/', ic('back') + '오늘 코스로', 'primary')); v.append(p); }
-    if (j || (S.daily[d] || {}).w) { const p = el('div', 'panel' + (wd ? '' : ' on')); p.append(el('span', 'k', wd ? '1 단어 · 했어요' : '1 단어 · 4분'), el('h3', '', wd ? '오늘 단어를 마쳤어요' : j.t)); if (!wd) p.append(el('p', 'small muted', j.sub), link('#' + j.id, '시작하기', 'primary')); v.append(p); }
-    const p = el('div', 'panel' + (wd && !md ? ' on' : '')), no = j || (S.daily[d] || {}).w ? '2 ' : '';
-    const M = k === 'write' ? ['문장 쓰기 · 6분', `Day ${n} · 문장 5개`, n === 9 ? '중학교 기본 문장이 시작되는 Day 9부터 해요. 듣고, 맞추고, 직접 써 봐요.' : '듣고, 맞추고, 직접 써 봐요.', 'write.html?from=mid#d' + n] : k === 'scene' ? ['장면 말하기 · 5분', so ? so.s.ko : '이야기', '이번 주 이야기의 한 장면을 1분씩 세 번 말해요.', '#scene'] : ['이야기 듣기 · 4분', so ? so.s.ko : '이야기', so && so.again ? (so.lv === 'normal' ? '들었던 이야기를 조금 어려운 글로 다시 들어요.' : '들었던 이야기를 다시 들어요.') : '듣고 핵심 문장 3개를 따라 말해요.', '#story'];
-    p.append(el('span', 'k', no + (md ? M[0].split(' · ')[0] + ' · 했어요' : M[0])), el('h3', '', esc(M[1]))); if (!md) p.append(el('p', 'small muted', M[2])); p.append(link(M[3], md ? '다시 하기' : '시작하기', md || !wd ? '' : 'primary')); v.append(p);
+    if (wd && md) { const p = el('div', 'panel on'); p.append(el('h2', '', '오늘 끝!'), el('p', 'small', k === 'first' ? '첫날은 단어만 해요. 월요일부터 이야기와 문장 쓰기도 시작해요.' : '오늘 할 영어를 다 했어요.'), link('../3dho-lab-math/', ic('back') + '오늘 코스로', 'primary')); v.append(p); }
+    if (j || (S.daily[d] || {}).w) { const p = el('div', 'panel' + (wd ? '' : ' on')); p.append(el('span', 'k', wd ? '1 단어 · 했어요' : '1 단어 · 4분'), el('h3', '', wd ? '오늘 단어를 마쳤어요' : j.t)); if (!wd) p.append(el('p', 'small muted', j.sub + (k === 'first' ? ' · 오늘은 이것만 하면 끝! 이야기와 문장 쓰기는 월요일부터 해요.' : '')), link('#' + j.id, '시작하기', 'primary')); v.append(p); }
+    if (k !== 'first') { const p = el('div', 'panel' + (wd && !md ? ' on' : '')), no = j || (S.daily[d] || {}).w ? '2 ' : '';
+    const M = k === 'write' ? ['문장 쓰기 · 6분', `Day ${n} · 문장 5개`, n === 9 ? '중학교 기본 문장이 시작되는 Day 9부터 해요. 듣고, 맞추고, 직접 써 봐요.' : '듣고, 맞추고, 직접 써 봐요.', 'write.html?from=mid#d' + n] : k === 'scene' ? ['장면 말하기 · 5분', so ? so.s.ko : '이야기', '이번 주 이야기의 한 장면을 세 번 말해요. 마지막은 아빠에게 말해요.', '#scene'] : ['이야기 듣기 · 4분', so ? so.s.ko : '이야기', so && so.again ? (so.lv === 'normal' ? '들었던 이야기를 조금 어려운 글로 다시 들어요.' : '들었던 이야기를 다시 들어요.') : '듣고 핵심 문장 3개를 따라 말해요.', '#story'];
+    p.append(el('span', 'k', no + (md ? M[0].split(' · ')[0] + ' · 했어요' : M[0])), el('h3', '', esc(M[1]))); if (!md) p.append(el('p', 'small muted', M[2])); p.append(link(M[3], md ? '다시 하기' : '시작하기', md || !wd ? '' : 'primary')); v.append(p); }
   }
   const mo = addDays(d, -((dow(d) + 6) % 7)), w = el('div', 'panel'), g = el('div', 'dots'); w.append(el('span', 'k', '이번 주'));
   ['월', '화', '수', '목', '금'].forEach((x, i) => { const q = addDays(mo, i), l = readW().log[q]; g.append(el('div', q === d ? 't' : '', `<i class="${l && l.status === 'done' ? 'f' : ''}"></i>${x}`)); }); w.append(g); v.append(w);
@@ -298,10 +300,10 @@ function viewScene(v) {
   const so = storyOf(); if (!so) { v.append(el('div', 'panel', '이야기를 불러오지 못했어요.'), home()); return; }
   head(v, '장면 말하기', so.s.ko); const box = el('div', 'panel on'); v.append(box, home()); let i = 0, tm = null; cleanup.push(() => clearInterval(tm));
   loadText(so.s.id).then(t => {
-    const sc = t.scenes[Math.max(0, Math.floor(diffDays(START, today()) / 7)) % t.scenes.length], T = [['첫 번째 · 글을 보며', '아래 글을 보면서 말해도 돼요.'], ['두 번째 · 핵심 표현만', '표현만 보고 말해요. 틀려도 괜찮아요.'], ['세 번째 · 안 보고', '생각나는 말로 끝까지 말해 봐요.']];
+    const sc = t.scenes[Math.max(0, Math.floor(diffDays(START, today()) / 7)) % t.scenes.length], T = [['첫 번째 · 글을 보며', '아래 글을 보면서 말해도 돼요.'], ['두 번째 · 핵심 표현만', '표현만 보고 말해요. 틀려도 괜찮아요.'], ['세 번째 · 아빠에게', '아빠를 불러서 안 보고 말해 봐요. 한국어가 섞여도 괜찮아요. 아빠가 없으면 혼자 말해도 돼요.']];
     const draw = () => {
       box.innerHTML = ''; clearInterval(tm);
-      if (i >= 3) { addRow({ what: '장면 말하기', prog: `${so.s.ko} 3번` }); if (kind() === 'scene') finish('m'); else persist(); box.append(el('h3', '', '세 번 다 말했어요'), el('p', 'small muted', '이렇게도 말할 수 있어요.'), el('p', 'en', esc(sc.model)), btn(ic('play') + '듣기', '', () => speak(sc.model))); return; }
+      if (i >= 3) { addRow({ what: '장면 말하기', prog: `${so.s.ko} 3번` }); if (kind() === 'scene') finish('m'); else persist(); box.append(el('h3', '', '세 번 다 말했어요'), el('p', 'small', '아빠 질문 두 개에 답하고, 이번 주에 쓴 문장 하나를 아빠에게 가르쳐 주세요.'), el('p', 'en', 'Who is in the story? · What happened?'), el('p', 'small muted', '이렇게도 말할 수 있어요.'), el('p', 'en', esc(sc.model)), btn(ic('play') + '듣기', '', () => speak(sc.model))); return; }
       box.append(el('span', 'k', T[i][0]), el('h3', '', esc(sc.ko)), el('p', 'small muted', T[i][1])); if (i === 0) box.append(el('p', 'en', esc(sc.model)), btn(ic('play') + '듣기', 'sm', () => speak(sc.model))); if (i === 1) box.append(el('p', 'en', sc.keys.map(esc).join(' · ')));
       const c = el('div', 'time', '1:00'), b = btn('말하기 시작', 'primary', () => { if (tm) return; stopSpeak(); let l = 60; b.hidden = true; nx.hidden = false; tm = setInterval(() => { l--; c.textContent = `0:${pad(Math.max(0, l))}`; if (l <= 0) { clearInterval(tm); tm = null; c.textContent = '1분 끝'; } }, 1000); }), nx = btn('다 말했어요', '', () => { i++; tm && clearInterval(tm); tm = null; draw(); }); nx.hidden = true; box.append(c, b, nx);
     }; draw();
@@ -321,11 +323,14 @@ function viewLearn(v) {
     const go = a => { const x = S.words[w] || { box: 0, seen: d }; if (!s) day().newN = (day().newN || 0) + 1; x.box = a === 0 ? 1 : a === 1 ? 2 : Math.min(5, Math.max(3, x.box + 1)); x.due = x.box >= 5 ? '9999-12-31' : addDays(d, INTERVALS[x.box]); x.last = d; S.words[w] = x; if (a === 0 && q.indexOf(w) === q.lastIndexOf(w)) q.push(w); k++; persist(); draw(); };
     g.append(btn('몰랐어요', '', () => go(0)), btn('헷갈려요', '', () => go(1)), btn('알았어요', 'primary', () => go(2))); b.append(el('div', 'small muted', `${k + 1} / ${q.length} · ${s ? '복습' : '새 단어'}`), el('div', 'word', esc(w)), btn(ic('play') + '듣기', 'sm', () => speak(w)), c, g); setTimeout(() => speak(w), 250); }; draw();
 }
+/* 보기에 뜻이 겹치는 단어(begin·start, leg·bridge 등)가 함께 나오지 않게: 괄호와 ~를 뺀 뜻 조각이 같거나 서로 들어 있으면 겹친 것으로 본다 */
+const bits = m => m.replace(/\([^)]*\)/g, '').split('·').map(x => x.replace(/[~\s]/g, '')).filter(Boolean);
+const clash = (a, b) => bits(a).some(x => bits(b).some(y => x === y || (Math.min(x.length, y.length) > 1 && (x.includes(y) || y.includes(x)))));
 /* 금요일: 이번 주 단어 10문제. 틀린 것은 다음 날 복습으로 */
 function viewQuiz(v) {
   const d = today(), all = Object.keys(S.words).filter(k => WMAP[k]), wk = all.filter(k => diffDays(S.words[k].seen, d) < 7), q = [...shuffle(wk), ...shuffle(all.filter(k => !wk.includes(k)))].slice(0, 10); if (q.length < 4) { location.hash = 'home'; return; } let k = 0, r = 0; const miss = []; head(v, '이번 주 단어 확인', '맞는 뜻을 골라요'); const b = el('div', 'stage'), bar = el('div', 'bar', '<i></i>'); v.append(bar, b, home());
   const draw = () => { b.innerHTML = ''; bar.firstChild.style.width = k / q.length * 100 + '%'; if (k >= q.length) { addRow({ what: '단어 확인', right: r, total: q.length }); finish('w'); b.append(el('h3', '', `${q.length}개 중 ${r}개 맞았어요`)); if (miss.length) b.append(el('p', 'small muted', '틀린 단어는 다음 복습에 다시 나와요.'), el('p', 'small', miss.map(m => `<b>${esc(m)}</b> ${esc(WMAP[m])}`).join('<br>'))); return; }
-    const w = q[k], o = el('div', 'opts'), ans = WMAP[w], ot = shuffle([...new Set(WORDS.map(x => x[1]).filter(x => x !== ans))]).slice(0, 3); shuffle([ans, ...ot]).forEach(x => { const z = btn(esc(x), '', () => { o.querySelectorAll('button').forEach(y => { y.disabled = true; if (y.textContent === ans) y.classList.add('right'); }); if (x === ans) r++; else { z.classList.add('wrong'); miss.push(w); Object.assign(S.words[w], { box: 1, due: addDays(d, 1) }); persist(); } setTimeout(() => { k++; draw(); }, x === ans ? 500 : 1500); }); o.append(z); }); b.append(el('div', 'small muted', `${k + 1} / ${q.length}`), el('div', 'word', esc(w)), o); speak(w); }; draw();
+    const w = q[k], o = el('div', 'opts'), ans = WMAP[w], ot = shuffle([...new Set(WORDS.map(x => x[1]).filter(x => x !== ans))]).reduce((a, x) => a.length < 3 && ![ans, ...a].some(y => clash(x, y)) ? a.concat(x) : a, []); shuffle([ans, ...ot]).forEach(x => { const z = btn(esc(x), '', () => { o.querySelectorAll('button').forEach(y => { y.disabled = true; if (y.textContent === ans) y.classList.add('right'); }); if (x === ans) r++; else { z.classList.add('wrong'); miss.push(w); Object.assign(S.words[w], { box: 1, due: addDays(d, 1) }); persist(); } setTimeout(() => { k++; draw(); }, x === ans ? 500 : 1500); }); o.append(z); }); b.append(el('div', 'small muted', `${k + 1} / ${q.length}`), el('div', 'word', esc(w)), o); speak(w); }; draw();
 }
 
 const FSZ = { s: 0.9, m: 1, l: 1.15 };
