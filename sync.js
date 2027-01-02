@@ -1,8 +1,11 @@
-/* 3Dho LAB English 자동 백업 v1.0 (2026-12-30) · index.html과 write.html이 같이 쓴다.
+/* 3Dho LAB 자동 백업 v1.1 (2027-01-02) · 영어 화면 3개, 수학 아이 앱, 투자자산운용사 앱이 같이 쓴다.
+   수학: 학생 코드로 연결된 폰에서는 수학 기록(m3dho-v1, 그림 갤러리는 뺌)도 함께 올린다. 백업에 수학이 없으면 폰의 수학은 그대로 두고, 있으면 수학 전체를 백업 것으로 바꾼다(되살리기 취소 가능).
+   투자자산운용사: 불러오기 전에 window.SYNC_CFG = { k, data, who, sum }을 정해 따로 저장한다.
    연결 코드(웹앱 주소+열쇠)는 이 기기 localStorage 'eng-sync'에만 있고 코드·저장소에는 없다. 받는 쪽: sheet/Code.gs
    규칙: 빈 기록은 올리지 않는다 / 시트가 저장됐다고 답해야 「마지막 백업」을 바꾼다 / 다른 폰의 더 새로운 기록이 있으면 멈추고 묻는다. */
 const ENGSYNC = (() => {
-  const K = 'eng-sync', UNDO = 'eng-sync-undo', EDIT = 'eng-sync-edit', DATA = ['dad-eng', 'eng-write', 'eng-mid', 'eng-v1', 'eng-fs', 'eng-theme'], MAIN = DATA.slice(0, 4);
+  const CFG = window.SYNC_CFG || null, K = CFG ? CFG.k : 'eng-sync', UNDO = K + '-undo', EDIT = K + '-edit', DATA = CFG ? CFG.data : ['dad-eng', 'eng-write', 'eng-mid', 'eng-v1', 'eng-fs', 'eng-theme'], MAIN = CFG ? DATA : DATA.slice(0, 4);
+  const WHO = CFG ? [CFG.who] : ['dad', 'kid'], NAMES = { dad: '차장님', kid: '학생', tus: '투자자산운용사' }, MATH = 'm3dho-v1';
   const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }, del: k => { try { localStorage.removeItem(k); } catch (e) { } } };
   const conf = () => { try { return JSON.parse(ls.get(K) || 'null'); } catch (e) { return null; } };
   const save = c => ls.set(K, JSON.stringify(c));
@@ -14,13 +17,22 @@ const ENGSYNC = (() => {
   const len = o => o && typeof o === 'object' ? Object.keys(o).length : 0;
 
   /* 기록 모으기: n = 기록이 얼마나 있는지(줄어듦 감지용), sum = 사람이 읽는 요약 */
+  /* 수학 기록: 그림은 커서 빼고, 공부한 날 수를 센다 */
+  const isKid = () => !CFG && (conf() || {}).w === 'kid';
+  function mathPack() { const o = parse(MATH); if (!o || !Array.isArray(o.profiles) || !o.profiles.length) return null; o.profiles.forEach(p => { delete p.gallery; }); return { raw: JSON.stringify(o), days: Math.max(0, ...o.profiles.map(p => len(p.log))) }; }
+  function mathPut(raw) {
+    const o = JSON.parse(raw), cur = parse(MATH) || {}, gal = parse(K + '-gal') || {}; (cur.profiles || []).forEach(p => { if (len(p.gallery)) gal[p.id] = p.gallery; });
+    (o.profiles || []).forEach(p => { p.gallery = gal[p.id] || []; delete gal[p.id]; }); if (len(gal)) ls.set(K + '-gal', JSON.stringify(gal)); else ls.del(K + '-gal');   /* 백업에 없는 사람의 그림은 취소할 때를 위해 따로 둠 */
+    ls.set(MATH, JSON.stringify(o)); }
   function collect() {
     const data = {}; DATA.forEach(k => { const v = ls.get(k); if (v != null) data[k] = v; });
+    if (CFG) { const s = CFG.sum(parse(DATA[0]) || {}); return { data, n: s.n, sum: s.sum, h: hash(MAIN.map(k => data[k] || '').join('\n')) }; }
+    const mt = isKid() ? mathPack() : null; if (mt) data[MATH] = mt.raw;
     const d = parse('dad-eng') || {}, w = parse('eng-write') || {}, m = parse('eng-mid') || {}, b = parse('eng-v1') || {};
     const words = len(d.words) + len(m.words), days = new Set([...Object.keys(d.daily || {}), ...Object.keys(w.log || {}), ...Object.keys(m.daily || {})]).size;
     const biz = Object.values(b).reduce((a, x) => a + len(x), 0);
-    const n = words + days + len(d.tests) + len(d.roles) + len(d.books) + len(d.talks) + len(d.ttests) + (d.diag ? 1 : 0) + len(w.days) + biz;
-    return { data, n, sum: `단어 ${words}개 · 공부한 날 ${days}일` + (len(w.days) ? ` · 문장 쓰기 ${len(w.days)}일` : ''), h: hash(MAIN.map(k => data[k] || '').join('\n')) };
+    const n = (mt ? mt.days : 0) + words + days + len(d.tests) + len(d.roles) + len(d.books) + len(d.talks) + len(d.ttests) + (d.diag ? 1 : 0) + len(w.days) + biz;
+    return { data, n, sum: `단어 ${words}개 · 공부한 날 ${days}일` + (len(w.days) ? ` · 문장 쓰기 ${len(w.days)}일` : '') + (mt ? ` · 수학 ${mt.days}일` : ''), h: hash(MAIN.map(k => data[k] || '').concat(mt ? mt.raw : []).join('\n')) };
   }
   /* 학생 기록 줄: 최근 14일 (같은 날·같은 것은 시트에서 한 줄로 합침) */
   function rows() {
@@ -37,7 +49,7 @@ const ENGSYNC = (() => {
 
   function readCode(t) {
     const m = /ENG1\.([\w-]+)/.exec(String(t || '').replace(/\s+/g, '')); if (!m) return null;
-    try { const o = JSON.parse(atob(m[1].replace(/-/g, '+').replace(/_/g, '/'))); return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(o.u) && /^\w{32,}$/.test(o.k) && ['dad', 'kid'].includes(o.w) ? o : null; } catch (e) { return null; }
+    try { const o = JSON.parse(atob(m[1].replace(/-/g, '+').replace(/_/g, '/'))); return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(o.u) && /^\w{32,}$/.test(o.k) && NAMES[o.w] ? o : null; } catch (e) { return null; }
   }
   async function call(c, body, leaving) {
     const s = JSON.stringify(Object.assign({ key: c.k }, body)), ac = new AbortController(), t = setTimeout(() => ac.abort(), 45000);
@@ -47,7 +59,7 @@ const ENGSYNC = (() => {
   let busy = false, timer = null, leavingPage = false; const subs = new Set(); const tell = () => subs.forEach(f => { try { f(); } catch (e) { } });
   /* c.st: 'on' 정상 / 'ask' 고르기 전(올리지 않음). c.why: NEWER·SHRINK·FIRST */
   async function push(o = {}) {
-    if (/[?&](selftest|date=)/.test(location.search) && !window.SYNCTEST) return false;   /* 점검용 화면에서는 보내지 않음 */
+    if (/[?&](selftest|date=|view=)/.test(location.search) && !window.SYNCTEST) return false;   /* 점검용 화면에서는 보내지 않음 */
     const c = conf(); if (!c || busy || leavingPage || (c.st !== 'on' && !o.force)) return false;
     const g = collect(); if (!g.n) return false;
     const force = !!(o.force || c.fresh);   /* fresh: 「새로 시작」을 고른 뒤 첫 백업 */
@@ -67,6 +79,7 @@ const ENGSYNC = (() => {
   }
   async function connect(text) {
     const o = readCode(text); if (!o) return '연결 코드가 맞지 않습니다. ENG1. 로 시작하는 한 줄을 통째로 붙여 넣어 주세요.';
+    if (!WHO.includes(o.w)) return `이 코드는 「${NAMES[o.w]}」용입니다. 시트의 「연결 코드」 탭에서 「${WHO.map(w => NAMES[w]).join('」나 「')}」 줄을 복사해 주세요.`;
     let j; try { j = await call(o, { a: 'info' }); } catch (e) { return '시트에 닿지 못했습니다. 인터넷을 확인하고 다시 눌러 주세요.'; }
     if (!j.ok) return j.error === 'KEY' ? '예전 코드입니다. 시트의 「연결 코드」 탭에서 다시 복사해 주세요.' : '시트가 답하지 못했습니다 (' + j.error + ').';
     const old = conf(), dev = (old && old.dev) || Math.random().toString(36).slice(2, 10), mine = j.latest && (j.latest.dev === dev || (old && old.w === j.who && old.st === 'on' && old.rev === j.latest.rev));
@@ -78,7 +91,7 @@ const ENGSYNC = (() => {
     const c = conf(); if (!c) return '연결이 없습니다.';
     let j, o; try { j = await call(c, { a: 'get', rev: rev || 0 }); } catch (e) { return '시트에 닿지 못했습니다. 다시 눌러 주세요.'; }
     if (!j.ok) return '되살릴 기록을 찾지 못했습니다.';
-    try { o = await unpack(j.memo); MAIN.forEach(k => { if (o.data[k] != null) JSON.parse(o.data[k]); }); } catch (e) { return '기록을 풀지 못했습니다. 폰의 기록은 그대로입니다.'; }
+    try { o = await unpack(j.memo); MAIN.concat(MATH).forEach(k => { if (o.data[k] != null) JSON.parse(o.data[k]); }); } catch (e) { return '기록을 풀지 못했습니다. 폰의 기록은 그대로입니다.'; }
     const before = collect();
     if (before.n && !ls.set(UNDO, JSON.stringify({ at: now(), sum: before.sum, data: before.data }))) return '저장 공간이 부족합니다. 폰의 기록은 그대로입니다.';
     leavingPage = true;
@@ -86,7 +99,7 @@ const ENGSYNC = (() => {
     save(Object.assign(c, { st: 'on', why: '', rev: latest, at: j.at, h: collect().h, since: 0, err: '' }));
     location.hash = 'home'; location.reload(); return '';
   }
-  function apply(data) { DATA.forEach(k => { if (data[k] != null) ls.set(k, data[k]); else if (MAIN.includes(k)) ls.del(k); }); }
+  function apply(data) { DATA.forEach(k => { if (data[k] != null) ls.set(k, data[k]); else if (MAIN.includes(k)) ls.del(k); }); if (isKid() && data[MATH] != null) mathPut(data[MATH]); }
   function undo() { const u = parse(UNDO), c = conf(); if (!u) return; leavingPage = true; apply(u.data); ls.del(UNDO); if (c) { c.h = ''; save(c); } location.hash = 'home'; location.reload(); }
   function touch() { if (!leavingPage) ls.set(EDIT, now()); const c = conf(); if (!c || c.st !== 'on' || leavingPage) return; clearTimeout(timer); timer = setTimeout(() => push(), 15000); }
 
@@ -123,7 +136,7 @@ const ENGSYNC = (() => {
       const m = E('p', 'small', msg); m.setAttribute('role', 'status'); const say = t => { msg = t; m.textContent = t; };
       const act = (b, f, wait) => { const r = b.closest('.panel'); r.querySelectorAll('button').forEach(x => x.disabled = true); say(wait); f().then(t => { msg = t || ''; draw(); }); };
       if (!c || c.bad) {
-        p.append(E('p', 'small muted', c ? '연결 코드가 바뀌었습니다. 새 코드를 넣으면 이어서 저장합니다. 폰의 기록은 그대로 있습니다.' : '연결하면 공부한 기록이 개인 구글 시트에 자동으로 저장됩니다. 폰을 바꿔도 같은 코드로 되살릴 수 있습니다. 녹음은 아직 저장되지 않습니다.'));
+        p.append(E('p', 'small muted', c ? '연결 코드가 바뀌었습니다. 새 코드를 넣으면 이어서 저장합니다. 폰의 기록은 그대로 있습니다.' : '연결하면 공부한 기록이 개인 구글 시트에 자동으로 저장됩니다. 폰을 바꿔도 같은 코드로 되살릴 수 있습니다.' + (CFG ? '' : ' 녹음은 아직 저장되지 않습니다.')));
         const t = E('textarea'); t.rows = 3; t.placeholder = 'ENG1. 로 시작하는 연결 코드'; t.setAttribute('aria-label', '연결 코드'); t.autocapitalize = 'off'; t.spellcheck = false; t.style.cssText = 'width:100%;font-size:max(17px,calc(16px / var(--zoom,1)));border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface);color:var(--ink)';
         const b = B('연결하기', 'primary', () => act(b, () => connect(t.value), '연결하는 중입니다.')); p.append(t, b);
       } else if (c.st === 'ask') {
@@ -133,7 +146,7 @@ const ENGSYNC = (() => {
         if (g.n) { const b = B('이 폰 기록을 쓰기', '', () => act(b, () => push({ force: true }).then(ok => ok ? '이 폰 기록을 올렸습니다. 시트의 예전 기록도 30일 동안 남습니다.' : '올리지 못했습니다. 다시 눌러 주세요.'), '올리는 중입니다.')); p.append(b); }
         else { const b = B('새로 시작하기', '', () => { const x = conf(); Object.assign(x, { st: 'on', why: '', rev: (x.latest || {}).rev || 0, fresh: true }); save(x); msg = '새로 시작합니다. 시트의 예전 기록도 30일 동안 남습니다.'; draw(); }); p.append(b); }
       } else {
-        const un = g.n && g.h !== c.h; p.append(E('p', 'small', c.at ? `마지막 백업 ${short(c.at)}${un ? ' · 아직 안 보낸 기록이 있어요' : ' · 모두 저장됨'}` : g.n ? '아직 백업 전입니다.' : '연결됐습니다. 공부를 하면 저장됩니다.'), E('p', 'small muted', `${c.w === 'kid' ? '학생' : '차장님'} 기록으로 연결됨 · ${g.sum}`));
+        const un = g.n && g.h !== c.h; p.append(E('p', 'small', c.at ? `마지막 백업 ${short(c.at)}${un ? ' · 아직 안 보낸 기록이 있어요' : ' · 모두 저장됨'}` : g.n ? '아직 백업 전입니다.' : '연결됐습니다. 공부를 하면 저장됩니다.'), E('p', 'small muted', `${NAMES[c.w]} 기록으로 연결됨 · ${g.sum}`));
         if (c.err) p.append(E('p', 'small', c.err));
         const r = E('div', 'row'), b = B('지금 백업', 'primary', () => act(b, () => push().then(ok => ok ? '저장했습니다.' : conf().st === 'ask' ? '' : '저장하지 못했습니다.'), '보내는 중입니다.')); if (!g.n) b.disabled = true;
         const o = B('예전 기록 보기', '', () => act(o, () => call(conf(), { a: 'info' }).then(j => { if (!j.ok) return '불러오지 못했습니다.'; days = j.days.slice(0, 40); return ''; }).catch(() => '시트에 닿지 못했습니다.'), '불러오는 중입니다.')); r.append(b, o); p.append(r);
@@ -149,6 +162,6 @@ const ENGSYNC = (() => {
   addEventListener('online', () => push());
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') push({ leaving: true }); });
   addEventListener('load', () => setTimeout(() => push(), 1500));
-  const api = { ver: '', touch, push, panel, alertBox, line, exportText, importText, connect, restore, undo, _: { collect, rows, pack, unpack, readCode, conf } };
+  const api = { ver: CFG ? CFG.ver : '수학', touch, push, panel, alertBox, line, exportText, importText, connect, restore, undo, _: { collect, rows, pack, unpack, readCode, conf } };
   return api;
 })();

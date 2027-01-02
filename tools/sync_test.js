@@ -20,7 +20,7 @@ let ok=0;const t=(n,c)=>{if(!c){console.log('실패',n);process.exitCode=1}else{
 ans='https://script.google.com/x';env.setup();t('틀린 주소 거절',!props.URL);
 ans='https://script.google.com/macros/s/TESTDEPLOY/exec';env.setup();
 const codes=sheets['연결 코드'].d.slice(1).map(r=>r[1]);const key=w=>props['KEY_'+w];
-t('코드 두 개',codes.length===2&&codes[0]!==codes[1]);t('틀린 열쇠 거절',post({a:'info',key:'x'.repeat(64)}).error==='KEY');t('빈 열쇠 거절',post({a:'info'}).error==='KEY');
+t('코드 세 개',codes.length===3&&codes[0]!==codes[1]);t('틀린 열쇠 거절',post({a:'info',key:'x'.repeat(64)}).error==='KEY');t('빈 열쇠 거절',post({a:'info'}).error==='KEY');
 /* 서버 단독 */
 const P=(w,o)=>post(Object.assign({a:'put',key:key(w),dev:'d1',base:0,at:'2027-01-04 21:00',day:'2027-01-04',n:10,sum:'s',memo:'J1:{}'},o));
 const big='S1:'+'+=A'.repeat(40000);let r=P('dad',{memo:big});t('나눠 저장·그대로 읽기',r.ok&&post({a:'get',key:key('dad')}).memo===big);

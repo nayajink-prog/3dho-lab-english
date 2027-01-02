@@ -1,5 +1,5 @@
 /**
- * 3Dho LAB English 기록 백업 (구글 시트 웹앱) v1.0 · 2026-12-30
+ * 3Dho LAB English 기록 백업 (구글 시트 웹앱) v1.1 · 2027-01-02 (수학·투자자산운용사 함께)
  * 쓰는 법: sheet/guide.html 순서표를 따라 개인 구글 시트의 「확장 프로그램 → Apps Script」에 이 파일을 통째로 붙여 넣는다.
  *
  * 비밀값(웹앱 주소·열쇠)은 이 코드에 없다. 시트의 「연결 코드」 탭과 스크립트 속성에만 있다. 이 저장소는 공개이므로 적어 넣지 않는다.
@@ -14,7 +14,7 @@
  *   {a:'rec',  key, name, mime, b64} / {a:'recs', key} / {a:'recget', key, name}   녹음(앱 쪽은 1/22부터)
  * 보관: 하루의 마지막 기록 30일 + 기기마다 그 달의 마지막 기록은 계속.
  */
-var VER = 'v1.0', PEOPLE = { dad: '차장님', kid: '학생' };
+var VER = 'v1.1', PEOPLE = { dad: '차장님', kid: '학생', tus: '투자자산운용사' };
 var T_CODE = '연결 코드', T_BACK = '백업', T_LOG = '학생 기록', FOLDER = '3Dho English 녹음';
 var H_BACK = ['사람', '날짜', '번호', '시각', '기기', '앱 버전', '요약', '크기', '조각들'], FIX = 8;
 var H_LOG = ['날짜', '한 것', '맞은 수', '전체', '분', '진도', '받은 시각'];
@@ -54,7 +54,7 @@ function setup() {
 function renew() {
   var ui = SpreadsheetApp.getUi();
   if (!props_().getProperty('URL')) { ui.alert('먼저 1번을 눌러 주세요.'); return; }
-  if (ui.alert('새 코드로 바꾸기', '예전 코드는 바로 막힙니다. 두 폰 모두 새 코드를 다시 넣어야 합니다. 바꿀까요?', ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
+  if (ui.alert('새 코드로 바꾸기', '예전 코드는 바로 막힙니다. 폰마다 새 코드를 다시 넣어야 합니다. 바꿀까요?', ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
   Object.keys(PEOPLE).forEach(function (w) { props_().setProperty('KEY_' + w, newKey_()); });
   codes_(); ui.alert('새 코드를 만들었습니다. 기록은 그대로 있습니다.');
 }
