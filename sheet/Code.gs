@@ -14,7 +14,7 @@
  *   {a:'rec',  key, name, mime, b64} / {a:'recs', key} / {a:'recget', key, name}   녹음(앱 쪽은 1/22부터)
  * 보관: 하루의 마지막 기록 30일 + 기기마다 그 달의 마지막 기록은 계속.
  */
-var VER = 'v1.1', PEOPLE = { dad: '차장님', kid: '학생', tus: '투자자산운용사' };
+var VER = 'v1.2', PEOPLE = { dad: '차장님', kid: '학생', tus: '투자자산운용사' };
 var T_CODE = '연결 코드', T_BACK = '백업', T_LOG = '학생 기록', FOLDER = '3Dho English 녹음';
 var H_BACK = ['사람', '날짜', '번호', '시각', '기기', '앱 버전', '요약', '크기', '조각들'], FIX = 8;
 var H_LOG = ['날짜', '한 것', '맞은 수', '전체', '분', '진도', '받은 시각'];
@@ -154,14 +154,16 @@ function recName_(w, name) { name = String(name || ''); return /^[a-z0-9][a-z0-9
 function recPut_(w, b) {
   var name = recName_(w, b.name), b64 = String(b.b64 || ''); if (!name || !b64 || b64.length > 7e6) return json_({ ok: false, error: 'FORMAT' });
   var f = folder_(), old = f.getFilesByName(name), mime = /^audio\/[\w.+-]+/.exec(String(b.mime || '')), prev = [];
-  while (old.hasNext()) prev.push(old.next());
+  while (old.hasNext()) { var o = old.next(); if (!o.isTrashed()) prev.push(o); }
   f.createFile(Utilities.newBlob(Utilities.base64Decode(b64), mime ? mime[0] : 'audio/mp4', name));
   prev.forEach(function (x) { x.setTrashed(true); });
   return json_({ ok: true });
 }
 function recRead_(w, b) {
   var f = folder_();
-  if (b.a === 'recs') { var it = f.getFiles(), out = []; while (it.hasNext()) { var x = it.next(), n = x.getName(); if (n.indexOf(w + '_') === 0) out.push({ name: n.slice(w.length + 1), size: x.getSize() }); } return json_({ ok: true, list: out }); }
-  var name = recName_(w, b.name), q = name && f.getFilesByName(name); if (!q || !q.hasNext()) return json_({ ok: false, error: 'NONE' });
-  var bl = q.next().getBlob(); return json_({ ok: true, mime: bl.getContentType(), b64: Utilities.base64Encode(bl.getBytes()) });
+  if (b.a === 'recs') { var it = f.getFiles(), out = []; while (it.hasNext()) { var x = it.next(), n = x.getName(); if (n.indexOf(w + '_') === 0 && !x.isTrashed()) out.push({ name: n.slice(w.length + 1), size: x.getSize() }); } return json_({ ok: true, list: out }); }
+  var name = recName_(w, b.name), q = name && f.getFilesByName(name), hit = null;
+  while (q && q.hasNext() && !hit) { var y = q.next(); if (!y.isTrashed()) hit = y; }   /* 드라이브는 휴지통에 있는 예전 녹음도 돌려줄 수 있다 */
+  if (!hit) return json_({ ok: false, error: 'NONE' });
+  var bl = hit.getBlob(); return json_({ ok: true, mime: bl.getContentType(), b64: Utilities.base64Encode(bl.getBytes()) });
 }

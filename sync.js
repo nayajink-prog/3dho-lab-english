@@ -1,4 +1,4 @@
-/* 3Dho LAB 자동 백업 v1.1 (2027-01-02) · 영어 화면 3개, 수학 아이 앱, 투자자산운용사 앱이 같이 쓴다.
+/* 3Dho LAB 자동 백업 v1.2 (2027-01-02) · 영어 화면 3개, 수학 아이 앱, 투자자산운용사 앱이 같이 쓴다.
    수학: 학생 코드로 연결된 폰에서는 수학 기록(m3dho-v1, 그림 갤러리는 뺌)도 함께 올린다. 백업에 수학이 없으면 폰의 수학은 그대로 두고, 있으면 수학 전체를 백업 것으로 바꾼다(되살리기 취소 가능).
    투자자산운용사: 불러오기 전에 window.SYNC_CFG = { k, data, who, sum }을 정해 따로 저장한다.
    연결 코드(웹앱 주소+열쇠)는 이 기기 localStorage 'eng-sync'에만 있고 코드·저장소에는 없다. 받는 쪽: sheet/Code.gs
@@ -77,6 +77,42 @@ const ENGSYNC = (() => {
     } catch (e) { const x = conf(); if (x) { x.err = '시트에 닿지 못했습니다. 다음에 다시 보냅니다.'; save(x); } return false; }
     finally { busy = false; tell(); }
   }
+  /* ===== 녹음: 차장님 코드로 연결된 폰만. 이 기기 IndexedDB의 녹음을 드라이브 비공개 폴더에 올리고, 이 폰에 없는 녹음은 내려받는다. 폰의 녹음을 덮거나 지우지 않는다.
+     c.recs[열쇠] = { s: 올린 크기, n: 드라이브 이름 }. 다른 기기가 같은 이름으로 다른 녹음을 올려 두었으면 덮지 않고 이름 뒤에 -2를 붙인다 */
+  const recOn = () => { const c = conf(); return !!(!CFG && c && c.w === 'dad' && c.st === 'on' && !c.bad); };
+  let recBusy = false, recInfo = null, recAgain = false;
+  const recDo = (mode, f) => new Promise((res, rej) => { const r = indexedDB.open('dad-eng-rec', 1); r.onupgradeneeded = () => r.result.createObjectStore('rec'); r.onerror = () => rej(r.error); r.onsuccess = () => { const db = r.result, q = f(db.transaction('rec', mode).objectStore('rec')); q.onsuccess = () => { res(q.result); db.close(); }; q.onerror = () => { rej(q.error); db.close(); }; }; });
+  async function recSync() {
+    if (/[?&](selftest|date=|view=)/.test(location.search) && !window.SYNCTEST) return false;
+    if (!recOn() || leavingPage) return false; if (recBusy) { recAgain = true; return false; }
+    if (!navigator.onLine) { recInfo = { err: '인터넷이 연결되면 녹음을 저장합니다.' }; tell(); return false; }
+    recBusy = true; recAgain = false; const k0 = conf().k; let err = '', bad = 0, total = 0, got = 0;
+    const ask = async body => { const j = await call(conf(), body); if (!j.ok) throw new Error(j.error); return j; };
+    const mark = (key, v) => { const c = conf(); if (!c || c.k !== k0) throw new Error('바뀜'); c.recs = Object.assign({}, c.recs, { [key]: v }); save(c); };
+    try {
+      const keys = await recDo('readonly', s => s.getAllKeys()), blobs = {}; for (const k of keys) blobs[k] = await recDo('readonly', s => s.get(k)); total = keys.length;
+      const marks = () => (conf() || {}).recs || {}, todo = keys.filter(k => blobs[k] && (marks()[k] || {}).s !== blobs[k].size);
+      if (todo.length || !conf().recPulled) {
+        const far = {}; (await ask({ a: 'recs' })).list.forEach(x => { far[x.name] = x.size; });
+        for (const k of todo) try {   /* 하나가 안 돼도 나머지는 계속 */
+          const b = blobs[k], old = (marks()[k] || {}).n; let n = old || k; if (!old) for (let i = 2; far[n] != null && far[n] !== b.size; i++) n = k + '-' + i;
+          if (old || far[n] !== b.size) await ask({ a: 'rec', name: n, mime: b.type, b64: b64(new Uint8Array(await b.arrayBuffer())) });
+          far[n] = b.size; const now = await recDo('readonly', s => s.get(k)); mark(k, { s: now && now.size === b.size && !recAgain ? b.size : -1, n });   /* 올리는 사이 다시 녹음했으면 한 번 더 */
+        } catch (e) { bad++; }
+        const mine = new Set(Object.values(marks()).map(x => x.n));
+        for (const n of Object.keys(far)) if (!mine.has(n)) try {
+          const j = await ask({ a: 'recget', name: n }), s = atob(j.b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+          const b = new Blob([u], { type: j.mime }), key = keys.includes(n) ? n + '-old' : n; await recDo('readwrite', s => s.add(b, key)); mark(key, { s: b.size, n }); got++; total++;   /* 이 폰에 같은 이름이 있으면 「예전」으로 따로 둔다 */
+        } catch (e) { bad++; }
+        const c = conf(); if (c && c.k === k0 && !bad) { c.recPulled = true; save(c); }
+      }
+      if (bad) err = `녹음 ${bad}개를 아직 맞추지 못했습니다. 다음에 다시 합니다.`;
+    } catch (e) { err = '녹음을 저장하지 못했습니다. 다음에 다시 보냅니다.'; }
+    recBusy = false; recInfo = { total, got, err }; tell(); if (recAgain && !err) return recSync(); return !err;
+  }
+  /* 새로 녹음했을 때: 크기가 우연히 같아도 다시 올리게 표시를 지운다 */
+  function recTouch(key) { const c = conf(); if (c && c.recs && c.recs[key]) { c.recs[key].s = -1; save(c); } return recSync(); }
+
   async function connect(text) {
     const o = readCode(text); if (!o) return '연결 코드가 맞지 않습니다. ENG1. 로 시작하는 한 줄을 통째로 붙여 넣어 주세요.';
     if (!WHO.includes(o.w)) return `이 코드는 「${NAMES[o.w]}」용입니다. 「3Dho 연결 코드」 시트에서 「${WHO.map(w => NAMES[w]).join('」나 「')}」 줄을 복사해 주세요.`;
@@ -85,7 +121,7 @@ const ENGSYNC = (() => {
     const old = conf(), dev = (old && old.dev) || Math.random().toString(36).slice(2, 10), mine = j.latest && (j.latest.dev === dev || (old && old.w === j.who && old.st === 'on' && old.rev === j.latest.rev));
     save({ u: o.u, k: o.k, w: j.who, dev, rev: mine ? j.latest.rev : 0, at: mine ? j.latest.at : '', h: '', st: j.latest && !mine ? 'ask' : 'on', why: j.latest && !mine ? 'FIRST' : '', latest: j.latest, since: 0, err: '' });
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { }
-    if (conf().st === 'on') await push(); tell(); return '';
+    if (conf().st === 'on') { await push(); recSync(); } tell(); return '';
   }
   async function restore(rev) {
     const c = conf(); if (!c) return '연결이 없습니다.';
@@ -96,7 +132,7 @@ const ENGSYNC = (() => {
     if (before.n && !ls.set(UNDO, JSON.stringify({ at: now(), sum: before.sum, data: before.data }))) return '저장 공간이 부족합니다. 폰의 기록은 그대로입니다.';
     leavingPage = true;
     apply(o.data); const latest = c.latest && c.latest.rev > j.rev ? c.latest.rev : j.rev;
-    save(Object.assign(c, { st: 'on', why: '', rev: latest, at: j.at, h: collect().h, since: 0, err: '' }));
+    save(Object.assign(conf() || c, { recPulled: false, st: 'on', why: '', rev: latest, at: j.at, h: collect().h, since: 0, err: '' }));
     location.hash = 'home'; location.reload(); return '';
   }
   function apply(data) { DATA.forEach(k => { if (data[k] != null) ls.set(k, data[k]); else if (MAIN.includes(k)) ls.del(k); }); if (isKid() && data[MATH] != null) mathPut(data[MATH]); }
@@ -136,7 +172,7 @@ const ENGSYNC = (() => {
       const m = E('p', 'small', msg); m.setAttribute('role', 'status'); const say = t => { msg = t; m.textContent = t; };
       const act = (b, f, wait) => { const r = b.closest('.panel'); r.querySelectorAll('button').forEach(x => x.disabled = true); say(wait); f().then(t => { msg = t || ''; draw(); }); };
       if (!c || c.bad) {
-        p.append(E('p', 'small muted', c ? '연결 코드가 바뀌었습니다. 새 코드를 넣으면 이어서 저장합니다. 폰의 기록은 그대로 있습니다.' : '연결하면 공부한 기록이 개인 구글 시트에 자동으로 저장됩니다. 폰을 바꿔도 같은 코드로 되살릴 수 있습니다.' + (CFG ? '' : ' 녹음은 아직 저장되지 않습니다.')));
+        p.append(E('p', 'small muted', c ? '연결 코드가 바뀌었습니다. 새 코드를 넣으면 이어서 저장합니다. 폰의 기록은 그대로 있습니다.' : '연결하면 공부한 기록이 개인 구글 시트에 자동으로 저장됩니다. 폰을 바꿔도 같은 코드로 되살릴 수 있습니다.' + (CFG ? '' : ' 차장님 코드로 연결하면 30초 녹음도 드라이브에 저장됩니다.')));
         const t = E('textarea'); t.rows = 3; t.placeholder = 'ENG1. 로 시작하는 연결 코드'; t.setAttribute('aria-label', '연결 코드'); t.autocapitalize = 'off'; t.spellcheck = false; t.style.cssText = 'width:100%;font-size:max(17px,calc(16px / var(--zoom,1)));border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface);color:var(--ink)';
         const b = B('연결하기', 'primary', () => act(b, () => connect(t.value), '연결하는 중입니다.')); p.append(t, b);
       } else if (c.st === 'ask') {
@@ -148,6 +184,10 @@ const ENGSYNC = (() => {
       } else {
         const un = g.n && g.h !== c.h; p.append(E('p', 'small', c.at ? `마지막 백업 ${short(c.at)}${un ? ' · 아직 안 보낸 기록이 있어요' : ' · 모두 저장됨'}` : g.n ? '아직 백업 전입니다.' : '연결됐습니다. 공부를 하면 저장됩니다.'), E('p', 'small muted', `${NAMES[c.w]} 기록으로 연결됨 · ${g.sum}`));
         if (c.err) p.append(E('p', 'small', c.err));
+        if (recOn()) {
+          const R = recInfo; p.append(E('p', 'small', recBusy ? '녹음을 맞추는 중입니다.' : !R ? '녹음을 확인하고 있습니다.' : R.err ? '녹음: ' + R.err : !R.total ? '녹음: 아직 없습니다.' : `녹음 ${R.total}개 · 모두 드라이브에 저장됨` + (R.got ? ` · ${R.got}개를 이 폰으로 받았습니다` : '')));
+          const q = B('녹음 저장하고 받기', 'sm', () => { const x = conf(); x.recPulled = false; save(x); recSync(); tell(); }); q.disabled = recBusy; p.append(q); if (!R && !recBusy) setTimeout(recSync, 0);
+        }
         const r = E('div', 'row'), b = B('지금 백업', 'primary', () => act(b, () => push().then(ok => ok ? '저장했습니다.' : conf().st === 'ask' ? '' : '저장하지 못했습니다.'), '보내는 중입니다.')); if (!g.n) b.disabled = true;
         const o = B('예전 기록 보기', '', () => act(o, () => call(conf(), { a: 'info' }).then(j => { if (!j.ok) return '불러오지 못했습니다.'; days = j.days.slice(0, 40); return ''; }).catch(() => '시트에 닿지 못했습니다.'), '불러오는 중입니다.')); r.append(b, o); p.append(r);
         if (days) { const l = E('div', 'list'); if (!days.length) l.append(E('p', 'small muted', '저장된 기록이 없습니다.')); days.forEach(d => { const it = E('div', 'row'); const s = E('span', 'small', `${short(d.at)} · ${d.sum}`); s.style.flex = '1'; it.style.cssText = 'padding:5px 0;border-top:1px solid var(--line)'; let sure = false; const x = B('되살리기', 'sm', () => { if (!sure) { sure = true; x.textContent = '한 번 더 누르기'; return; } act(x, () => restore(d.rev), '되살리는 중입니다.'); }); it.append(s, x); l.append(it); }); p.append(l); }
@@ -159,9 +199,9 @@ const ENGSYNC = (() => {
     let days = null; draw(); subs.add(draw); setTimeout(() => { p.dataset.on = '1'; }, 0); return p;
   }
 
-  addEventListener('online', () => push());
+  addEventListener('online', () => { push(); recSync(); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') push({ leaving: true }); });
-  addEventListener('load', () => setTimeout(() => push(), 1500));
-  const api = { ver: CFG ? CFG.ver : '수학', touch, push, panel, alertBox, line, exportText, importText, connect, restore, undo, _: { collect, rows, pack, unpack, readCode, conf } };
+  addEventListener('load', () => setTimeout(() => push().then(recSync), 1500));
+  const api = { ver: CFG ? CFG.ver : '수학', touch, push, panel, alertBox, line, exportText, importText, connect, restore, undo, recOn, recTouch, _: { collect, rows, pack, unpack, readCode, conf } };
   return api;
 })();

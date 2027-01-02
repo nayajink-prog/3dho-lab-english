@@ -1,12 +1,12 @@
 /**
- * 기존 「3Dho 수학 기록」 시트에 더하는 백업 기능 v1.0 · 2027-01-02
+ * 기존 「3Dho 수학 기록」 시트에 더하는 백업 기능 v1.2 · 2027-01-02
  * 원래 스크립트는 그대로 두고 이 파일만 새로 추가한다. 원래 doPost의 첫 줄에 아래 한 줄을 넣는다.
  *   var eng = ENGB.post(arguments[0]); if (eng) return eng;
  * sheet/Code.gs에서 만든 파일(같은 기능). 비밀값은 여기에 없다: 스크립트 속성과 나만 보는 「3Dho 연결 코드」 시트에만 있다.
  * 새 탭: 「백업」(숨김) · 「영어 기록」. 「기록」 등 원래 탭은 건드리지 않는다.
  */
 var ENGB = (function () {
-var VER = 'v1.1', PEOPLE = { dad: '차장님', kid: '학생', tus: '투자자산운용사' };
+var VER = 'v1.2', PEOPLE = { dad: '차장님', kid: '학생', tus: '투자자산운용사' };
 var T_CODE = '3Dho 연결 코드 (나만 보기)', T_BACK = '백업', T_LOG = '영어 기록', FOLDER = '3Dho English 녹음';
 var H_BACK = ['사람', '날짜', '번호', '시각', '기기', '앱 버전', '요약', '크기', '조각들'], FIX = 8;
 var H_LOG = ['날짜', '한 것', '맞은 수', '전체', '분', '진도', '받은 시각'];
@@ -76,6 +76,7 @@ function who_(key) {
 function post(e) {
   var b; try { b = JSON.parse(e.postData.contents); } catch (x) { return null; }
   if (!b || !b.a) return null;
+  if (b.a === 'gcode') return gcode_(b);
   var w = who_(b.key); if (!w) return json_({ ok: false, error: 'KEY' });
   if (b.a === 'info') return json_({ ok: true, who: w, latest: latest_(w), days: list_(w).map(function (r) { return { rev: r.rev, at: r.at, sum: r.sum }; }).reverse() });
   if (b.a === 'get') return get_(w, b);
@@ -84,6 +85,13 @@ function post(e) {
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(20000)) return json_({ ok: false, error: 'BUSY' });
   try { return b.a === 'put' ? put_(w, b) : recPut_(w, b); } finally { lock.releaseLock(); }
+}
+/* 관리 앱: 관리자 코드가 맞으면 보호자 코드를 알려 준다(둘 다 이 시트의 숨긴 탭 B1에 있다. 바꾸지는 않는다) */
+function gcode_(b) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), at = function (n) { var s = ss.getSheetByName(n); return s ? String(s.getRange(1, 2, 1, 1).getValues()[0][0] || '').trim() : ''; };
+  var norm = function (x) { return String(x || '').toUpperCase().replace(/[^0-9A-Z]/g, ''); }, adm = norm(at('관리자')), g = at('보호자');
+  if (adm.length < 6 || norm(b.admin) !== adm) return json_({ ok: false, error: 'CODE' });
+  return norm(g).length < 6 ? json_({ ok: false, error: 'NONE' }) : json_({ ok: true, code: g });
 }
 function list_(w) {
   var sh = tab_(T_BACK, H_BACK), n = sh.getLastRow() - 1; if (n < 1) return [];
@@ -150,16 +158,18 @@ function recName_(w, name) { name = String(name || ''); return /^[a-z0-9][a-z0-9
 function recPut_(w, b) {
   var name = recName_(w, b.name), b64 = String(b.b64 || ''); if (!name || !b64 || b64.length > 7e6) return json_({ ok: false, error: 'FORMAT' });
   var f = folder_(), old = f.getFilesByName(name), mime = /^audio\/[\w.+-]+/.exec(String(b.mime || '')), prev = [];
-  while (old.hasNext()) prev.push(old.next());
+  while (old.hasNext()) { var o = old.next(); if (!o.isTrashed()) prev.push(o); }
   f.createFile(Utilities.newBlob(Utilities.base64Decode(b64), mime ? mime[0] : 'audio/mp4', name));
   prev.forEach(function (x) { x.setTrashed(true); });
   return json_({ ok: true });
 }
 function recRead_(w, b) {
   var f = folder_();
-  if (b.a === 'recs') { var it = f.getFiles(), out = []; while (it.hasNext()) { var x = it.next(), n = x.getName(); if (n.indexOf(w + '_') === 0) out.push({ name: n.slice(w.length + 1), size: x.getSize() }); } return json_({ ok: true, list: out }); }
-  var name = recName_(w, b.name), q = name && f.getFilesByName(name); if (!q || !q.hasNext()) return json_({ ok: false, error: 'NONE' });
-  var bl = q.next().getBlob(); return json_({ ok: true, mime: bl.getContentType(), b64: Utilities.base64Encode(bl.getBytes()) });
+  if (b.a === 'recs') { var it = f.getFiles(), out = []; while (it.hasNext()) { var x = it.next(), n = x.getName(); if (n.indexOf(w + '_') === 0 && !x.isTrashed()) out.push({ name: n.slice(w.length + 1), size: x.getSize() }); } return json_({ ok: true, list: out }); }
+  var name = recName_(w, b.name), q = name && f.getFilesByName(name), hit = null;
+  while (q && q.hasNext() && !hit) { var y = q.next(); if (!y.isTrashed()) hit = y; }   /* 드라이브는 휴지통에 있는 예전 녹음도 돌려줄 수 있다 */
+  if (!hit) return json_({ ok: false, error: 'NONE' });
+  var bl = hit.getBlob(); return json_({ ok: true, mime: bl.getContentType(), b64: Utilities.base64Encode(bl.getBytes()) });
 }
 return { post: post, setup: setup, renew: renew, status: status };
 })();
